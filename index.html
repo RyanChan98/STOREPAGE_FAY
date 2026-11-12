@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="description" content="APPLIANCES 4 LESS (FAYETTEVILLE) - Authorized major brand outlet. Shop certified open box, scratch & dent, and excess overstock appliances up to 70% off with 1-year warranty included.">
-    <title>Appliances 4 Less Fayetteville | Luxury Brand Outlets — Up to 70% Off</title>
+    <meta name="description" content="APPLIANCES 4 LESS (FAYETTEVILLE) - Black Friday Deals! Shop certified open box, scratch & dent appliances up to 70% off with 1-year warranty, free hookup cords/hoses, and $100 store credit on qualifying refrigerators.">
+    <title>Appliances 4 Less Fayetteville | Black Friday Deals — Up to 70% Off</title>
 
     <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,13 +118,13 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(220, 38, 38, 0.22);
+            background: rgba(220, 38, 38, 0.28);
             color: #fecaca;
-            border: 1px solid rgba(220, 38, 38, 0.45);
-            padding: 2px 8px;
+            border: 1px solid rgba(220, 38, 38, 0.55);
+            padding: 2px 9px;
             border-radius: var(--radius-full);
             font-size: 0.72rem;
-            font-weight: 700;
+            font-weight: 800;
             text-transform: uppercase;
         }
 
@@ -221,7 +221,7 @@
         .main-nav-links {
             display: flex;
             align-items: center;
-            gap: 28px;
+            gap: 24px;
             list-style: none;
         }
 
@@ -235,6 +235,17 @@
 
         .main-nav-links a:hover {
             color: var(--color-brand-primary);
+        }
+
+        .nav-link-bf {
+            color: var(--color-brand-primary) !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #fef2f2;
+            padding: 4px 12px !important;
+            border-radius: var(--radius-full);
+            border: 1px solid #fecaca;
         }
 
         .nav-actions {
@@ -400,13 +411,13 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(220, 38, 38, 0.2);
+            border: 1px solid rgba(248, 113, 113, 0.45);
             padding: 6px 14px;
             border-radius: var(--radius-full);
             font-size: 0.82rem;
             font-weight: 700;
-            color: #cbd5e1;
+            color: #fecaca;
             margin-bottom: 18px;
         }
 
@@ -555,8 +566,135 @@
             justify-content: space-between;
         }
 
+        /* Black Friday Mega Event Section */
+        .bf-event-section {
+            padding: 52px 0 24px;
+            width: 100%;
+        }
+
+        .bf-banner-wrapper {
+            background: linear-gradient(135deg, #090d16 0%, #170f1c 55%, #2a0a12 100%);
+            border: 2px solid rgba(220, 38, 38, 0.45);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            color: #ffffff;
+            box-shadow: var(--shadow-float);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bf-header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 900;
+            padding: 5px 14px;
+            border-radius: var(--radius-full);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .bf-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 32px;
+            align-items: stretch;
+            margin-top: 20px;
+        }
+
+        .bf-poster-card {
+            background: #ffffff;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow-elevated);
+        }
+
+        .bf-poster-img-wrap {
+            width: 100%;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .bf-poster-img-wrap img {
+            width: 100%;
+            height: auto;
+            max-height: 490px;
+            object-fit: contain;
+            display: block;
+            border-radius: var(--radius-sm);
+        }
+
+        .bf-poster-footer {
+            background: #0f172a;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .bf-perks-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: var(--radius-md);
+            padding: 28px;
+        }
+
+        .bf-perk-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin: 20px 0 24px;
+        }
+
+        .bf-perk-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: rgba(9, 19, 34, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #dc2626;
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+        }
+
+        .bf-perk-icon {
+            font-size: 1.45rem;
+            line-height: 1;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .bf-perk-text h4 {
+            color: #ffffff;
+            font-size: 1.02rem;
+            font-weight: 800;
+            margin-bottom: 3px;
+        }
+
+        .bf-perk-text p {
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            line-height: 1.48;
+        }
+
         .spotlight-section {
-            padding: 52px 0 20px;
+            padding: 36px 0 20px;
             width: 100%;
         }
 
@@ -1030,8 +1168,20 @@
             font-size: 0.76rem;
             color: var(--color-text-subtle);
             font-family: monospace;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             display: block;
+        }
+
+        .bf-card-tag {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            font-size: 0.73rem;
+            font-weight: 800;
+            padding: 5px 9px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            line-height: 1.35;
         }
 
         .price-section {
@@ -1415,6 +1565,7 @@
 
         @media (max-width: 1024px) {
             .hero-grid { grid-template-columns: 1fr; }
+            .bf-grid { grid-template-columns: 1fr; }
             .spotlight-grid { grid-template-columns: 1fr; }
             .trust-grid { grid-template-columns: repeat(2, 1fr); }
             .financing-card-banner { grid-template-columns: 1fr; }
@@ -1436,6 +1587,10 @@
             .hero-heading { font-size: 2.2rem; }
             .hero-desc { font-size: 0.94rem; }
             .trust-grid { grid-template-columns: 1fr; }
+
+            .bf-banner-wrapper { padding: 22px 16px; }
+            .bf-perks-panel { padding: 18px 14px; }
+            .bf-poster-footer { flex-direction: column; align-items: stretch; text-align: center; }
 
             .category-pills { display: none !important; }
             .mobile-category-select-wrap { display: block; margin-bottom: 8px; }
@@ -1499,9 +1654,9 @@
         <div class="container top-strip-inner">
             <div style="display: flex; align-items: center; gap: 10px;">
                 <span class="top-badge-live">
-                    <span class="pulse-dot"></span> APPLIANCES 4 LESS
+                    <span class="pulse-dot"></span> BLACK FRIDAY LIVE
                 </span>
-                <span>Open Box & Scratch & Dent • Up to 70% Off • 7-Day In-Store Guarantee & 1-Year Warranty Included</span>
+                <span>Washers $75 OFF or 3-Yr Warranty • Laundry Sets $200 OFF • Qualifying Fridges Get $100 Store Credit + 50% Off Extended Warranty!</span>
             </div>
             <div class="top-strip-links">
                 <a href="https://www.google.com/maps/dir/?api=1&destination=3621+Sycamore+Dairy+Rd,+Fayetteville,+NC+28303" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; font-weight: 700;">📍 Get Directions (Google Maps)</a>
@@ -1526,8 +1681,8 @@
             </div>
 
             <ul class="main-nav-links">
+                <li><a href="#black-friday" class="nav-link-bf">🔥 Black Friday</a></li>
                 <li><a href="#catalog" onclick="filterByExactType('ALL')">Inventory</a></li>
-                <li><a href="#spotlights">Special Deals</a></li>
                 <li><a href="#catalog" onclick="filterByExactType('Refrigerator')">Refrigerators</a></li>
                 <li><a href="#catalog" onclick="filterByExactType('Washer')">Washers</a></li>
                 <li><a href="#catalog" onclick="filterByExactType('Dryer')">Dryers</a></li>
@@ -1575,8 +1730,9 @@
             </div>
 
             <ul class="mobile-drawer-links">
+                <li><a href="#black-friday" onclick="toggleMobileDrawer()" style="color: var(--color-brand-primary);">🔥 Black Friday Specials</a></li>
                 <li><a href="#catalog" onclick="drawerFilterExact('ALL')">📦 All Floor Inventory</a></li>
-                <li><a href="#spotlights" onclick="toggleMobileDrawer()">🔥 Clearance Spotlights</a></li>
+                <li><a href="#spotlights" onclick="toggleMobileDrawer()">✨ Clearance Spotlights</a></li>
                 <li><a href="#catalog" onclick="drawerFilterExact('Refrigerator')">🧊 Refrigerators</a></li>
                 <li><a href="#catalog" onclick="drawerFilterExact('Washer')">🧺 Washers</a></li>
                 <li><a href="#catalog" onclick="drawerFilterExact('Dryer')">💨 Dryers</a></li>
@@ -1596,32 +1752,32 @@
         </div>
     </div>
 
-    <!-- Hero Section -->
+    <!-- Hero Section (Original p4.jpg Preserved) -->
     <section class="hero-section">
         <div class="hero-pattern"></div>
         <div class="hero-glow"></div>
         <div class="container hero-grid">
             <div>
                 <div class="hero-pill">
-                    <span style="color: #fca5a5;">★ Authorized A4L Outlet Network</span>
-                    <span>Prices That Won't Break Your Budget!</span>
+                    <span>🔥 BLACK FRIDAY SALE NOW LIVE</span>
+                    <span>•</span>
+                    <span>Up to 70% Off Retail!</span>
                 </div>
                 <h1 class="hero-heading">
                     Major Brand Appliances. <br>
                     <span class="text-gradient">Up to 70% Off</span>.
                 </h1>
                 <p class="hero-desc">
-                    Shop certified open box, floor models, and cosmetic scratch & dent appliances. First 7 days in-store guarantee; GE models backed by 1-year official manufacturer warranty, all other brands backed by 1-year comprehensive OnPoint warranty.
+                    Shop certified open box, floor models, and cosmetic scratch & dent appliances. Backed by our 7-day in-store guarantee, 1-year warranty included (GE 1-Yr Official Factory Warranty), plus exclusive Black Friday bonuses!
                 </p>
                 <div class="hero-cta-group">
-                    <button class="btn-hero-primary" onclick="scrollToElement('catalog')">
-                        Explore Live Floor Deals
+                    <button class="btn-hero-primary" onclick="scrollToElement('black-friday')">
+                        View Black Friday Deals
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                     </button>
-                    <a href="https://www.google.com/maps/dir/?api=1&destination=3621+Sycamore+Dairy+Rd,+Fayetteville,+NC+28303" target="_blank" rel="noopener noreferrer" class="btn-hero-secondary" style="display: inline-flex; align-items: center; gap: 8px;">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                        Directions in Google Maps
-                    </a>
+                    <button class="btn-hero-secondary" onclick="scrollToElement('catalog')">
+                        Explore Live Floor Inventory
+                    </button>
                 </div>
 
                 <!-- 微缩图标快捷直达现货（价格动态对齐库存最低价） -->
@@ -1671,7 +1827,97 @@
         </div>
     </section>
 
-    <!-- Material Promo Spotlights -->
+    <!-- NEW: Black Friday Mega Event Section (Featuring p5.png + Refrigerator & Storewide Bonuses) -->
+    <section class="bf-event-section" id="black-friday">
+        <div class="container">
+            <div class="bf-banner-wrapper">
+                <div style="text-align: center; max-width: 760px; margin: 0 auto 10px;">
+                    <span class="bf-header-badge">★ Limited Time Black Friday Event ★</span>
+                    <h2 style="color: #ffffff; font-size: 2.3rem; font-weight: 900; letter-spacing: -0.03em;">
+                        Black Friday Laundry & Refrigerator Specials
+                    </h2>
+                    <p style="color: #cbd5e1; font-size: 0.96rem; margin-top: 6px;">
+                        Extra instant discounts, 3-year warranty upgrades, $100 no-minimum store credit, and free hookup accessories while supplies last!
+                    </p>
+                </div>
+
+                <div class="bf-grid">
+                    <!-- Left Column: p5.png Laundry Black Friday Poster -->
+                    <div class="bf-poster-card">
+                        <div class="bf-poster-img-wrap">
+                            <img src="p5.png" alt="Black Friday Deals - Limited Time Savings on Laundry" onerror="this.src='p5.jpg'">
+                        </div>
+                        <div class="bf-poster-footer">
+                            <div>
+                                <div style="color: #fca5a5; font-size: 0.74rem; font-weight: 800; text-transform: uppercase;">Select Washers & Laundry Pairs</div>
+                                <div style="color: #ffffff; font-size: 0.95rem; font-weight: 800;">$75 OFF (or 3-Yr Warranty) • Sets $200 OFF</div>
+                            </div>
+                            <button class="btn-hero-primary" style="padding: 10px 18px; font-size: 0.84rem; min-height: 40px;" onclick="filterByExactType('Washer')">
+                                Shop Laundry Deals
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Refrigerator & Storewide Black Friday Perks -->
+                    <div class="bf-perks-panel">
+                        <div>
+                            <span style="color: #f87171; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;">
+                                Exclusive Refrigerator & Delivery Bonuses
+                            </span>
+                            <h3 style="color: #ffffff; font-size: 1.55rem; font-weight: 900; margin-top: 4px;">
+                                Buy a Refrigerator & Unlock 4 Huge Perks
+                            </h3>
+
+                            <div class="bf-perk-list">
+                                <div class="bf-perk-item">
+                                    <div class="bf-perk-icon">💵</div>
+                                    <div class="bf-perk-text">
+                                        <h4>Extra $100 Store Credit Toward Any Other Item</h4>
+                                        <p>Buy any qualifying refrigerator <em>(excludes compact / 2-door top-freezer models)</em> and receive a <strong>$100 Store Credit</strong> toward any other product in store — <strong>no minimum price limit!</strong></p>
+                                    </div>
+                                </div>
+
+                                <div class="bf-perk-item">
+                                    <div class="bf-perk-icon">🛡️</div>
+                                    <div class="bf-perk-text">
+                                        <h4>50% OFF Refrigerator Extended Warranty</h4>
+                                        <p>Upgrade your peace of mind for half the price! Get <strong>50% OFF extended warranty protection plans</strong> on any refrigerator purchase.</p>
+                                    </div>
+                                </div>
+
+                                <div class="bf-perk-item">
+                                    <div class="bf-perk-icon">🔌</div>
+                                    <div class="bf-perk-text">
+                                        <h4>FREE Hookup Accessories Included</h4>
+                                        <p>Receive a <strong>FREE water line</strong> with your refrigerator, plus <strong>FREE washer hoses or dryer power cords</strong> with every washer or dryer purchase <em>(dryer vent ducts excluded)</em>.</p>
+                                    </div>
+                                </div>
+
+                                <div class="bf-perk-item">
+                                    <div class="bf-perk-icon">🚚</div>
+                                    <div class="bf-perk-text">
+                                        <h4>FREE Basic Installation with Our Delivery</h4>
+                                        <p>Choose our local delivery service and our team will include <strong>FREE basic hookup and installation</strong> right in your home.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                            <button class="btn-hero-primary" style="flex: 1; justify-content: center;" onclick="filterByExactType('Refrigerator')">
+                                Browse Qualifying Refrigerators
+                            </button>
+                            <a href="tel:9102246282" class="btn-hero-secondary" style="display: inline-flex; align-items: center; justify-content: center;">
+                                Call 910-224-6282
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Material Promo Spotlights (Original p3.jpg & p2.jpg Preserved) -->
     <section class="spotlight-section" id="spotlights">
         <div class="container">
             <div style="text-align: center; margin-bottom: 36px;">
@@ -1683,17 +1929,17 @@
             </div>
 
             <div class="spotlight-grid">
-                <!-- Promo 1: Refrigerators -->
+                <!-- Promo 1: Refrigerators (p3.jpg) -->
                 <div class="spotlight-card">
                     <div class="spotlight-poster-wrap">
                         <img src="p3.jpg" alt="Refrigerators Clearance" class="spotlight-poster-img">
                     </div>
                     <div class="spotlight-content">
                         <div>
-                            <span class="spotlight-tag">French Door & Side-by-Side</span>
+                            <span class="spotlight-tag">French Door & Side-by-Side • Black Friday Bonus</span>
                             <h3 class="spotlight-title">Refrigerators Clearance: Open-Box & Scratch & Dent</h3>
                             <p class="spotlight-desc">
-                                Premium 3-door & 4-door French door refrigerators with built-in craft ice makers and beverage centers. Minor cosmetic marks on sides only; face panels in mint condition.
+                                Premium 3-door & 4-door French door and Side-by-Side refrigerators. <strong>Black Friday Special:</strong> Includes $100 Store Credit (excludes 2-door small fridges), 50% off extended warranty, free water line, and free installation with our delivery!
                             </p>
                         </div>
                         <div class="spotlight-actions">
@@ -1708,22 +1954,22 @@
                     </div>
                 </div>
 
-                <!-- Promo 2: Laundry -->
+                <!-- Promo 2: Laundry (p2.jpg) -->
                 <div class="spotlight-card">
                     <div class="spotlight-poster-wrap">
                         <img src="p2.jpg" alt="Scratch & Dent Laundry" class="spotlight-poster-img">
                     </div>
                     <div class="spotlight-content">
                         <div>
-                            <span class="spotlight-tag">Washers & Steam Dryers</span>
+                            <span class="spotlight-tag">Washers & Steam Dryers • Black Friday Bonus</span>
                             <h3 class="spotlight-title">Scratch & Dent, Perfect For Budget Shoppers</h3>
                             <p class="spotlight-desc">
-                                High-efficiency front load and smart impeller top load laundry pairs. Run-tested on our test bench with 7-day in-store guarantee and 1-year OnPoint/GE warranty.
+                                High-efficiency front load and top load laundry pairs. <strong>Black Friday Special:</strong> Select single washers get $75 OFF or a 3-Year Warranty upgrade; Washer + Dryer sets get $200 OFF + free hoses/power cords!
                             </p>
                         </div>
                         <div class="spotlight-actions">
                             <div>
-                                <span style="font-size: 0.75rem; color: var(--color-text-subtle); display: block;">Save $500 – $1,200 per Pair</span>
+                                <span style="font-size: 0.75rem; color: var(--color-text-subtle); display: block;">Extra $200 OFF Laundry Sets</span>
                                 <span class="spotlight-savings" id="spotlightPrice-Washer">Starting at ...</span>
                             </div>
                             <button class="btn-spotlight-shop" onclick="filterByExactType('Washer')">
@@ -1753,8 +1999,8 @@
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                 </div>
                 <div class="trust-content">
-                    <h5>1-Year Warranty Included</h5>
-                    <p>Official 1-Yr GE factory warranty; 1-Yr OnPoint warranty for all other brands.</p>
+                    <h5>1-Year Warranty (Up to 3-Yr Promo)</h5>
+                    <p>GE 1-Yr Official Factory Warranty; 1-Yr warranty on all other brands (3-Yr Black Friday promo on select washers).</p>
                 </div>
             </div>
             <div class="trust-item">
@@ -1762,8 +2008,8 @@
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7,14.14 2,9.27 8.91,8.26 12 2"></polygon></svg>
                 </div>
                 <div class="trust-content">
-                    <h5>Direct Liquidation Savings</h5>
-                    <p>Volume truckloads save you up to 70% off big-box retail MSRP.</p>
+                    <h5>Free Hookup Cords & Hoses</h5>
+                    <p>Free fridge water line, washer hoses, or dryer power cord included (excludes vent ducts).</p>
                 </div>
             </div>
             <div class="trust-item">
@@ -1771,8 +2017,8 @@
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
                 </div>
                 <div class="trust-content">
-                    <h5>Local Delivery & Haul-Away</h5>
-                    <p>Prompt delivery across Cumberland County with haul-away available.</p>
+                    <h5>Free Install w/ Our Delivery</h5>
+                    <p>Prompt delivery across Cumberland County with free basic installation included.</p>
                 </div>
             </div>
         </div>
@@ -1839,7 +2085,7 @@
                 <div>
                     <h3 style="color: #fff; font-size: 1.8rem; font-weight: 900; margin-bottom: 10px;">No Credit Needed Financing: Snap! Finance (In-Store Only)</h3>
                     <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px;">
-                        Take home your appliances today with <strong>low down payment</strong> and our <strong>90-day no interest payment option</strong>. Snap! Finance applications are processed directly <strong>at our showroom desk</strong> for immediate on-the-spot approval!
+                        Take home your Black Friday deals today with <strong>low down payment</strong> and our <strong>90-day no interest payment option</strong>. Snap! Finance applications are processed directly <strong>at our showroom desk</strong> for immediate on-the-spot approval!
                     </p>
                     <div class="partner-logos-wrap">
                         <span class="partner-pill snap-highlight">★ Apply In-Store with Snap!</span>
@@ -1867,7 +2113,7 @@
                 <div>
                     <span style="color: var(--color-brand-primary); font-size: 0.8rem; font-weight: 800; text-transform: uppercase;">Direct Walk-Ins Welcome</span>
                     <h3 style="font-size: 1.6rem; margin: 4px 0 8px;">Visit Appliances 4 Less</h3>
-                    <p style="color: var(--color-text-muted); font-size: 0.92rem; margin-bottom: 24px;">Inspect every model inside and out, test mechanical features on our diagnostic power bench, and choose between immediate vehicle pickup or white-glove home delivery.</p>
+                    <p style="color: var(--color-text-muted); font-size: 0.92rem; margin-bottom: 24px;">Inspect every model inside and out, test mechanical features on our diagnostic power bench, and choose between immediate vehicle pickup or local delivery with free basic installation.</p>
 
                     <div style="display: flex; gap: 16px; margin-bottom: 20px; align-items: flex-start;">
                         <div style="width: 42px; height: 42px; border-radius: var(--radius-sm); background: #fef2f2; color: var(--color-brand-primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
@@ -1941,7 +2187,7 @@
     </section>
 
     <!-- FAQ Accordion -->
-    <section class="faq-section">
+    <section class="faq-section" id="faq">
         <div class="container faq-wrapper">
             <div style="text-align: center; margin-bottom: 40px;">
                 <span style="color: var(--color-brand-primary); font-size: 0.82rem; font-weight: 800; text-transform: uppercase;">Help & Transparency</span>
@@ -1950,16 +2196,33 @@
 
             <div class="faq-item active">
                 <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>What are the Black Friday specials on Washers, Dryers, and Refrigerators?</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="faq-answer" style="max-height: 320px;">
+                    <div class="faq-answer-inner">
+                        <ul style="margin: 0 0 0 18px; line-height: 1.6;">
+                            <li><strong>Select Single Washers:</strong> Choose between an instant <strong>$75 OFF</strong> or a free <strong>upgrade to a 3-Year Warranty</strong>.</li>
+                            <li><strong>Washer + Dryer Sets:</strong> Take an extra <strong>$200 OFF</strong> the pair.</li>
+                            <li><strong>Qualifying Refrigerators (Excludes 2-Door Compact/Top-Freezer):</strong> Receive a <strong>$100 Store Credit</strong> (no minimum price limit, good toward any other item in store) + <strong>50% OFF Extended Warranty plans</strong>.</li>
+                            <li><strong>Free Accessories & Installation:</strong> Free refrigerator water line, washer hoses, or dryer power cord included with purchase (dryer vent ducts excluded), plus <strong>FREE basic installation</strong> when delivered by our team!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
                     <span>What warranty comes with my appliance?</span>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </button>
-                <div class="faq-answer" style="max-height: 250px;">
+                <div class="faq-answer">
                     <div class="faq-answer-inner">
-                        <p><strong>First 7 Days:</strong> Every unit is covered directly by our showroom with our 7-Day In-Store Guarantee (exchange or direct in-store remedy if any mechanical defect arises).</p>
-                        <p style="margin-top: 8px;"><strong>After 7 Days (1-Year Coverage):</strong></p>
+                        <p><strong>First 7 Days:</strong> Every unit is covered directly by our showroom with our 7-Day In-Store Guarantee.</p>
+                        <p style="margin-top: 8px;"><strong>Standard 1-Year Coverage & Black Friday Upgrades:</strong></p>
                         <ul style="margin: 6px 0 0 18px; line-height: 1.5;">
                             <li><strong>GE Appliances:</strong> Covered by GE's official 1-year manufacturer factory warranty.</li>
-                            <li><strong>All Other Brands (LG, Samsung, Whirlpool, KitchenAid, etc.):</strong> Covered by a comprehensive 1-year third-party warranty provided by <strong>OnPoint Warranty Solutions</strong>, covering functional parts and technician labor.</li>
+                            <li><strong>LG & All Other Brands:</strong> Covered by our 1-year warranty included with purchase (upgradeable to <strong>3-Year Warranty</strong> on select single washers during Black Friday, plus <strong>50% OFF extended warranties</strong> on refrigerators).</li>
                         </ul>
                     </div>
                 </div>
@@ -1979,24 +2242,12 @@
 
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>Where do your appliances come from?</span>
+                    <span>Do you offer delivery, installation, and hookup accessories?</span>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </button>
                 <div class="faq-answer">
                     <div class="faq-answer-inner">
-                        Our inventory is sourced directly from major brand manufacturers (LG, Samsung, Whirlpool, GE) through authorized liquidation programs, surplus overstock, and customer freight returns from national retailers. Every unit is tested on our run bench.
-                    </div>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>Do you offer delivery and hookup accessories?</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </button>
-                <div class="faq-answer">
-                    <div class="faq-answer-inner">
-                        Yes! We offer local professional delivery and haul-away. We also supply certified installation accessories including stainless steel washer hoses, 3-prong & 4-prong dryer cords, and aluminum vent ducts.
+                        Yes! During our Black Friday promotion, when you choose our local delivery service, <strong>basic installation is included FREE</strong>. We also include a <strong>FREE water line, washer hose set, or dryer power cord</strong> with your refrigerator, washer, or dryer purchase (aluminum dryer vent ducts are sold separately).
                     </div>
                 </div>
             </div>
@@ -2056,7 +2307,7 @@
                 </div>
 
                 <div style="background: #f8fafc; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 18px; font-size: 0.78rem; color: #64748b;">
-                    🛡️ <strong>No credit card required.</strong> 7-day in-store guarantee + 1-year GE/OnPoint warranty included.
+                    🛡️ <strong>No credit card required.</strong> Locks in your unit + applicable Black Friday bonuses for 24 hours.
                 </div>
 
                 <button type="submit" class="btn-hero-primary" style="width: 100%; justify-content: center;">
@@ -2114,6 +2365,7 @@
                 <div>
                     <h4 style="color: #ffffff; font-size: 0.95rem; font-weight: 800; margin-bottom: 16px;">Quick Categories</h4>
                     <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px;">
+                        <li><a href="#black-friday" style="color: #f87171; font-weight: 700;">🔥 Black Friday Deals</a></li>
                         <li><a href="#catalog" onclick="filterByExactType('Refrigerator')">French Door Refrigerators</a></li>
                         <li><a href="#catalog" onclick="filterByExactType('Washer')">Front & Top Load Washers</a></li>
                         <li><a href="#catalog" onclick="filterByExactType('Dryer')">Electric & Gas Dryers</a></li>
@@ -2202,6 +2454,23 @@
             return `https://www.appsheet.com/template/gettablefileurl?appName=${encodeURIComponent(APPSHEET_APP_NAME)}&tableName=${encodeURIComponent(APPSHEET_TABLE_NAME)}&fileName=${encodeURIComponent(raw)}`;
         }
 
+        function getBlackFridayPromoText(itemType) {
+            const low = (itemType || '').toLowerCase();
+            if (low.includes('dish')) {
+                return '🔥 Black Friday: Eligible for $100 Store Credit w/ Qualifying Fridge!';
+            }
+            if (low.includes('ref') || low.includes('fridge')) {
+                return '🔥 BF Deal: $100 Store Credit (Excl. 2-Door Small) + 50% Off Ext. Warranty + Free Water Line!';
+            }
+            if (low.includes('wash')) {
+                return '🔥 BF Deal: $75 OFF or 3-Yr Warranty ($200 OFF Set) + Free Hoses!';
+            }
+            if (low.includes('dry')) {
+                return '🔥 BF Deal: $200 OFF Washer + Dryer Set + Free Power Cord!';
+            }
+            return '🔥 Black Friday: Use Your $100 Fridge Store Credit Towards This Item!';
+        }
+
         async function fetchLiveInventory() {
             productGridContainer.innerHTML = `
                 <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
@@ -2234,8 +2503,6 @@
                         let outletPrice = (rawSale && rawSale > 0) ? rawSale : Math.round(msrp * 0.6);
 
                         const displayImg = resolveImageUrl(row['Image'], realType);
-
-                        // 统一成色
                         const unifiedLabel = 'Open Box / Scratch & Dent';
 
                         return {
@@ -2250,7 +2517,8 @@
                             imageUrl: displayImg,
                             warrantyDesc: brand.toUpperCase().includes('GE')
                                 ? '7-Day In-Store Guarantee + 1-Year Official GE Warranty'
-                                : '7-Day In-Store Guarantee + 1-Year Comprehensive OnPoint Warranty',
+                                : '7-Day In-Store Guarantee + 1-Year Warranty Included',
+                            bfPromo: getBlackFridayPromoText(realType),
                             note: row['Item Note'] || 'Certified 100% mechanically functional and test-bench run inspected.'
                         };
                     });
@@ -2270,7 +2538,6 @@
             }
         }
 
-        // 精确匹配各品类最低实际售价（优先处理 Dishwasher 避免与 Washer 冲突）
         function updateDynamicCategoryMinPrices() {
             const categoryMinPrices = {};
 
@@ -2278,20 +2545,13 @@
                 const lowType = (item.type || '').toLowerCase().trim();
                 let catKey = null;
 
-                // 1. 优先匹配 Dishwasher，防止被后方的 wash/washer 拦截
                 if (lowType.includes('dish') || lowType.includes('dishwasher')) {
                     catKey = 'Dishwasher';
-                }
-                // 2. 匹配冰箱
-                else if (lowType.includes('refrigerat') || lowType.includes('fridge')) {
+                } else if (lowType.includes('refrigerat') || lowType.includes('fridge')) {
                     catKey = 'Refrigerator';
-                }
-                // 3. 匹配洗衣机
-                else if (lowType.includes('washer') || lowType === 'wash') {
+                } else if (lowType.includes('washer') || lowType === 'wash') {
                     catKey = 'Washer';
-                }
-                // 4. 匹配烘干机
-                else if (lowType.includes('dryer') || lowType === 'dry') {
+                } else if (lowType.includes('dryer') || lowType === 'dry') {
                     catKey = 'Dryer';
                 }
 
@@ -2302,7 +2562,6 @@
                 }
             });
 
-            // 更新 Hero 区域微缩卡片最低价
             ['Refrigerator', 'Washer', 'Dryer', 'Dishwasher'].forEach(cat => {
                 const quickEl = document.getElementById(`quickPrice-${cat}`);
                 if (quickEl) {
@@ -2314,7 +2573,6 @@
                 }
             });
 
-            // 更新 Spotlight 推荐卡片的起步价格
             const refSpotlight = document.getElementById('spotlightPrice-Refrigerator');
             if (refSpotlight && categoryMinPrices['Refrigerator']) {
                 refSpotlight.textContent = `Starting at $${categoryMinPrices['Refrigerator'].toLocaleString()}`;
@@ -2459,7 +2717,9 @@
                             <h3 class="product-title">${escapeHtml(item.brand)} ${escapeHtml(item.model)}</h3>
                             <span class="product-model-code">SKU: ${escapeHtml(item.id)} | Type: ${escapeHtml(item.type)}</span>
 
-                            <div style="font-size: 0.76rem; color: #047857; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 4px;">
+                            <div class="bf-card-tag">${item.bfPromo}</div>
+
+                            <div style="font-size: 0.75rem; color: #047857; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 4px;">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                                 ${item.warrantyDesc}
                             </div>
@@ -2557,6 +2817,10 @@
                     <img src="${item.imageUrl}" alt="${escapeHtml(item.model)}" style="max-height: 220px; max-width: 100%; object-fit: contain;" onerror="this.src='p4.jpg'">
                 </div>
 
+                <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 10px; font-size: 0.82rem; color: #991b1b; font-weight: 700;">
+                    ${item.bfPromo}
+                </div>
+
                 <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 14px; font-size: 0.82rem; color: #166534;">
                     🛡️ <strong>Warranty Included:</strong> ${item.warrantyDesc}
                 </div>
@@ -2597,7 +2861,7 @@
             const item = rawInventoryData.find(x => x.id === id);
             if (item) {
                 document.getElementById('holdModalTitle').textContent = `Hold ${item.brand} ${item.model}`;
-                document.getElementById('holdModalSub').textContent = `Clearance Price: $${item.outletPrice.toLocaleString()} • 7-Day Guarantee & 1-Year Warranty Included`;
+                document.getElementById('holdModalSub').textContent = `Clearance Price: $${item.outletPrice.toLocaleString()} • 7-Day Guarantee, 1-Yr Warranty & Black Friday Perks Included`;
                 document.getElementById('holdProductSku').value = item.id;
             }
             document.getElementById('reserveModalOverlay').classList.add('active');
