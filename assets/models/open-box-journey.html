@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From the superstore to Appliances 4 Less</title>
+<link rel="icon" href="./appliances-4-less-original.png" type="image/png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111c20;color:#f4f0e6;font:16px/1.5 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:clamp(18px,4vw,54px)}header,footer,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:22px}h1{font-size:clamp(24px,4vw,48px);line-height:1.05;letter-spacing:-.055em;margin:0}a{color:#addfcc;text-underline-offset:4px}#view{position:relative;height:clamp(320px,56vh,620px);background:#c7d3d1;border-radius:12px;overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}#hint{position:absolute;bottom:10px;right:12px;margin:0;color:#263832;background:#e8f0e9df;border-radius:5px;padding:4px 9px;font-size:12px;pointer-events:none}nav{margin:16px 0;gap:8px}button{cursor:pointer;border:1px solid #596762;border-radius:6px;background:#19282a;color:inherit;padding:.55em .95em;font:inherit}button[aria-current=true]{background:#b1e4cf;color:#102820;border-color:#b1e4cf}button:disabled{opacity:.6;cursor:default}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #ffa969;outline-offset:2px}footer{border-top:1px solid #465453;padding-top:16px;align-items:flex-start}#toggle{min-width:6rem}#description{flex:1;min-width:220px;margin:3px 0;color:#d6dfda;max-width:65ch}#status{position:absolute;top:12px;left:16px;color:#182623;margin:0}
+body{background:#101619;color:#f3ede2;font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1440px}
+header{align-items:baseline}h1{font-family:Outfit,'Segoe UI Variable Display','Segoe UI',sans-serif;font-size:clamp(1.85rem,3.8vw,3.6rem);font-weight:650;letter-spacing:-.038em;line-height:1.12;text-wrap:balance}
+header a{font-size:14px;text-underline-offset:5px;color:#d5c2a4}
+#view{border-radius:5px;height:clamp(320px,60vh,690px);background:#20272b;border:1px solid #465055}
+#hint,#status{font-size:12px;color:#ece7dd;background:#172126df;border:1px solid #536064;border-radius:3px;padding:4px 9px}
+nav{gap:0;border-bottom:1px solid #424d51;margin:8px 0 0}
+nav button{background:transparent;border:0;border-radius:0;border-bottom:2px solid transparent;color:#c6d0d0;padding:.85em 1em;font-weight:550}
+#description{font-size:clamp(1rem,1.18vw,1.125rem);line-height:1.6;max-width:68ch}
+nav button[aria-current=true]{color:#f0c48f;background:transparent;border-bottom-color:#e2ae70}
+footer{border:0;padding-top:18px;align-items:baseline}#toggle{color:#192022;background:#e9d8c1;border:0}
+@media(max-width:540px){main{padding:14px}header{gap:7px}nav button{padding:.75em .5em;font-size:14px}footer{align-items:flex-start}}
+body{background:#090d15}
+main{max-width:none;padding:0}
+#viewer{max-width:1600px;margin:auto;padding:clamp(12px,2vw,28px);box-sizing:border-box}
+.scroll-story #viewer{display:flex;flex-direction:column;height:100svh;position:sticky;top:0;background:#090d15}
+.scroll-story main{height:620svh}
+.brandbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:.75rem;color:#c6cbd1;font:600 .72rem/1.2 ui-monospace,monospace;letter-spacing:.085em}
+.brandbar img{width:clamp(152px,19vw,245px);height:auto;display:block}
+header{margin:0 0 .65rem}h1{font-size:clamp(1.6rem,3.2vw,3rem)}
+#view{isolation:isolate;border-color:#343d45;flex:1;min-height:0}
+#cue{position:absolute;bottom:1.1rem;left:1.1rem;font:650 .78rem/1.2 ui-monospace,monospace;letter-spacing:.12em;color:white;text-shadow:0 1px 6px #000;pointer-events:none}
+#damage-marker{position:absolute;pointer-events:none;width:24px;height:24px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #ffd18e;box-shadow:0 0 0 3px #17191655}
+#damage-marker span{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#171b20ed;color:#ffe2b4;padding:4px 8px;font:600 11px/1.3 ui-monospace,monospace}
+#progress{position:absolute;bottom:0;left:0;width:100%;height:3px;background:#ef3447;transform:scaleX(0);transform-origin:left}
+nav{gap:0;margin-top:.25rem}nav button{padding:.62em .85em;font-size:clamp(.76rem,1.1vw,.95rem)}
+footer{padding-top:.65rem}#description{max-width:82ch;line-height:1.4}
+.inventory-link{display:block;background:#eeeae3;color:#142134;text-align:center;padding:1.5rem;font-size:1.1rem;font-weight:650}
+@media(max-width:768px){.scroll-story main{height:460svh}.brandbar{padding-bottom:.55rem}#viewer{padding:10px}nav button{padding:.4em .55em}footer{gap:7px}#description{font-size:.88rem}#hint{display:none}}
+@media(max-height:550px){.scroll-story #viewer{overflow-y:auto}#view{min-height:38svh}header{margin-bottom:.25rem}}
+body,.scroll-story #viewer{background:#f2f6fb;color:#102e50}.brandbar,#description,nav button{color:#385675}header a,.inventory-link{color:#1354a0;background:white}nav button[aria-current=true]{color:#114c90;border-bottom-color:#c02135}#toggle{background:#124e93;color:white}
+</style>
+<main>
+<article id="viewer"><div class="brandbar"><a href="../../index.html"><img src="./appliances-4-less-original.png" alt="Appliances 4 Less home"></a><span>FAYETTEVILLE, NC</span></div>
+<header><h1>From stock to showroom</h1><a href="./open-box-journey.glb" download>Download 3D model ↓</a></header>
+<div id="view"><canvas aria-label="Follow a dented refrigerator from superstore receiving to function testing and sale on the Appliances 4 Less showroom floor." tabindex="0"></canvas><p id="status" role="status">Loading model…</p><div id="damage-marker" aria-hidden="true" hidden><span>Dock contact</span></div><p id="hint">Drag or use arrow keys to rotate</p></div>
+<nav aria-label="Journey stages"><button data-time="-5" aria-current="true">Superstore</button><button data-time="3.6">Dock impact</button><button data-time="8.55">Open-box grading</button><button data-time="12.4">Load the trailer</button><button data-time="18">Direct freight</button><button data-time="25">Function test</button><button data-time="35.8">Showroom floor</button></nav>
+<footer><button id="toggle" disabled>Play journey</button><p id="description" aria-live="polite">A delivery passes the appliance aisles and pulls up to the superstore’s receiving dock. Follow the boxed refrigerator on the flatbed.</p></footer>
+</article></main><a class="inventory-link" href="../../index.html#shop-by-category">See showroom starting prices →</a>
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+import {loadJourneyScene} from '../../js/animations/journey-scene.js';
+import {journeyChapter} from '../../js/animations/journey-chapters.js';
+const canvas=document.querySelector('canvas'), frame=document.querySelector('#view'), status=document.querySelector('#status');
+const toggle=document.querySelector('#toggle'), buttons=[...document.querySelectorAll('[data-time]')];
+const cue=document.createElement('span'),progress=document.createElement('span');
+cue.id='cue';progress.id='progress';frame.append(cue,progress);
+const captions=[document.querySelector('#description').textContent,
+    'As the pallet comes off the truck, the right side of the carton catches the dock guard. The carton buckles at the point of contact.',
+    'The retailer opens the carton and finds a dent in the right side panel at the same spot. This refrigerator goes back into inventory as open-box, scratch-and-dent stock.',
+    'A freight truck backs up to the dock. The side curtains rise and the pallet jack rolls the tagged refrigerator into the trailer.',
+    'The same tagged refrigerator leaves retailer inventory and travels directly to the Appliances 4 Less warehouse.',
+    'Appliances 4 Less records the serial number and checks power, controls and cooling. The test bench displays PASS only after every check is complete and successful.',
+    'Once it passes every function check, the refrigerator moves to our showroom. Call or text us for available models and today’s prices.'];
+async function initializeViewer(){
+    let scene;
+    try { scene=await loadJourneyScene({canvas,frame,marker:document.querySelector('#damage-marker')}); }
+    catch {status.textContent='3D preview unavailable. Download the model to open it in a viewer.';return;}
+    let duration=scene.duration,time=-5,playing=false,previous=0,angle=0,stage=-1;
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    const mobile=matchMedia('(max-width: 768px)');
+    const story=document.querySelector('main'),viewer=document.querySelector('#viewer');
+    function span(){return Math.max(1,story.offsetHeight-viewer.offsetHeight);}
+    function alignScroll(){
+        if(document.body.classList.contains('scroll-story'))window.scrollTo(0,story.offsetTop+span()*(time+5)/(duration+5));
+    }
+    let scrollFrame=0,seek=null;
+    function scrub(){
+        scrollFrame=0;
+        if(playing||seek||motion.matches)return;
+        const p=T.MathUtils.clamp((window.scrollY-story.offsetTop)/span(),0,1);
+        time=-5+p*(duration+5);render();
+    }
+    function mode(){
+        if(motion.matches)interruptPlay();
+        document.body.classList.toggle('scroll-story',!motion.matches);
+        if(!motion.matches)alignScroll();
+        render();
+    }
+    motion.addEventListener('change',mode);
+    window.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(scrub);},{passive:true});
+    function interruptPlay(){if(seek){cancelAnimationFrame(frameRequest);seek=null;}if(playing){playing=false;toggle.textContent='Resume';}}
+    window.addEventListener('wheel',interruptPlay,{passive:true});
+    window.addEventListener('touchstart',interruptPlay,{passive:true});
+    window.addEventListener('keydown',e=>{if(['PageUp','PageDown','ArrowUp','ArrowDown','Home','End'].includes(e.key))interruptPlay();});
+    function render(){
+        scene.draw(time,angle);
+        progress.style.transform='scaleX('+((time+5)/(duration+5))+')';
+        cue.textContent=time<-3?(motion.matches?'Choose a chapter':mobile.matches?'SWIPE UP TO EXPLORE ↑':'SCROLL TO EXPLORE ↓'):'';
+        const index=journeyChapter(time);
+        if(stage!==index){
+            stage=index;buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
+            document.querySelector('#description').textContent=captions[index];
+        }
+    }
+    function tick(now){
+        if(!playing)return;
+        time=Math.min(duration,time+Math.min((now-previous)/1000,.1));previous=now;alignScroll();render();
+        if(time<duration)frameRequest=requestAnimationFrame(tick);else{playing=false;toggle.textContent='Replay';}
+    }
+    function seekFrame(now){
+        if(!seek)return;
+        const u=Math.min(1,(now-seek.started)/seek.length);
+        time=T.MathUtils.lerp(seek.from,seek.to,u*u*(3-2*u));alignScroll();render();
+        if(u<1){frameRequest=requestAnimationFrame(seekFrame);return;}
+        const resume=seek.resume;seek=null;
+        if(resume){playing=true;previous=now;toggle.textContent='Pause';frameRequest=requestAnimationFrame(tick);}
+    }
+    buttons.forEach((b,i)=>{b.disabled=true;b.onclick=()=>{
+        cancelAnimationFrame(frameRequest);playing=false;seek=null;toggle.textContent='Play journey';
+        const target=Number(b.dataset.time);
+        if(motion.matches){time=i===1?4.62:i===5?28.6:target;angle=0;render();return;}
+        seek={from:time,to:target,started:performance.now(),length:Math.min(2800,420+Math.abs(target-time)*110),
+            resume:i===1||i===3||i===4||i===5};
+        frameRequest=requestAnimationFrame(seekFrame);
+    };});
+    toggle.onclick=()=>{cancelAnimationFrame(frameRequest);seek=null;playing=!playing;toggle.textContent=playing?'Pause':'Resume';if(playing){if(time>=duration-.02)time=-5;previous=performance.now();frameRequest=requestAnimationFrame(tick);}};
+    let frameRequest=0,drag;
+    canvas.onpointerdown=e=>{drag=e.clientX;canvas.setPointerCapture(e.pointerId);};
+    canvas.onpointermove=e=>{if(drag===undefined)return;angle+=(drag-e.clientX)*.009;drag=e.clientX;render();};
+    canvas.onlostpointercapture=()=>{drag=undefined;};
+    canvas.onkeydown=e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();angle+=e.key==='ArrowLeft'?-.12:.12;render();};
+    new ResizeObserver(render).observe(frame);
+    status.hidden=true;toggle.disabled=false;buttons.forEach(b=>b.disabled=false);mode();
+}
+initializeViewer();
+</script>
+</html>

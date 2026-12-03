@@ -1,0 +1,42 @@
+:root {
+    --bg-primary: #f1f5fa;
+    --bg-surface: #ffffff;
+    --bg-glass: rgba(255, 255, 255, 0.95);
+    --border-hairline: 1px solid #cfdae6;
+    --border-active: 1px solid rgba(239, 68, 68, 0.55);
+    --text-primary: #102f52;
+    --text-secondary: #495f75;
+    --accent-crimson: #b82137;
+    --accent-amber: #F59E0B;
+    --accent-emerald: #087150;
+
+    --color-brand-primary: #114e8e;
+    --color-brand-primary-hover: #083768;
+    --color-brand-blue: #135697;
+    --color-brand-navy: #0b2e57;
+    --color-brand-navy-light: #154576;
+    --color-brand-navy-subtle: #172033;
+    --color-accent-amber: var(--accent-amber);
+    --color-accent-emerald: var(--accent-emerald);
+    --color-surface-bg: var(--bg-primary);
+    --color-surface-card: var(--bg-surface);
+    --color-text-main: var(--text-primary);
+    --color-text-muted: var(--text-secondary);
+    --color-text-subtle: var(--text-secondary);
+    --color-border: #cfdae6;
+    --color-border-light: #e0e7ef;
+
+    --font-display: 'Outfit', -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+
+    --shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.24);
+    --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.24);
+    --shadow-elevated: 0 12px 28px -6px rgba(0, 0, 0, 0.42), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+    --shadow-float: 0 20px 35px -10px rgba(0, 0, 0, 0.5);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-full: 9999px;
+    --transition-smooth: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}

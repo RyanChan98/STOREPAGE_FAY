@@ -2,1705 +2,61 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="description" content="APPLIANCES 4 LESS (FAYETTEVILLE) - Black Friday Deals! Shop certified open box, scratch & dent appliances up to 70% off with 1-year warranty, free hookup cords/hoses, and $100 store credit on qualifying refrigerators.">
-    <title>Appliances 4 Less Fayetteville | Black Friday Deals — Up to 70% Off</title>
+    <link rel="icon" href="./assets/models/appliances-4-less-original.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="See how open-box appliances reach Appliances 4 Less Fayetteville. Follow a refrigerator through inspection, then explore starting prices or ask our Fayetteville team for a quote.">
+    <title>Appliances 4 Less Fayetteville | Open-Box Appliances &amp; Holiday Deals</title>
 
     <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --color-brand-primary: #dc2626;
-            --color-brand-primary-hover: #b91c1c;
-            --color-brand-blue: #2563eb;
-            --color-brand-navy: #091322;
-            --color-brand-navy-light: #12223c;
-            --color-brand-navy-subtle: #1e355b;
-            --color-accent-amber: #f59e0b;
-            --color-accent-emerald: #059669;
-            --color-surface-bg: #f8fafc;
-            --color-surface-card: #ffffff;
-            --color-text-main: #0f172a;
-            --color-text-muted: #64748b;
-            --color-text-subtle: #94a3b8;
-            --color-border: #e2e8f0;
-            --color-border-light: #f1f5f9;
-
-            --font-display: 'Outfit', -apple-system, sans-serif;
-            --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
-
-            --shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
-            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-            --shadow-elevated: 0 12px 28px -6px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-            --shadow-float: 0 20px 35px -10px rgba(15, 23, 42, 0.18);
-
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 18px;
-            --radius-full: 9999px;
-            --transition-smooth: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            width: 100%;
-            max-width: 100%;
-            overflow-x: hidden;
-        }
-
-        body {
-            background-color: var(--color-surface-bg);
-            color: var(--color-text-main);
-            font-family: var(--font-body);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            width: 100%;
-            max-width: 100vw;
-            overflow-x: hidden !important;
-            position: relative;
-            padding-bottom: 0px;
-        }
-
-        h1, h2, h3, h4, h5, h6 {
-            font-family: var(--font-display);
-            color: var(--color-brand-navy);
-            letter-spacing: -0.025em;
-            line-height: 1.2;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        button {
-            font-family: var(--font-body);
-            border: none;
-            outline: none;
-            background: none;
-            cursor: pointer;
-        }
-
-        .container {
-            max-width: 1280px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        .top-strip {
-            background: var(--color-brand-navy);
-            color: #e2e8f0;
-            font-size: 0.82rem;
-            font-weight: 500;
-            padding: 9px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .top-strip-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .top-badge-live {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(220, 38, 38, 0.28);
-            color: #fecaca;
-            border: 1px solid rgba(220, 38, 38, 0.55);
-            padding: 2px 9px;
-            border-radius: var(--radius-full);
-            font-size: 0.72rem;
-            font-weight: 800;
-            text-transform: uppercase;
-        }
-
-        .pulse-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--color-brand-primary);
-            animation: pulse-ring 2s infinite;
-        }
-
-        @keyframes pulse-ring {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 5px rgba(220, 38, 38, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
-        }
-
-        .top-strip-links {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            font-size: 0.8rem;
-        }
-
-        .top-strip-links a:hover {
-            color: #ffffff;
-            text-decoration: underline;
-        }
-
-        header.site-header {
-            background: #ffffff;
-            border-bottom: 1px solid var(--color-border);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            transition: var(--transition-smooth);
-            width: 100%;
-            box-shadow: var(--shadow-subtle);
-        }
-
-        .nav-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 0;
-            gap: 20px;
-            width: 100%;
-        }
-
-        .brand-logo-group {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .brand-logo-img {
-            height: 38px;
-            width: auto;
-            object-fit: contain;
-            display: block;
-        }
-
-        .local-brand-subbadge {
-            margin-top: 3px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 2px 7px;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 4px;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
-        }
-
-        .local-brand-subbadge svg {
-            flex-shrink: 0;
-        }
-
-        .local-brand-subbadge .badge-text-primary {
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 0.04em;
-            color: #1e3a8a;
-            font-family: var(--font-display);
-            line-height: 1;
-        }
-
-        .local-brand-subbadge .badge-text-state {
-            color: var(--color-brand-primary);
-        }
-
-        .main-nav-links {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            list-style: none;
-        }
-
-        .main-nav-links a {
-            font-size: 0.92rem;
-            font-weight: 700;
-            color: var(--color-text-main);
-            transition: var(--transition-smooth);
-            padding: 6px 0;
-        }
-
-        .main-nav-links a:hover {
-            color: var(--color-brand-primary);
-        }
-
-        .nav-link-bf {
-            color: var(--color-brand-primary) !important;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: #fef2f2;
-            padding: 4px 12px !important;
-            border-radius: var(--radius-full);
-            border: 1px solid #fecaca;
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .phone-badge {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 16px;
-            border-radius: var(--radius-full);
-            background: #f1f5f9;
-            color: var(--color-brand-navy);
-            font-size: 0.88rem;
-            font-weight: 700;
-        }
-
-        .phone-badge svg {
-            color: var(--color-brand-primary);
-        }
-
-        .btn-reserve-nav {
-            background: var(--color-brand-primary);
-            color: #ffffff;
-            padding: 10px 22px;
-            border-radius: var(--radius-full);
-            font-size: 0.88rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: var(--transition-smooth);
-            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.3);
-        }
-
-        .btn-reserve-nav:hover {
-            background: var(--color-brand-primary-hover);
-        }
-
-        .mobile-hamburger-btn {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            width: 44px;
-            height: 44px;
-            border-radius: var(--radius-sm);
-            background: #f8fafc;
-            border: 1px solid var(--color-border);
-            color: var(--color-brand-navy);
-            cursor: pointer;
-            transition: var(--transition-smooth);
-        }
-
-        .mobile-hamburger-btn:active {
-            background: #e2e8f0;
-        }
-
-        .mobile-drawer-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(9, 19, 34, 0.65);
-            backdrop-filter: blur(4px);
-            z-index: 2000;
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition-smooth);
-        }
-
-        .mobile-drawer-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .mobile-drawer-panel {
-            position: fixed;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            width: 82%;
-            max-width: 320px;
-            background: #ffffff;
-            z-index: 2100;
-            box-shadow: var(--shadow-float);
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            transform: translateX(100%);
-            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-            overflow-y: auto;
-        }
-
-        .mobile-drawer-overlay.active .mobile-drawer-panel {
-            transform: translateX(0);
-        }
-
-        .mobile-drawer-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--color-border);
-            margin-bottom: 20px;
-        }
-
-        .mobile-drawer-links {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .mobile-drawer-links a {
-            display: block;
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--color-brand-navy);
-            padding: 8px 0;
-            border-bottom: 1px dashed var(--color-border-light);
-        }
-
-        .hero-section {
-            background: linear-gradient(135deg, #091322 0%, #12223c 55%, #182e52 100%);
-            color: #ffffff;
-            padding: 50px 0 60px;
-            position: relative;
-            overflow: hidden;
-            width: 100%;
-        }
-
-        .hero-pattern {
-            position: absolute;
-            inset: 0;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-            background-size: 28px 28px;
-            opacity: 0.6;
-            pointer-events: none;
-        }
-
-        .hero-glow {
-            position: absolute;
-            top: -15%;
-            right: 10%;
-            width: 550px;
-            height: 550px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(220, 38, 38, 0.28) 0%, rgba(9, 19, 34, 0) 70%);
-            pointer-events: none;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 44px;
-            align-items: center;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(220, 38, 38, 0.2);
-            border: 1px solid rgba(248, 113, 113, 0.45);
-            padding: 6px 14px;
-            border-radius: var(--radius-full);
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #fecaca;
-            margin-bottom: 18px;
-        }
-
-        .hero-heading {
-            font-size: 3.2rem;
-            font-weight: 900;
-            color: #ffffff;
-            line-height: 1.12;
-            margin-bottom: 18px;
-            letter-spacing: -0.035em;
-        }
-
-        .hero-heading .text-gradient {
-            background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-desc {
-            font-size: 1.05rem;
-            color: #cbd5e1;
-            margin-bottom: 26px;
-            max-width: 540px;
-            line-height: 1.6;
-        }
-
-        .hero-cta-group {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            flex-wrap: wrap;
-            margin-bottom: 28px;
-        }
-
-        .btn-hero-primary {
-            background: var(--color-brand-primary);
-            color: #ffffff;
-            padding: 14px 28px;
-            border-radius: var(--radius-md);
-            font-size: 0.95rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: var(--transition-smooth);
-            box-shadow: 0 8px 24px rgba(220, 38, 38, 0.4);
-            min-height: 46px;
-        }
-
-        .btn-hero-primary:hover {
-            background: var(--color-brand-primary-hover);
-        }
-
-        .btn-hero-secondary {
-            background: rgba(255, 255, 255, 0.1);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            padding: 14px 26px;
-            border-radius: var(--radius-md);
-            font-size: 0.95rem;
-            font-weight: 700;
-            transition: var(--transition-smooth);
-            min-height: 46px;
-        }
-
-        .hero-quick-grid {
-            margin-top: 24px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            width: 100%;
-        }
-
-        .quick-nav-card {
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: var(--radius-md);
-            padding: 10px 6px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            cursor: pointer;
-            transition: var(--transition-smooth);
-        }
-
-        .quick-nav-card:hover, .quick-nav-card:active {
-            background: rgba(220, 38, 38, 0.25);
-            border-color: rgba(248, 113, 113, 0.5);
-            transform: translateY(-2px);
-        }
-
-        .quick-nav-icon {
-            font-size: 1.4rem;
-            margin-bottom: 4px;
-            line-height: 1;
-        }
-
-        .quick-nav-title {
-            font-size: 0.76rem;
-            font-weight: 800;
-            color: #ffffff;
-            white-space: nowrap;
-        }
-
-        .quick-nav-sub {
-            font-size: 0.65rem;
-            color: #94a3b8;
-            margin-top: 1px;
-            font-weight: 700;
-        }
-
-        .hero-poster-frame {
-            position: relative;
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            box-shadow: var(--shadow-float);
-            border: 2px solid rgba(255, 255, 255, 0.15);
-            background: #000000;
-            aspect-ratio: 1 / 1;
-            max-width: 480px;
-            margin: 0 auto;
-            width: 100%;
-        }
-
-        .hero-poster-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .hero-poster-badge {
-            position: absolute;
-            bottom: 16px;
-            left: 16px;
-            right: 16px;
-            background: rgba(9, 19, 34, 0.88);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            padding: 12px 18px;
-            border-radius: var(--radius-md);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        /* Black Friday Mega Event Section */
-        .bf-event-section {
-            padding: 52px 0 24px;
-            width: 100%;
-        }
-
-        .bf-banner-wrapper {
-            background: linear-gradient(135deg, #090d16 0%, #170f1c 55%, #2a0a12 100%);
-            border: 2px solid rgba(220, 38, 38, 0.45);
-            border-radius: var(--radius-lg);
-            padding: 36px;
-            color: #ffffff;
-            box-shadow: var(--shadow-float);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .bf-header-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #dc2626;
-            color: #ffffff;
-            font-size: 0.78rem;
-            font-weight: 900;
-            padding: 5px 14px;
-            border-radius: var(--radius-full);
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
-
-        .bf-grid {
-            display: grid;
-            grid-template-columns: 0.95fr 1.05fr;
-            gap: 32px;
-            align-items: stretch;
-            margin-top: 20px;
-        }
-
-        .bf-poster-card {
-            background: #ffffff;
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            box-shadow: var(--shadow-elevated);
-        }
-
-        .bf-poster-img-wrap {
-            width: 100%;
-            background: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 10px;
-        }
-
-        .bf-poster-img-wrap img {
-            width: 100%;
-            height: auto;
-            max-height: 490px;
-            object-fit: contain;
-            display: block;
-            border-radius: var(--radius-sm);
-        }
-
-        .bf-poster-footer {
-            background: #0f172a;
-            padding: 16px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-top: auto;
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .bf-perks-panel {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: var(--radius-md);
-            padding: 28px;
-        }
-
-        .bf-perk-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            margin: 20px 0 24px;
-        }
-
-        .bf-perk-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            background: rgba(9, 19, 34, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-left: 4px solid #dc2626;
-            padding: 14px 16px;
-            border-radius: var(--radius-sm);
-        }
-
-        .bf-perk-icon {
-            font-size: 1.45rem;
-            line-height: 1;
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-
-        .bf-perk-text h4 {
-            color: #ffffff;
-            font-size: 1.02rem;
-            font-weight: 800;
-            margin-bottom: 3px;
-        }
-
-        .bf-perk-text p {
-            color: #cbd5e1;
-            font-size: 0.85rem;
-            line-height: 1.48;
-        }
-
-        .spotlight-section {
-            padding: 36px 0 20px;
-            width: 100%;
-        }
-
-        .spotlight-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 28px;
-            width: 100%;
-        }
-
-        .spotlight-card {
-            background: #ffffff;
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            box-shadow: var(--shadow-card);
-            display: flex;
-            flex-direction: column;
-            transition: var(--transition-smooth);
-            width: 100%;
-        }
-
-        .spotlight-poster-wrap {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            max-height: 380px;
-            overflow: hidden;
-            background: #000;
-        }
-
-        .spotlight-poster-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .spotlight-content {
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            justify-content: space-between;
-        }
-
-        .spotlight-tag {
-            font-size: 0.78rem;
-            font-weight: 800;
-            color: var(--color-brand-primary);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 6px;
-        }
-
-        .spotlight-title {
-            font-size: 1.4rem;
-            font-weight: 900;
-            color: var(--color-brand-navy);
-            line-height: 1.25;
-            margin-bottom: 10px;
-        }
-
-        .spotlight-desc {
-            font-size: 0.9rem;
-            color: var(--color-text-muted);
-            margin-bottom: 18px;
-            line-height: 1.55;
-        }
-
-        .spotlight-actions {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            border-top: 1px dashed var(--color-border);
-            padding-top: 16px;
-        }
-
-        .spotlight-savings {
-            font-size: 1.15rem;
-            font-weight: 900;
-            color: var(--color-brand-primary);
-            font-family: var(--font-display);
-        }
-
-        .btn-spotlight-shop {
-            background: var(--color-brand-navy);
-            color: #ffffff;
-            padding: 10px 18px;
-            border-radius: var(--radius-sm);
-            font-size: 0.85rem;
-            font-weight: 700;
-            transition: var(--transition-smooth);
-            min-height: 42px;
-        }
-
-        .trust-strip {
-            background: #ffffff;
-            border-top: 1px solid var(--color-border);
-            border-bottom: 1px solid var(--color-border);
-            padding: 24px 0;
-            margin-top: 44px;
-            width: 100%;
-        }
-
-        .trust-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
-            width: 100%;
-        }
-
-        .trust-item {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .trust-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: var(--radius-md);
-            background: #fef2f2;
-            color: var(--color-brand-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .trust-content h5 {
-            font-size: 0.95rem;
-            font-weight: 800;
-            color: var(--color-brand-navy);
-            margin-bottom: 2px;
-        }
-
-        .trust-content p {
-            font-size: 0.8rem;
-            color: var(--color-text-muted);
-        }
-
-        .catalog-section {
-            padding: 56px 0;
-            width: 100%;
-        }
-
-        .section-header-row {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-            gap: 16px;
-            width: 100%;
-        }
-
-        .section-title-wrap h2 {
-            font-size: 2.1rem;
-            font-weight: 900;
-            color: var(--color-brand-navy);
-            margin-bottom: 6px;
-        }
-
-        .section-title-wrap p {
-            font-size: 0.98rem;
-            color: var(--color-text-muted);
-        }
-
-        .btn-grading-guide {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #ffffff;
-            color: var(--color-brand-navy);
-            border: 1px solid var(--color-border);
-            padding: 9px 16px;
-            border-radius: var(--radius-full);
-            font-size: 0.85rem;
-            font-weight: 700;
-            transition: var(--transition-smooth);
-            min-height: 40px;
-        }
-
-        .btn-grading-guide:hover {
-            border-color: var(--color-brand-primary);
-            color: var(--color-brand-primary);
-        }
-
-        .filter-dock {
-            background: #ffffff;
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-lg);
-            padding: 16px 20px;
-            margin-bottom: 28px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            box-shadow: var(--shadow-subtle);
-            width: 100%;
-            max-width: 100%;
-        }
-
-        .filter-row-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            width: 100%;
-        }
-
-        .category-pills {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .pill-btn {
-            background: #f1f5f9;
-            color: var(--color-text-main);
-            padding: 8px 18px;
-            border-radius: var(--radius-full);
-            font-size: 0.86rem;
-            font-weight: 700;
-            transition: var(--transition-smooth);
-            cursor: pointer;
-            white-space: nowrap;
-            min-height: 38px;
-            flex-shrink: 0;
-        }
-
-        .pill-btn:hover {
-            background: #e2e8f0;
-        }
-
-        .pill-btn.active {
-            background: var(--color-brand-navy);
-            color: #ffffff;
-        }
-
-        .search-sort-wrap {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex: 1;
-            max-width: 440px;
-            justify-content: flex-end;
-            width: 100%;
-        }
-
-        .search-box {
-            position: relative;
-            width: 100%;
-        }
-
-        .search-box input {
-            width: 100%;
-            padding: 10px 16px 10px 38px;
-            border-radius: var(--radius-full);
-            border: 1px solid var(--color-border);
-            font-family: var(--font-body);
-            font-size: 0.88rem;
-            background: #f8fafc;
-            outline: none;
-            min-height: 42px;
-        }
-
-        .search-box svg {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--color-text-subtle);
-            pointer-events: none;
-        }
-
-        .select-sort {
-            background: #f8fafc;
-            border: 1px solid var(--color-border);
-            padding: 10px 14px;
-            border-radius: var(--radius-full);
-            font-family: var(--font-body);
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--color-text-main);
-            outline: none;
-            cursor: pointer;
-            min-height: 42px;
-            flex-shrink: 0;
-        }
-
-        .mobile-category-select-wrap {
-            display: none;
-            width: 100%;
-        }
-
-        .select-category-mobile {
-            width: 100%;
-            background: #f1f5f9;
-            border: 1px solid var(--color-border);
-            padding: 11px 16px;
-            border-radius: var(--radius-full);
-            font-family: var(--font-body);
-            font-size: 0.9rem;
-            font-weight: 800;
-            color: var(--color-brand-navy);
-            outline: none;
-            cursor: pointer;
-            min-height: 44px;
-            appearance: none;
-            -webkit-appearance: none;
-            background-image: url("data:image/svg+xml;utf8,<svg fill='%23091322' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
-            background-repeat: no-repeat;
-            background-position: right 14px center;
-        }
-
-        .filter-row-bottom {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.82rem;
-            color: var(--color-text-muted);
-            border-top: 1px solid var(--color-border-light);
-            padding-top: 12px;
-            flex-wrap: wrap;
-            width: 100%;
-        }
-
-        .condition-filter-pill {
-            padding: 6px 14px;
-            border-radius: var(--radius-full);
-            border: 1px solid var(--color-border);
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: var(--transition-smooth);
-            background: #ffffff;
-            color: var(--color-text-main);
-            white-space: nowrap;
-            min-height: 34px;
-        }
-
-        .condition-filter-pill.active {
-            border-color: var(--color-brand-primary);
-            background: #fef2f2;
-            color: var(--color-brand-primary);
-        }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
-            gap: 24px;
-            width: 100%;
-        }
-
-        .product-card {
-            background: var(--color-surface-card);
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--color-border);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            box-shadow: var(--shadow-subtle);
-            transition: var(--transition-smooth);
-            position: relative;
-            width: 100%;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-elevated);
-        }
-
-        .product-media-wrap {
-            position: relative;
-            background: #f8fafc;
-            height: 225px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            overflow: hidden;
-            border-bottom: 1px solid var(--color-border-light);
-        }
-
-        .product-media-wrap img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            transition: transform 0.3s ease;
-        }
-
-        .product-card:hover .product-media-wrap img {
-            transform: scale(1.04);
-        }
-
-        .badge-condition {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: var(--radius-full);
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            z-index: 2;
-            background: #eff6ff;
-            color: #1d4ed8;
-            border: 1px solid #bfdbfe;
-        }
-
-        .badge-discount-percent {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: var(--color-brand-navy);
-            color: #ffffff;
-            font-family: var(--font-display);
-            font-size: 0.8rem;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: var(--radius-full);
-            z-index: 2;
-        }
-
-        .product-info-wrap {
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        .brand-meta-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 6px;
-            font-size: 0.76rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: var(--color-text-muted);
-        }
-
-        .stock-indicator {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            color: #059669;
-            font-weight: 700;
-        }
-
-        .stock-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #059669;
-        }
-
-        .product-title {
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: var(--color-brand-navy);
-            line-height: 1.35;
-            margin-bottom: 4px;
-        }
-
-        .product-model-code {
-            font-size: 0.76rem;
-            color: var(--color-text-subtle);
-            font-family: monospace;
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .bf-card-tag {
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            color: #b91c1c;
-            font-size: 0.73rem;
-            font-weight: 800;
-            padding: 5px 9px;
-            border-radius: 6px;
-            margin-bottom: 10px;
-            line-height: 1.35;
-        }
-
-        .price-section {
-            margin-top: auto;
-            padding-top: 12px;
-            border-top: 1px dashed var(--color-border);
-            margin-bottom: 14px;
-        }
-
-        .msrp-line {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 0.82rem;
-            color: var(--color-text-muted);
-            margin-bottom: 2px;
-        }
-
-        .sale-price-line {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-        }
-
-        .sale-price {
-            font-family: var(--font-display);
-            font-size: 1.65rem;
-            font-weight: 900;
-            color: var(--color-brand-primary);
-        }
-
-        .savings-chip {
-            background: #dcfce7;
-            color: #15803d;
-            font-size: 0.78rem;
-            font-weight: 800;
-            padding: 3px 8px;
-            border-radius: var(--radius-sm);
-        }
-
-        .card-actions-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .btn-card-hold {
-            background: var(--color-brand-primary);
-            color: #ffffff;
-            font-size: 0.85rem;
-            font-weight: 700;
-            padding: 11px;
-            border-radius: var(--radius-sm);
-            text-align: center;
-            min-height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .btn-card-view {
-            background: #f8fafc;
-            color: var(--color-brand-navy);
-            border: 1px solid var(--color-border);
-            font-size: 0.85rem;
-            font-weight: 700;
-            padding: 11px;
-            border-radius: var(--radius-sm);
-            text-align: center;
-            min-height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .partners-section {
-            background: #ffffff;
-            border-top: 1px solid var(--color-border);
-            border-bottom: 1px solid var(--color-border);
-            padding: 52px 0;
-            width: 100%;
-        }
-
-        .financing-card-banner {
-            background: linear-gradient(135deg, #091322 0%, #12223c 100%);
-            border-radius: var(--radius-lg);
-            padding: 36px 40px;
-            color: #ffffff;
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 32px;
-            align-items: center;
-            box-shadow: var(--shadow-elevated);
-            width: 100%;
-        }
-
-        .partner-logos-wrap {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .partner-pill {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            padding: 6px 14px;
-            border-radius: var(--radius-full);
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        .partner-pill.snap-highlight {
-            background: #dc2626;
-            border-color: #f87171;
-            color: #ffffff;
-        }
-
-        .showroom-section {
-            padding: 64px 0;
-            width: 100%;
-        }
-
-        .showroom-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 36px;
-            align-items: stretch;
-            width: 100%;
-        }
-
-        .showroom-details-card {
-            background: #ffffff;
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-lg);
-            padding: 32px;
-            box-shadow: var(--shadow-card);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 100%;
-        }
-
-        .inquiry-box {
-            background: #ffffff;
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-lg);
-            padding: 32px;
-            box-shadow: var(--shadow-card);
-            width: 100%;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        .form-label {
-            display: block;
-            font-size: 0.84rem;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-sm);
-            font-size: 0.9rem;
-            outline: none;
-            background: #ffffff;
-            min-height: 44px;
-        }
-
-        .faq-section {
-            background: #ffffff;
-            border-top: 1px solid var(--color-border);
-            padding: 60px 0;
-            width: 100%;
-        }
-
-        .faq-wrapper {
-            max-width: 820px;
-            width: 100%;
-            margin: 0 auto;
-        }
-
-        .faq-item {
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-md);
-            margin-bottom: 12px;
-            overflow: hidden;
-            transition: var(--transition-smooth);
-            width: 100%;
-        }
-
-        .faq-question {
-            width: 100%;
-            padding: 18px 22px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--color-brand-navy);
-            text-align: left;
-            background: #ffffff;
-        }
-
-        .faq-question svg {
-            transition: transform 0.25s;
-            color: var(--color-text-subtle);
-        }
-
-        .faq-item.active .faq-question svg {
-            transform: rotate(180deg);
-            color: var(--color-brand-primary);
-        }
-
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
-            background: #f8fafc;
-            font-size: 0.88rem;
-            color: #475569;
-            line-height: 1.6;
-        }
-
-        .faq-answer-inner {
-            padding: 0 22px 18px 22px;
-        }
-
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(9, 19, 34, 0.72);
-            backdrop-filter: blur(4px);
-            z-index: 2200;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition-smooth);
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .modal-content-card {
-            background: #ffffff;
-            border-radius: var(--radius-lg);
-            max-width: 580px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            position: relative;
-            padding: 30px;
-            box-shadow: var(--shadow-float);
-        }
-
-        .modal-close-btn {
-            position: absolute;
-            top: 16px;
-            right: 18px;
-            font-size: 1.6rem;
-            color: var(--color-text-subtle);
-            cursor: pointer;
-            line-height: 1;
-        }
-
-        .grade-detail-box {
-            padding: 14px 16px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--color-border);
-            margin-bottom: 12px;
-        }
-
-        .toast-banner {
-            position: fixed;
-            bottom: 84px;
-            right: 20px;
-            background: var(--color-brand-navy);
-            color: #ffffff;
-            padding: 12px 18px;
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-float);
-            font-size: 0.88rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            border-left: 4px solid var(--color-brand-primary);
-            z-index: 2300;
-            transform: translateY(100px);
-            opacity: 0;
-            transition: var(--transition-smooth);
-            pointer-events: none;
-        }
-
-        .toast-banner.show {
-            transform: translateY(0);
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .mobile-bottom-bar {
-            display: none;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-top: 1px solid rgba(226, 232, 240, 0.8);
-            padding: 8px 16px;
-            padding-bottom: calc(8px + env(safe-area-inset-bottom));
-            z-index: 990;
-            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04);
-            width: 100%;
-        }
-
-        .mobile-bottom-bar-inner {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            max-width: 480px;
-            margin: 0 auto;
-        }
-
-        .btn-bottom-call {
-            background: #f1f5f9;
-            color: var(--color-brand-navy);
-            border: 1px solid var(--color-border);
-            padding: 10px 12px;
-            border-radius: var(--radius-full);
-            font-size: 0.84rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .btn-bottom-nav {
-            background: #ffffff;
-            color: var(--color-brand-primary);
-            border: 1px solid #fecaca;
-            padding: 10px 12px;
-            border-radius: var(--radius-full);
-            font-size: 0.84rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        footer.site-footer {
-            background: #060c17;
-            color: #94a3b8;
-            padding: 56px 0 28px;
-            font-size: 0.86rem;
-            border-top: 1px solid #12223c;
-            width: 100%;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1.4fr repeat(3, 1fr);
-            gap: 36px;
-            margin-bottom: 40px;
-            width: 100%;
-        }
-
-        @media (max-width: 1024px) {
-            .hero-grid { grid-template-columns: 1fr; }
-            .bf-grid { grid-template-columns: 1fr; }
-            .spotlight-grid { grid-template-columns: 1fr; }
-            .trust-grid { grid-template-columns: repeat(2, 1fr); }
-            .financing-card-banner { grid-template-columns: 1fr; }
-            .showroom-grid { grid-template-columns: 1fr; }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-        }
-
-        @media (max-width: 768px) {
-            body { padding-bottom: 74px; }
-            .container { padding: 0 16px; }
-            .main-nav-links { display: none; }
-            .phone-badge { display: none; }
-            .btn-reserve-nav { display: none; }
-            .top-strip { display: none; }
-
-            .mobile-hamburger-btn { display: flex; }
-            .mobile-bottom-bar { display: block; }
-
-            .hero-heading { font-size: 2.2rem; }
-            .hero-desc { font-size: 0.94rem; }
-            .trust-grid { grid-template-columns: 1fr; }
-
-            .bf-banner-wrapper { padding: 22px 16px; }
-            .bf-perks-panel { padding: 18px 14px; }
-            .bf-poster-footer { flex-direction: column; align-items: stretch; text-align: center; }
-
-            .category-pills { display: none !important; }
-            .mobile-category-select-wrap { display: block; margin-bottom: 8px; }
-
-            .filter-row-top {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 8px;
-            }
-
-            .filter-dock {
-                padding: 14px 12px;
-            }
-
-            .search-sort-wrap {
-                max-width: 100%;
-                width: 100%;
-                display: grid;
-                grid-template-columns: 1.4fr 1fr;
-                gap: 8px;
-            }
-
-            .filter-row-bottom {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 8px;
-                padding-top: 10px;
-            }
-
-            .condition-filter-pill {
-                padding: 6px 12px;
-                font-size: 0.74rem;
-            }
-
-            .products-grid {
-                grid-template-columns: 1fr !important;
-                gap: 20px;
-                width: 100%;
-            }
-
-            .modal-content-card {
-                padding: 22px 18px;
-                max-height: 85vh;
-            }
-
-            .footer-grid { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 480px) {
-            .hero-heading { font-size: 1.95rem; }
-            .hero-quick-grid { gap: 6px; }
-            .quick-nav-card { padding: 8px 4px; }
-            .quick-nav-title { font-size: 0.72rem; }
-        }
-    </style>
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/base.css">
+
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/journey.css">
 </head>
 <body>
 
     <!-- Top Announcement Strip -->
     <div class="top-strip">
         <div class="container top-strip-inner">
-            <div style="display: flex; align-items: center; gap: 10px;">
-                <span class="top-badge-live">
-                    <span class="pulse-dot"></span> BLACK FRIDAY LIVE
-                </span>
-                <span>Washers $75 OFF or 3-Yr Warranty • Laundry Sets $200 OFF • Qualifying Fridges Get $100 Store Credit + 50% Off Extended Warranty!</span>
-            </div>
-            <div class="top-strip-links">
-                <a href="https://www.google.com/maps/dir/?api=1&destination=3621+Sycamore+Dairy+Rd,+Fayetteville,+NC+28303" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; font-weight: 700;">📍 Get Directions (Google Maps)</a>
-                <a onclick="openGradingModal()" style="cursor: pointer;">A4L Condition & Grading Guide</a>
-            </div>
+            <span>Appliances 4 Less · Fayetteville, NC</span>
+            <a href="tel:9102246282">Call the showroom · 910-224-6282</a>
         </div>
     </div>
 
     <!-- Main Navigation Bar -->
     <header class="site-header">
         <div class="container nav-wrapper">
-            <div class="brand-logo-group">
+            <div class="brand-logo-group nav-brand-telemetry">
                 <a href="#" aria-label="Appliances 4 Less Home">
-                    <img src="A4L-STORE-SIGN-2.png" alt="Appliances 4 Less" class="brand-logo-img">
+                    <img src="./assets/models/appliances-4-less-original.png" alt="Appliances 4 Less" class="brand-logo-img">
                 </a>
-                <div class="local-brand-subbadge">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="#1e3a8a">
-                        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
-                    </svg>
-                    <span class="badge-text-primary">FAYETTEVILLE, <span class="badge-text-state">NC</span></span>
-                </div>
+                <span class="nav-live-coordinate"><span class="pulse-dot"></span> FAYETTEVILLE, NC</span>
             </div>
 
             <ul class="main-nav-links">
-                <li><a href="#black-friday" class="nav-link-bf">🔥 Black Friday</a></li>
-                <li><a href="#catalog" onclick="filterByExactType('ALL')">Inventory</a></li>
-                <li><a href="#catalog" onclick="filterByExactType('Refrigerator')">Refrigerators</a></li>
-                <li><a href="#catalog" onclick="filterByExactType('Washer')">Washers</a></li>
-                <li><a href="#catalog" onclick="filterByExactType('Dryer')">Dryers</a></li>
-                <li><a href="#catalog" onclick="filterByExactType('Dishwasher')">Dishwashers</a></li>
-                <li><a href="#financing">Financing (In-Store)</a></li>
-                <li><a href="#showroom">Showroom</a></li>
+                <li><a href="#shop-by-category">Starting prices</a></li>
+                <li><a href="#holiday-sale">Holiday offers</a></li>
+                <li class="nav-mega-menu-trigger" data-live-inventory hidden>
+                    <a href="#catalog">Inventory</a>
+                    <div class="nav-mega-menu" aria-label="Inventory categories">
+                        <button type="button" onclick="filterByExactType('Refrigerator')"><span>Refrigerators</span><small id="quickPrice-Refrigerator">Check availability</small></button>
+                        <button type="button" onclick="filterByExactType('Washer')"><span>Washers</span><small id="quickPrice-Washer">Check availability</small></button>
+                        <button type="button" onclick="filterByExactType('Dryer')"><span>Dryers</span><small id="quickPrice-Dryer">Check availability</small></button>
+                        <button type="button" onclick="filterByExactType('Dishwasher')"><span>Dishwashers</span><small id="quickPrice-Dishwasher">Check availability</small></button>
+                    </div>
+                </li>
+                <li><a href="#financing">Financing</a></li>
+                <li><a href="#showroom">Visit the showroom</a></li>
             </ul>
 
             <div class="nav-actions">
-                <a href="tel:9102246282" class="phone-badge">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                    </svg>
-                    <span>910-224-6282</span>
-                </a>
-                <button class="btn-reserve-nav" onclick="scrollToElement('catalog')">
-                    Hold a Unit
-                </button>
+                <output class="nav-scroll-readout" aria-label="Scroll progress">SCROLL // 00%</output>
+                <a class="btn-reserve-nav" href="tel:9102246282">Ask for a price</a>
 
                 <button class="mobile-hamburger-btn" onclick="toggleMobileDrawer()" aria-label="Open Mobile Navigation">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
@@ -1711,6 +67,7 @@
                 </button>
             </div>
         </div>
+        <span class="nav-scroll-progress" aria-hidden="true"></span>
     </header>
 
     <!-- Mobile Drawer -->
@@ -1718,7 +75,7 @@
         <div class="mobile-drawer-panel" onclick="event.stopPropagation()">
             <div class="mobile-drawer-header">
                 <div>
-                    <img src="A4L-STORE-SIGN-2.png" alt="Appliances 4 Less" style="height: 30px; width: auto; object-fit: contain; display: block;">
+                    <img src="./assets/models/appliances-4-less-original.png" alt="Appliances 4 Less" style="height: 30px; width: auto; object-fit: contain; display: block;">
                     <div style="font-size: 0.72rem; font-weight: 800; color: #1e3a8a; margin-top: 4px; font-family: var(--font-display); display: flex; align-items: center; gap: 4px;">
                         <svg width="10" height="10" viewBox="0 0 24 24" fill="#1e3a8a">
                             <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
@@ -1730,15 +87,10 @@
             </div>
 
             <ul class="mobile-drawer-links">
-                <li><a href="#black-friday" onclick="toggleMobileDrawer()" style="color: var(--color-brand-primary);">🔥 Black Friday Specials</a></li>
-                <li><a href="#catalog" onclick="drawerFilterExact('ALL')">📦 All Floor Inventory</a></li>
-                <li><a href="#spotlights" onclick="toggleMobileDrawer()">✨ Clearance Spotlights</a></li>
-                <li><a href="#catalog" onclick="drawerFilterExact('Refrigerator')">🧊 Refrigerators</a></li>
-                <li><a href="#catalog" onclick="drawerFilterExact('Washer')">🧺 Washers</a></li>
-                <li><a href="#catalog" onclick="drawerFilterExact('Dryer')">💨 Dryers</a></li>
-                <li><a href="#catalog" onclick="drawerFilterExact('Dishwasher')">🍽️ Dishwashers</a></li>
-                <li><a href="#financing" onclick="toggleMobileDrawer()">💳 Snap! Financing (In-Store)</a></li>
-                <li><a href="#showroom" onclick="toggleMobileDrawer()">📍 Visit Showroom</a></li>
+                <li><a href="#shop-by-category" onclick="closeMobileDrawer()">Starting prices</a></li>
+                <li><a href="#holiday-sale" onclick="closeMobileDrawer()">Holiday offers</a></li>
+                <li><a href="#financing" onclick="closeMobileDrawer()">Financing</a></li>
+                <li><a href="#showroom" onclick="closeMobileDrawer()">Visit the showroom</a></li>
             </ul>
 
             <div style="margin-top: auto; padding-top: 24px; border-top: 1px solid var(--color-border);">
@@ -1752,280 +104,89 @@
         </div>
     </div>
 
-    <!-- Hero Section (Original p4.jpg Preserved) -->
-    <section class="hero-section">
-        <div class="hero-pattern"></div>
-        <div class="hero-glow"></div>
-        <div class="container hero-grid">
-            <div>
-                <div class="hero-pill">
-                    <span>🔥 BLACK FRIDAY SALE NOW LIVE</span>
-                    <span>•</span>
-                    <span>Up to 70% Off Retail!</span>
-                </div>
-                <h1 class="hero-heading">
-                    Major Brand Appliances. <br>
-                    <span class="text-gradient">Up to 70% Off</span>.
-                </h1>
-                <p class="hero-desc">
-                    Shop certified open box, floor models, and cosmetic scratch & dent appliances. Backed by our 7-day in-store guarantee, 1-year warranty included (GE 1-Yr Official Factory Warranty), plus exclusive Black Friday bonuses!
-                </p>
-                <div class="hero-cta-group">
-                    <button class="btn-hero-primary" onclick="scrollToElement('black-friday')">
-                        View Black Friday Deals
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                    </button>
-                    <button class="btn-hero-secondary" onclick="scrollToElement('catalog')">
-                        Explore Live Floor Inventory
-                    </button>
-                </div>
-
-                <!-- 微缩图标快捷直达现货（价格动态对齐库存最低价） -->
-                <div class="hero-quick-grid">
-                    <div class="quick-nav-card" onclick="filterByExactType('Refrigerator')">
-                        <div class="quick-nav-icon">🧊</div>
-                        <div class="quick-nav-title">Refrigerators</div>
-                        <div class="quick-nav-sub" id="quickPrice-Refrigerator">Loading...</div>
+    <section class="journey-opening" id="opening" aria-label="From stock to showroom">
+        <div class="journey-pin">
+            <div class="journey-shell">
+                <div class="journey-layout">
+                    <div class="journey-copy">
+                        <p class="journey-kicker">Fayetteville, NC <span></span> Open-box appliances</p>
+                        <h1 class="journey-title"><span>From stock </span><em>to showroom.</em></h1>
+                        <p class="journey-caption">Follow one refrigerator from a big-box receiving dock to our sales floor. See where the dent happened and how we test it before it goes on display.</p>
+                        <div class="journey-actions">
+                            <button type="button" class="journey-next" hidden>Scroll to explore <span aria-hidden="true">↓</span></button>
+                            <a class="journey-shop" href="tel:9102246282">Call for a price <span aria-hidden="true">↗</span></a>
+                        </div>
                     </div>
-                    <div class="quick-nav-card" onclick="filterByExactType('Washer')">
-                        <div class="quick-nav-icon">🧺</div>
-                        <div class="quick-nav-title">Washers</div>
-                        <div class="quick-nav-sub" id="quickPrice-Washer">Loading...</div>
-                    </div>
-                    <div class="quick-nav-card" onclick="filterByExactType('Dryer')">
-                        <div class="quick-nav-icon">💨</div>
-                        <div class="quick-nav-title">Dryers</div>
-                        <div class="quick-nav-sub" id="quickPrice-Dryer">Loading...</div>
-                    </div>
-                    <div class="quick-nav-card" onclick="filterByExactType('Dishwasher')">
-                        <div class="quick-nav-icon">🍽️</div>
-                        <div class="quick-nav-title">Dishwashers</div>
-                        <div class="quick-nav-sub" id="quickPrice-Dishwasher">Loading...</div>
-                    </div>
+                    <figure class="journey-shot" aria-label="The journey of an open-box refrigerator">
+                        <div class="journey-screen">
+                            <img class="journey-still" src="./assets/models/journey-stills/retail.webp" width="1280" height="800" fetchpriority="high" alt="The delivery flatbed arrives at the appliance superstore.">
+                            <canvas class="journey-canvas" aria-hidden="true"></canvas>
+                            <span class="journey-marker" aria-hidden="true" hidden><span></span></span>
+                        </div>
+                        <figcaption class="journey-slate"><span class="journey-location">Superstore receiving</span><span class="journey-count">01 / 07</span></figcaption>
+                    </figure>
                 </div>
-
-                <div style="display: flex; align-items: center; gap: 14px; color: #94a3b8; font-size: 0.82rem; flex-wrap: wrap; margin-top: 20px;">
-                    <span>Clearance authorized for:</span>
-                    <strong style="color: #cbd5e1;">LG</strong> • 
-                    <strong style="color: #cbd5e1;">Samsung</strong> • 
-                    <strong style="color: #cbd5e1;">GE Profile</strong> • 
-                    <strong style="color: #cbd5e1;">Whirlpool</strong> • 
-                    <strong style="color: #cbd5e1;">KitchenAid</strong>
+                <div class="journey-controls" hidden>
+                    <nav class="journey-chapters" aria-label="Journey chapters">
+                        <button type="button" aria-label="Chapter 1, Retail" aria-current="step"><span>Retail</span></button>
+                        <button type="button" aria-label="Chapter 2, Impact"><span>Impact</span></button>
+                        <button type="button" aria-label="Chapter 3, Grading"><span>Grading</span></button>
+                        <button type="button" aria-label="Chapter 4, Loading"><span>Loading</span></button>
+                        <button type="button" aria-label="Chapter 5, Transit"><span>Transit</span></button>
+                        <button type="button" aria-label="Chapter 6, Testing"><span>Testing</span></button>
+                        <button type="button" aria-label="Chapter 7, Showroom"><span>Showroom</span></button>
+                    </nav>
+                    <a class="journey-deals" href="#holiday-sale">Holiday deals</a>
                 </div>
-            </div>
-
-            <div class="hero-poster-frame">
-                <img src="p4.jpg" alt="Appliances 4 Less - Prices That Won't Break Your Budget!" class="hero-poster-img" onerror="this.src='p3.jpg'">
-                <div class="hero-poster-badge">
-                    <div>
-                        <strong style="color: #fff;">Full Kitchen & Laundry Packages</strong>
-                        <div style="font-size: 0.76rem; color: #94a3b8;">100% Tested & Verified Functional</div>
-                    </div>
-                    <span style="color: #f87171; font-weight: 800; font-size: 0.88rem;">SAVE UP TO 70%</span>
-                </div>
+                <noscript><a class="journey-deals" href="./assets/models/open-box-journey.glb" download>Download the 3D journey</a></noscript>
             </div>
         </div>
     </section>
 
-    <!-- NEW: Black Friday Mega Event Section (Featuring p5.png + Refrigerator & Storewide Bonuses) -->
-    <section class="bf-event-section" id="black-friday">
+    <section class="journey-shopping" id="shop-by-category" aria-labelledby="journey-shop-title">
         <div class="container">
-            <div class="bf-banner-wrapper">
-                <div style="text-align: center; max-width: 760px; margin: 0 auto 10px;">
-                    <span class="bf-header-badge">★ Limited Time Black Friday Event ★</span>
-                    <h2 style="color: #ffffff; font-size: 2.3rem; font-weight: 900; letter-spacing: -0.03em;">
-                        Black Friday Laundry & Refrigerator Specials
-                    </h2>
-                    <p style="color: #cbd5e1; font-size: 0.96rem; margin-top: 6px;">
-                        Extra instant discounts, 3-year warranty upgrades, $100 no-minimum store credit, and free hookup accessories while supplies last!
-                    </p>
-                </div>
-
-                <div class="bf-grid">
-                    <!-- Left Column: p5.png Laundry Black Friday Poster -->
-                    <div class="bf-poster-card">
-                        <div class="bf-poster-img-wrap">
-                            <img src="p5.png" alt="Black Friday Deals - Limited Time Savings on Laundry" onerror="this.src='p5.jpg'">
-                        </div>
-                        <div class="bf-poster-footer">
-                            <div>
-                                <div style="color: #fca5a5; font-size: 0.74rem; font-weight: 800; text-transform: uppercase;">Select Washers & Laundry Pairs</div>
-                                <div style="color: #ffffff; font-size: 0.95rem; font-weight: 800;">$75 OFF (or 3-Yr Warranty) • Sets $200 OFF</div>
-                            </div>
-                            <button class="btn-hero-primary" style="padding: 10px 18px; font-size: 0.84rem; min-height: 40px;" onclick="filterByExactType('Washer')">
-                                Shop Laundry Deals
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Right Column: Refrigerator & Storewide Black Friday Perks -->
-                    <div class="bf-perks-panel">
-                        <div>
-                            <span style="color: #f87171; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;">
-                                Exclusive Refrigerator & Delivery Bonuses
-                            </span>
-                            <h3 style="color: #ffffff; font-size: 1.55rem; font-weight: 900; margin-top: 4px;">
-                                Buy a Refrigerator & Unlock 4 Huge Perks
-                            </h3>
-
-                            <div class="bf-perk-list">
-                                <div class="bf-perk-item">
-                                    <div class="bf-perk-icon">💵</div>
-                                    <div class="bf-perk-text">
-                                        <h4>Extra $100 Store Credit Toward Any Other Item</h4>
-                                        <p>Buy any qualifying refrigerator <em>(excludes compact / 2-door top-freezer models)</em> and receive a <strong>$100 Store Credit</strong> toward any other product in store — <strong>no minimum price limit!</strong></p>
-                                    </div>
-                                </div>
-
-                                <div class="bf-perk-item">
-                                    <div class="bf-perk-icon">🛡️</div>
-                                    <div class="bf-perk-text">
-                                        <h4>50% OFF Refrigerator Extended Warranty</h4>
-                                        <p>Upgrade your peace of mind for half the price! Get <strong>50% OFF extended warranty protection plans</strong> on any refrigerator purchase.</p>
-                                    </div>
-                                </div>
-
-                                <div class="bf-perk-item">
-                                    <div class="bf-perk-icon">🔌</div>
-                                    <div class="bf-perk-text">
-                                        <h4>FREE Hookup Accessories Included</h4>
-                                        <p>Receive a <strong>FREE water line</strong> with your refrigerator, plus <strong>FREE washer hoses or dryer power cords</strong> with every washer or dryer purchase <em>(dryer vent ducts excluded)</em>.</p>
-                                    </div>
-                                </div>
-
-                                <div class="bf-perk-item">
-                                    <div class="bf-perk-icon">🚚</div>
-                                    <div class="bf-perk-text">
-                                        <h4>FREE Basic Installation with Our Delivery</h4>
-                                        <p>Choose our local delivery service and our team will include <strong>FREE basic hookup and installation</strong> right in your home.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                            <button class="btn-hero-primary" style="flex: 1; justify-content: center;" onclick="filterByExactType('Refrigerator')">
-                                Browse Qualifying Refrigerators
-                            </button>
-                            <a href="tel:9102246282" class="btn-hero-secondary" style="display: inline-flex; align-items: center; justify-content: center;">
-                                Call 910-224-6282
-                            </a>
-                        </div>
-                    </div>
-                </div>
+            <h2 id="journey-shop-title">Showroom starting prices</h2>
+            <p class="section-intro">Most of our open-box appliances are higher-end models. Ask us for the model number so you can compare our price with what the same appliance costs new.</p>
+            <div class="quote-grid">
+                <article class="quote-card"><h3>Refrigerators</h3><p>From <strong>$500</strong></p></article>
+                <article class="quote-card">
+                    <h3>Brand-new washer &amp; dryer set</h3>
+                    <p>From <strong>$950</strong> for the pair</p>
+                    <p><a class="quote-link" href="tel:9102246282">Ask about delivery assistance</a></p>
+                </article>
+                <article class="quote-card"><h3>WashTowers</h3><p>From <strong>$1,099</strong></p></article>
+                <article class="quote-card"><h3>Dishwashers</h3><p>From <strong>$350</strong></p></article>
+                <article class="quote-card"><h3>Electric ranges</h3><p>From <strong>$550</strong></p></article>
+                <article class="quote-card"><h3>Gas ranges</h3><p>From <strong>$625</strong></p></article>
+                <article class="quote-card"><h3>Microwave ovens</h3><p>From <strong>$185</strong></p></article>
             </div>
+            <div class="quote-actions"><a class="quote-primary" href="tel:9102246282">Call 910-224-6282</a><a class="quote-link" href="sms:9102246282">Text for a quote</a><a href="#catalog" data-live-inventory hidden>View available appliances</a></div>
         </div>
     </section>
 
-    <!-- Material Promo Spotlights (Original p3.jpg & p2.jpg Preserved) -->
-    <section class="spotlight-section" id="spotlights">
+    <section class="showroom-offers" id="holiday-sale" aria-labelledby="holiday-sale-title">
         <div class="container">
-            <div style="text-align: center; margin-bottom: 36px;">
-                <span style="color: var(--color-brand-primary); font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;">Featured Showroom Deals</span>
-                <h2 style="font-size: 2.2rem; font-weight: 900; margin-top: 4px;">Clearance Department Highlights</h2>
-                <p style="color: var(--color-text-muted); font-size: 0.95rem; max-width: 600px; margin: 0 auto;">
-                    Direct access to specialized liquidations and showroom floor models. Inspect in person or hold the exact serial number online for 24 hours.
-                </p>
-            </div>
-
-            <div class="spotlight-grid">
-                <!-- Promo 1: Refrigerators (p3.jpg) -->
-                <div class="spotlight-card">
-                    <div class="spotlight-poster-wrap">
-                        <img src="p3.jpg" alt="Refrigerators Clearance" class="spotlight-poster-img">
-                    </div>
-                    <div class="spotlight-content">
-                        <div>
-                            <span class="spotlight-tag">French Door & Side-by-Side • Black Friday Bonus</span>
-                            <h3 class="spotlight-title">Refrigerators Clearance: Open-Box & Scratch & Dent</h3>
-                            <p class="spotlight-desc">
-                                Premium 3-door & 4-door French door and Side-by-Side refrigerators. <strong>Black Friday Special:</strong> Includes $100 Store Credit (excludes 2-door small fridges), 50% off extended warranty, free water line, and free installation with our delivery!
-                            </p>
-                        </div>
-                        <div class="spotlight-actions">
-                            <div>
-                                <span style="font-size: 0.75rem; color: var(--color-text-subtle); display: block;">Lowest Prices In Town</span>
-                                <span class="spotlight-savings" id="spotlightPrice-Refrigerator">Starting at ...</span>
-                            </div>
-                            <button class="btn-spotlight-shop" onclick="filterByExactType('Refrigerator')">
-                                Browse Refrigerators
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Promo 2: Laundry (p2.jpg) -->
-                <div class="spotlight-card">
-                    <div class="spotlight-poster-wrap">
-                        <img src="p2.jpg" alt="Scratch & Dent Laundry" class="spotlight-poster-img">
-                    </div>
-                    <div class="spotlight-content">
-                        <div>
-                            <span class="spotlight-tag">Washers & Steam Dryers • Black Friday Bonus</span>
-                            <h3 class="spotlight-title">Scratch & Dent, Perfect For Budget Shoppers</h3>
-                            <p class="spotlight-desc">
-                                High-efficiency front load and top load laundry pairs. <strong>Black Friday Special:</strong> Select single washers get $75 OFF or a 3-Year Warranty upgrade; Washer + Dryer sets get $200 OFF + free hoses/power cords!
-                            </p>
-                        </div>
-                        <div class="spotlight-actions">
-                            <div>
-                                <span style="font-size: 0.75rem; color: var(--color-text-subtle); display: block;">Extra $200 OFF Laundry Sets</span>
-                                <span class="spotlight-savings" id="spotlightPrice-Washer">Starting at ...</span>
-                            </div>
-                            <button class="btn-spotlight-shop" onclick="filterByExactType('Washer')">
-                                Browse Washers & Dryers
-                            </button>
-                        </div>
-                    </div>
-                </div>
+            <p class="offer-season">December Holiday &amp; Christmas Sale</p>
+            <h2 id="holiday-sale-title">Save up to 60% on select appliances</h2>
+            <div class="offer-details">
+                <article><h3>Open-box laundry</h3><p>Take $50 off each individual washer or dryer. Select single washers qualify for a free upgrade to a 3-year warranty in place of the discount.</p></article>
+                <article><h3>Qualifying refrigerators</h3><p>Get $100 in store credit toward another item and 50% off an extended warranty plan. Two-door compact and top-freezer models are excluded.</p></article>
+                <article><h3>Hookup accessories</h3><p>The matching refrigerator water line, washer hoses or dryer power cord is included. Dryer vent ducts are sold separately. <a class="quote-link" href="#delivery">See delivery fees and installation rules</a>.</p></article>
             </div>
         </div>
     </section>
 
-    <!-- Trust Pillars Strip -->
-    <div class="trust-strip">
+    <section class="trust-strip" id="why-a4l" aria-label="Shopping at Appliances 4 Less">
         <div class="container trust-grid">
-            <div class="trust-item">
-                <div class="trust-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                </div>
-                <div class="trust-content">
-                    <h5>7-Day In-Store Guarantee</h5>
-                    <p>First 7 days covered directly by our showroom for hassle-free service.</p>
-                </div>
-            </div>
-            <div class="trust-item">
-                <div class="trust-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                </div>
-                <div class="trust-content">
-                    <h5>1-Year Warranty (Up to 3-Yr Promo)</h5>
-                    <p>GE 1-Yr Official Factory Warranty; 1-Yr warranty on all other brands (3-Yr Black Friday promo on select washers).</p>
-                </div>
-            </div>
-            <div class="trust-item">
-                <div class="trust-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7,14.14 2,9.27 8.91,8.26 12 2"></polygon></svg>
-                </div>
-                <div class="trust-content">
-                    <h5>Free Hookup Cords & Hoses</h5>
-                    <p>Free fridge water line, washer hoses, or dryer power cord included (excludes vent ducts).</p>
-                </div>
-            </div>
-            <div class="trust-item">
-                <div class="trust-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-                </div>
-                <div class="trust-content">
-                    <h5>Free Install w/ Our Delivery</h5>
-                    <p>Prompt delivery across Cumberland County with free basic installation included.</p>
-                </div>
-            </div>
+            <div class="trust-item"><div class="trust-content"><h5>Function tested</h5><p>We check each appliance before it reaches the floor.</p></div></div>
+            <div class="trust-item"><div class="trust-content"><h5>See the condition</h5><p>Inspect cosmetic marks in person or <button type="button" class="quote-link" onclick="openGradingModal()">read the grading guide</button>.</p></div></div>
+            <div class="trust-item"><div class="trust-content"><h5>Warranty coverage</h5><p>Ask us to confirm the warranty on the model you choose.</p></div></div>
+            <div class="trust-item"><div class="trust-content"><h5>Local delivery</h5><p>Large refrigerators can be delivered within one week.</p></div></div>
         </div>
-    </div>
+    </section>
 
     <!-- Catalog Section -->
-    <section class="catalog-section" id="catalog">
+    <section class="catalog-section" id="catalog" data-live-inventory hidden>
         <div class="container">
             <div class="section-header-row">
                 <div class="section-title-wrap">
@@ -2043,7 +204,7 @@
                 <div class="filter-row-top">
                     <!-- 移动端专用品类下拉菜单 -->
                     <div class="mobile-category-select-wrap">
-                        <select class="select-category-mobile" id="mobileCategorySelect" onchange="selectExactTypeFromDropdown(this.value)">
+                        <select class="select-category-mobile" id="mobileCategorySelect">
                             <option value="ALL">All Appliances</option>
                         </select>
                     </div>
@@ -2058,7 +219,7 @@
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                             <input type="text" id="liveSearchInput" placeholder="Search model, brand, SKU...">
                         </div>
-                        <select class="select-sort" id="sortSelect" onchange="handleSortSelect(this.value)">
+                        <select class="select-sort" id="sortSelect">
                             <option value="featured">Featured Deals</option>
                             <option value="discount">Highest Savings %</option>
                             <option value="price-asc">Price: Low to High</option>
@@ -2085,7 +246,7 @@
                 <div>
                     <h3 style="color: #fff; font-size: 1.8rem; font-weight: 900; margin-bottom: 10px;">No Credit Needed Financing: Snap! Finance (In-Store Only)</h3>
                     <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px;">
-                        Take home your Black Friday deals today with <strong>low down payment</strong> and our <strong>90-day no interest payment option</strong>. Snap! Finance applications are processed directly <strong>at our showroom desk</strong> for immediate on-the-spot approval!
+                        Take home your December holiday deals with <strong>low down payment</strong> and our <strong>90-day no interest payment option</strong>. Snap! Finance applications are processed directly <strong>at our showroom desk</strong>.
                     </p>
                     <div class="partner-logos-wrap">
                         <span class="partner-pill snap-highlight">★ Apply In-Store with Snap!</span>
@@ -2113,7 +274,7 @@
                 <div>
                     <span style="color: var(--color-brand-primary); font-size: 0.8rem; font-weight: 800; text-transform: uppercase;">Direct Walk-Ins Welcome</span>
                     <h3 style="font-size: 1.6rem; margin: 4px 0 8px;">Visit Appliances 4 Less</h3>
-                    <p style="color: var(--color-text-muted); font-size: 0.92rem; margin-bottom: 24px;">Inspect every model inside and out, test mechanical features on our diagnostic power bench, and choose between immediate vehicle pickup or local delivery with free basic installation.</p>
+                    <p style="color: var(--color-text-muted); font-size: 0.92rem; margin-bottom: 24px;">Visit the floor to see the finish, measure the fit and inspect the cosmetic marks on the appliance you choose. Our team can help arrange pickup or local delivery.</p>
 
                     <div style="display: flex; gap: 16px; margin-bottom: 20px; align-items: flex-start;">
                         <div style="width: 42px; height: 42px; border-radius: var(--radius-sm); background: #fef2f2; color: var(--color-brand-primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
@@ -2157,31 +318,45 @@
                 </div>
             </div>
 
-            <!-- In-Store Hold & Quote Form -->
             <div class="inquiry-box">
-                <h3 style="font-size: 1.5rem; margin-bottom: 6px;">Request Specific Model Check</h3>
-                <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 24px;">Looking for a specific model or finish? Submit your request and our showroom team will text you live photos within 15 minutes.</p>
+                <h3>Ask the showroom</h3>
+                <p>Tell us what appliance you need, your measurements and your budget. We can check which models fit and confirm the price before you visit.</p>
+                <div class="quote-actions"><a class="quote-primary" href="sms:9102246282">Text the showroom</a><a class="quote-link" href="tel:9102246282">Call 910-224-6282</a></div>
+            </div>
+        </div>
+    </section>
 
-                <form onsubmit="handleGeneralInquiry(event)">
-                    <div class="form-group">
-                        <label class="form-label" for="formName">Full Name</label>
-                        <input type="text" id="formName" class="form-control" placeholder="e.g. David Miller" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="formContact">Phone Number (For SMS Photos)</label>
-                        <input type="tel" id="formContact" class="form-control" placeholder="910-224-6282" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="formNotes">Notes or Target Budget (Optional)</label>
-                        <input type="text" id="formNotes" class="form-control" placeholder="e.g. Counter depth French Door, under $1,200">
-                    </div>
-
-                    <button type="submit" class="btn-hero-primary" style="width: 100%; justify-content: center; margin-top: 8px;">
-                        Check Floor Availability & Receive Photos
-                    </button>
-                </form>
+    <section class="delivery-section" id="delivery" aria-labelledby="delivery-title">
+        <div class="container">
+            <h2 id="delivery-title">Delivery &amp; installation</h2>
+            <p class="section-intro">Base delivery covers addresses within 20 miles of Appliances 4 Less – Fayetteville, 3621 Sycamore Dairy Rd, Fayetteville, NC 28303.</p>
+            <div class="delivery-grid">
+                <table class="delivery-rates">
+                    <caption>Delivery and old appliance removal</caption>
+                    <thead><tr><th scope="col">Appliance</th><th scope="col">Base delivery</th><th scope="col">Haul away</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Refrigerator</th><td>$100</td><td>$50</td></tr>
+                        <tr><th scope="row">Washer</th><td>$85</td><td>$30</td></tr>
+                        <tr><th scope="row">Dryer</th><td>$75</td><td>$30</td></tr>
+                        <tr><th scope="row">WashTower</th><td>$125</td><td>$50</td></tr>
+                        <tr><th scope="row">Range (electric or gas)</th><td>$100</td><td>$30</td></tr>
+                        <tr><th scope="row">Dishwasher</th><td>$50</td><td>$50</td></tr>
+                        <tr><th scope="row">Freezer</th><td>$100</td><td>$50</td></tr>
+                    </tbody>
+                </table>
+                <div class="delivery-terms">
+                    <h3>Additional delivery fees</h3>
+                    <ul>
+                        <li><strong>Beyond 20 miles</strong> · $3 per additional mile</li>
+                        <li><strong>Additional appliances</strong> · $25 for each extra item on the same order</li>
+                        <li><strong>Upstairs delivery</strong> · $50 per floor for all items</li>
+                    </ul>
+                    <h3>Delivery on the brand-new laundry set</h3>
+                    <p>We may be able to help cover delivery on this set. Call with your address for a quote. Standard delivery fees apply to open-box appliances.</p>
+                    <h3>Installation</h3>
+                    <p>Installation is free when you purchase the required accessories from our store. We deliver dishwashers but do not install them.</p>
+                    <a class="quote-link" href="tel:9102246282">Call (910) 224-6282 for a delivery quote</a>
+                </div>
             </div>
         </div>
     </section>
@@ -2196,17 +371,12 @@
 
             <div class="faq-item active">
                 <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>What are the Black Friday specials on Washers, Dryers, and Refrigerators?</span>
+                    <span>How do I get a price for a specific appliance?</span>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </button>
                 <div class="faq-answer" style="max-height: 320px;">
                     <div class="faq-answer-inner">
-                        <ul style="margin: 0 0 0 18px; line-height: 1.6;">
-                            <li><strong>Select Single Washers:</strong> Choose between an instant <strong>$75 OFF</strong> or a free <strong>upgrade to a 3-Year Warranty</strong>.</li>
-                            <li><strong>Washer + Dryer Sets:</strong> Take an extra <strong>$200 OFF</strong> the pair.</li>
-                            <li><strong>Qualifying Refrigerators (Excludes 2-Door Compact/Top-Freezer):</strong> Receive a <strong>$100 Store Credit</strong> (no minimum price limit, good toward any other item in store) + <strong>50% OFF Extended Warranty plans</strong>.</li>
-                            <li><strong>Free Accessories & Installation:</strong> Free refrigerator water line, washer hoses, or dryer power cord included with purchase (dryer vent ducts excluded), plus <strong>FREE basic installation</strong> when delivered by our team!</li>
-                        </ul>
+                        <p>Call or text <a href="tel:9102246282">910-224-6282</a> with the type of appliance and size you need. Our showroom team can check current availability and pricing.</p>
                     </div>
                 </div>
             </div>
@@ -2219,10 +389,10 @@
                 <div class="faq-answer">
                     <div class="faq-answer-inner">
                         <p><strong>First 7 Days:</strong> Every unit is covered directly by our showroom with our 7-Day In-Store Guarantee.</p>
-                        <p style="margin-top: 8px;"><strong>Standard 1-Year Coverage & Black Friday Upgrades:</strong></p>
+                        <p style="margin-top: 8px;"><strong>Warranty coverage by brand</strong></p>
                         <ul style="margin: 6px 0 0 18px; line-height: 1.5;">
                             <li><strong>GE Appliances:</strong> Covered by GE's official 1-year manufacturer factory warranty.</li>
-                            <li><strong>LG & All Other Brands:</strong> Covered by our 1-year warranty included with purchase (upgradeable to <strong>3-Year Warranty</strong> on select single washers during Black Friday, plus <strong>50% OFF extended warranties</strong> on refrigerators).</li>
+                            <li><strong>LG appliances:</strong> Ask the showroom to confirm the coverage on your model.</li>
                         </ul>
                     </div>
                 </div>
@@ -2247,7 +417,7 @@
                 </button>
                 <div class="faq-answer">
                     <div class="faq-answer-inner">
-                        Yes! During our Black Friday promotion, when you choose our local delivery service, <strong>basic installation is included FREE</strong>. We also include a <strong>FREE water line, washer hose set, or dryer power cord</strong> with your refrigerator, washer, or dryer purchase (aluminum dryer vent ducts are sold separately).
+                        Large refrigerators can be delivered within one week. Check our <a href="#delivery">delivery fees, haul-away rates and installation rules</a> or call the showroom for a quote.
                     </div>
                 </div>
             </div>
@@ -2270,7 +440,7 @@
             </div>
 
             <button class="btn-hero-primary" style="width: 100%; justify-content: center; margin-top: 12px;" onclick="closeGradingModal()">
-                Understood — Back to Deals
+                Back to the showroom
             </button>
         </div>
     </div>
@@ -2306,8 +476,8 @@
                     <input type="tel" id="resPhone" class="form-control" placeholder="910-224-6282" required>
                 </div>
 
-                <div style="background: #f8fafc; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 18px; font-size: 0.78rem; color: #64748b;">
-                    🛡️ <strong>No credit card required.</strong> Locks in your unit + applicable Black Friday bonuses for 24 hours.
+                <div style="background: #f8fafc; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 18px; font-size: 0.78rem; color: #bacadb;">
+                    🛡️ <strong>No credit card required.</strong> Locks in your unit + applicable December holiday offers for 24 hours.
                 </div>
 
                 <button type="submit" class="btn-hero-primary" style="width: 100%; justify-content: center;">
@@ -2328,7 +498,7 @@
         <div class="mobile-bottom-bar-inner">
             <a href="tel:9102246282" class="btn-bottom-call">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                Call Showroom
+                Call for a price
             </a>
             <a href="https://www.google.com/maps/dir/?api=1&destination=3621+Sycamore+Dairy+Rd,+Fayetteville,+NC+28303" target="_blank" rel="noopener noreferrer" class="btn-bottom-nav">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -2343,7 +513,7 @@
             <div class="footer-grid">
                 <div>
                     <a href="#" aria-label="Appliances 4 Less Home">
-                        <img src="A4L-STORE-SIGN-2.png" alt="Appliances 4 Less" style="height: 38px; width: auto; object-fit: contain; margin-bottom: 6px; filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.85)); display: block;">
+                        <img src="./assets/models/appliances-4-less-original.png" alt="Appliances 4 Less" style="height: 38px; width: auto; object-fit: contain; margin-bottom: 6px; filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.85)); display: block;">
                     </a>
                     <div style="margin-bottom: 14px; display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 4px;">
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="#60a5fa">
@@ -2355,7 +525,7 @@
                     </div>
 
                     <p style="font-size: 0.84rem; line-height: 1.6; margin-bottom: 16px; color: #64748b;">
-                        Appliances 4 Less (Fayetteville) specializes in verified open-box, excess overstock, and scratch & dent premium household appliances at up to 70% off retail prices.
+                        Appliances 4 Less (Fayetteville) specializes in verified open-box, excess overstock, and scratch & dent premium household appliances in Fayetteville, North Carolina.
                     </p>
                     <div style="font-weight: 800; color: #ffffff; font-size: 0.95rem; margin-bottom: 6px;">
                         Direct Line: <a href="tel:9102246282" style="color: #f87171;">910-224-6282</a>
@@ -2365,11 +535,9 @@
                 <div>
                     <h4 style="color: #ffffff; font-size: 0.95rem; font-weight: 800; margin-bottom: 16px;">Quick Categories</h4>
                     <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px;">
-                        <li><a href="#black-friday" style="color: #f87171; font-weight: 700;">🔥 Black Friday Deals</a></li>
-                        <li><a href="#catalog" onclick="filterByExactType('Refrigerator')">French Door Refrigerators</a></li>
-                        <li><a href="#catalog" onclick="filterByExactType('Washer')">Front & Top Load Washers</a></li>
-                        <li><a href="#catalog" onclick="filterByExactType('Dryer')">Electric & Gas Dryers</a></li>
-                        <li><a href="#catalog" onclick="filterByExactType('Dishwasher')">Quiet Dishwashers</a></li>
+                        <li><a href="#holiday-sale" style="color: #f87171; font-weight: 700;">December holiday deals</a></li>
+                        <li><a href="#shop-by-category">Showroom starting prices</a></li>
+                        <li><a href="sms:9102246282">Text for a quote</a></li>
                     </ul>
                 </div>
 
@@ -2399,519 +567,15 @@
         </div>
     </footer>
 
-    <script>
-        const GOOGLE_SHEET_ID = '1_KDNRneDDkJ-0EsMC7NmYkmmAU3IR__ADL6cnTUWHK0';
-        const SHEET_NAME_OR_INDEX = 'Sheet1';
-
-        const APPSHEET_APP_NAME = 'INVENTORY-679180464';
-        const APPSHEET_TABLE_NAME = 'INVENTORY';
-
-        let rawInventoryData = [];
-        let currentSelectedType = 'ALL';
-        let searchQuery = '';
-        let currentSort = 'featured';
-
-        const productGridContainer = document.getElementById('productGridContainer');
-        const dynamicCategoryPills = document.getElementById('dynamicCategoryPills');
-        const mobileCategorySelect = document.getElementById('mobileCategorySelect');
-        const liveSearchInput = document.getElementById('liveSearchInput');
-        const toastElement = document.getElementById('toastElement');
-        const toastText = document.getElementById('toastText');
-        const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
-
-        function toggleMobileDrawer() {
-            mobileDrawerOverlay.classList.toggle('active');
-        }
-
-        function closeMobileDrawer(e) {
-            mobileDrawerOverlay.classList.remove('active');
-        }
-
-        function drawerFilterExact(typeName) {
-            filterByExactType(typeName);
-            closeMobileDrawer();
-        }
-
-        function resolveImageUrl(rawImg, itemType) {
-            const raw = (rawImg || '').toString().trim();
-            if (!raw) {
-                const lowType = (itemType || '').toLowerCase();
-                if (lowType.includes('ref')) return 'p3.jpg';
-                if (lowType.includes('wash') || lowType.includes('dry')) return 'p2.jpg';
-                return 'p4.jpg';
-            }
-
-            if (raw.startsWith('http://') || raw.startsWith('https://')) {
-                if (raw.includes('drive.google.com')) {
-                    const matchId = raw.match(/\/d\/([a-zA-Z0-9_-]+)/) || raw.match(/id=([a-zA-Z0-9_-]+)/);
-                    if (matchId && matchId[1]) {
-                        return `https://drive.google.com/uc?export=view&id=${matchId[1]}`;
-                    }
-                }
-                return raw;
-            }
-
-            return `https://www.appsheet.com/template/gettablefileurl?appName=${encodeURIComponent(APPSHEET_APP_NAME)}&tableName=${encodeURIComponent(APPSHEET_TABLE_NAME)}&fileName=${encodeURIComponent(raw)}`;
-        }
-
-        function getBlackFridayPromoText(itemType) {
-            const low = (itemType || '').toLowerCase();
-            if (low.includes('dish')) {
-                return '🔥 Black Friday: Eligible for $100 Store Credit w/ Qualifying Fridge!';
-            }
-            if (low.includes('ref') || low.includes('fridge')) {
-                return '🔥 BF Deal: $100 Store Credit (Excl. 2-Door Small) + 50% Off Ext. Warranty + Free Water Line!';
-            }
-            if (low.includes('wash')) {
-                return '🔥 BF Deal: $75 OFF or 3-Yr Warranty ($200 OFF Set) + Free Hoses!';
-            }
-            if (low.includes('dry')) {
-                return '🔥 BF Deal: $200 OFF Washer + Dryer Set + Free Power Cord!';
-            }
-            return '🔥 Black Friday: Use Your $100 Fridge Store Credit Towards This Item!';
-        }
-
-        async function fetchLiveInventory() {
-            productGridContainer.innerHTML = `
-                <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
-                    <div class="pulse-dot" style="width: 14px; height: 14px; margin: 0 auto 16px;"></div>
-                    <p style="color: var(--color-brand-navy); font-weight: 700; font-size: 1.05rem;">Loading live showroom inventory...</p>
-                    <p style="color: var(--color-text-muted); font-size: 0.85rem; margin-top: 4px;">Synchronizing floor items...</p>
-                </div>
-            `;
-
-            try {
-                const response = await fetch(`https://opensheet.elk.sh/${GOOGLE_SHEET_ID}/${SHEET_NAME_OR_INDEX}`);
-                const data = await response.json();
-
-                rawInventoryData = data
-                    .filter(row => {
-                        const code = (row['A4L Code'] || row['Code'] || '').toString().trim();
-                        if (!code || code.toLowerCase() === 'others' || code.toLowerCase() === 'none') {
-                            return false;
-                        }
-                        const inStockVal = (row['In Stock?'] || row['Status'] || 'YES').toString().toUpperCase().trim();
-                        return inStockVal === 'YES' || inStockVal === 'IN STOCK' || inStockVal === 'TRUE';
-                    })
-                    .map(row => {
-                        const realType = (row['Type'] || 'Other').toString().trim();
-                        const brand = (row['Brand'] || 'LG').toString().trim();
-                        const model = (row['Model'] || 'Floor Model').toString().trim();
-                        const msrp = Number(String(row['MAP price'] || 999).replace(/[^0-9.]/g, '')) || 999;
-
-                        let rawSale = Number(String(row['Sale Price'] || '').replace(/[^0-9.]/g, ''));
-                        let outletPrice = (rawSale && rawSale > 0) ? rawSale : Math.round(msrp * 0.6);
-
-                        const displayImg = resolveImageUrl(row['Image'], realType);
-                        const unifiedLabel = 'Open Box / Scratch & Dent';
-
-                        return {
-                            id: (row['A4L Code'] || '').toString().trim(),
-                            type: realType,
-                            brand: brand,
-                            model: model,
-                            grade: unifiedLabel,
-                            conditionLabel: unifiedLabel,
-                            msrp: msrp,
-                            outletPrice: outletPrice,
-                            imageUrl: displayImg,
-                            warrantyDesc: brand.toUpperCase().includes('GE')
-                                ? '7-Day In-Store Guarantee + 1-Year Official GE Warranty'
-                                : '7-Day In-Store Guarantee + 1-Year Warranty Included',
-                            bfPromo: getBlackFridayPromoText(realType),
-                            note: row['Item Note'] || 'Certified 100% mechanically functional and test-bench run inspected.'
-                        };
-                    });
-
-                buildDynamicCategoryFilters();
-                updateDynamicCategoryMinPrices();
-                renderProducts();
-
-            } catch (err) {
-                console.error('Failed to load inventory from Google Sheets:', err);
-                productGridContainer.innerHTML = `
-                    <div style="grid-column: 1/-1; text-align: center; padding: 40px 20px;">
-                        <p style="color: var(--color-brand-primary); font-weight: 700;">Could not connect to live spreadsheet inventory.</p>
-                        <p style="color: var(--color-text-muted); font-size: 0.9rem;">Please verify Google Sheet link permission is set to "Anyone with the link can view".</p>
-                    </div>
-                `;
+    <script src="./vendor/gsap.min.js"></script>
+    <script src="./vendor/ScrollTrigger.min.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "./vendor/three.module.js"
             }
         }
-
-        function updateDynamicCategoryMinPrices() {
-            const categoryMinPrices = {};
-
-            rawInventoryData.forEach(item => {
-                const lowType = (item.type || '').toLowerCase().trim();
-                let catKey = null;
-
-                if (lowType.includes('dish') || lowType.includes('dishwasher')) {
-                    catKey = 'Dishwasher';
-                } else if (lowType.includes('refrigerat') || lowType.includes('fridge')) {
-                    catKey = 'Refrigerator';
-                } else if (lowType.includes('washer') || lowType === 'wash') {
-                    catKey = 'Washer';
-                } else if (lowType.includes('dryer') || lowType === 'dry') {
-                    catKey = 'Dryer';
-                }
-
-                if (catKey) {
-                    if (!categoryMinPrices[catKey] || item.outletPrice < categoryMinPrices[catKey]) {
-                        categoryMinPrices[catKey] = item.outletPrice;
-                    }
-                }
-            });
-
-            ['Refrigerator', 'Washer', 'Dryer', 'Dishwasher'].forEach(cat => {
-                const quickEl = document.getElementById(`quickPrice-${cat}`);
-                if (quickEl) {
-                    if (categoryMinPrices[cat]) {
-                        quickEl.textContent = `From $${categoryMinPrices[cat].toLocaleString()}`;
-                    } else {
-                        quickEl.textContent = 'Top Deals';
-                    }
-                }
-            });
-
-            const refSpotlight = document.getElementById('spotlightPrice-Refrigerator');
-            if (refSpotlight && categoryMinPrices['Refrigerator']) {
-                refSpotlight.textContent = `Starting at $${categoryMinPrices['Refrigerator'].toLocaleString()}`;
-            }
-
-            const washSpotlight = document.getElementById('spotlightPrice-Washer');
-            if (washSpotlight) {
-                const minLaundry = Math.min(
-                    categoryMinPrices['Washer'] || Infinity,
-                    categoryMinPrices['Dryer'] || Infinity
-                );
-                if (minLaundry !== Infinity) {
-                    washSpotlight.textContent = `Starting at $${minLaundry.toLocaleString()}`;
-                }
-            }
-        }
-
-        function buildDynamicCategoryFilters() {
-            const typeCounts = {};
-            rawInventoryData.forEach(item => {
-                typeCounts[item.type] = (typeCounts[item.type] || 0) + 1;
-            });
-
-            const allTypes = Object.keys(typeCounts);
-
-            let pcHtml = `
-                <button class="pill-btn ${currentSelectedType === 'ALL' ? 'active' : ''}" onclick="selectExactType('ALL', this)">
-                    All Appliances (${rawInventoryData.length})
-                </button>
-            `;
-            allTypes.forEach(typeName => {
-                const count = typeCounts[typeName];
-                const isActive = (currentSelectedType.toLowerCase() === typeName.toLowerCase()) ? 'active' : '';
-                pcHtml += `
-                    <button class="pill-btn ${isActive}" onclick="selectExactType('${typeName}', this)">
-                        ${typeName} (${count})
-                    </button>
-                `;
-            });
-            dynamicCategoryPills.innerHTML = pcHtml;
-
-            let mobileSelectHtml = `<option value="ALL">📦 All Appliances (${rawInventoryData.length})</option>`;
-            allTypes.forEach(typeName => {
-                const count = typeCounts[typeName];
-                const isSelected = (currentSelectedType.toLowerCase() === typeName.toLowerCase()) ? 'selected' : '';
-                mobileSelectHtml += `<option value="${typeName}" ${isSelected}>${typeName} (${count})</option>`;
-            });
-            mobileCategorySelect.innerHTML = mobileSelectHtml;
-        }
-
-        function selectExactType(selectedType, btnElement) {
-            currentSelectedType = selectedType;
-            document.querySelectorAll('#dynamicCategoryPills .pill-btn').forEach(btn => btn.classList.remove('active'));
-            if (btnElement) btnElement.classList.add('active');
-
-            if (mobileCategorySelect) {
-                mobileCategorySelect.value = selectedType;
-            }
-
-            renderProducts();
-        }
-
-        function selectExactTypeFromDropdown(selectedType) {
-            currentSelectedType = selectedType;
-            const buttons = document.querySelectorAll('#dynamicCategoryPills .pill-btn');
-            buttons.forEach(btn => {
-                const btnText = btn.textContent.toLowerCase();
-                if (selectedType === 'ALL') {
-                    btn.classList.toggle('active', btnText.includes('all appliances'));
-                } else {
-                    btn.classList.toggle('active', btnText.includes(selectedType.toLowerCase()));
-                }
-            });
-
-            renderProducts();
-        }
-
-        function filterByExactType(typeName) {
-            currentSelectedType = typeName;
-            scrollToElement('catalog');
-
-            selectExactTypeFromDropdown(typeName);
-            if (mobileCategorySelect) {
-                mobileCategorySelect.value = typeName;
-            }
-        }
-
-        function renderProducts() {
-            let filtered = rawInventoryData.filter(item => {
-                const matchesType = (currentSelectedType === 'ALL') || 
-                                    (item.type.toLowerCase() === currentSelectedType.toLowerCase());
-                const q = searchQuery.toLowerCase();
-                const matchesSearch = item.model.toLowerCase().includes(q) ||
-                                      item.brand.toLowerCase().includes(q) ||
-                                      item.id.toLowerCase().includes(q) ||
-                                      item.type.toLowerCase().includes(q);
-
-                return matchesType && matchesSearch;
-            });
-
-            if (currentSort === 'discount') {
-                filtered.sort((a, b) => ((b.msrp - b.outletPrice) / b.msrp) - ((a.msrp - a.outletPrice) / a.msrp));
-            } else if (currentSort === 'price-asc') {
-                filtered.sort((a, b) => a.outletPrice - b.outletPrice);
-            } else if (currentSort === 'price-desc') {
-                filtered.sort((a, b) => b.outletPrice - a.outletPrice);
-            }
-
-            if (filtered.length === 0) {
-                productGridContainer.innerHTML = `
-                    <div style="grid-column: 1/-1; text-align: center; padding: 64px 20px; background: #ffffff; border-radius: var(--radius-lg); border: 1px dashed var(--color-border);">
-                        <h4 style="font-size: 1.25rem; font-weight: 800; color: var(--color-brand-navy); margin-bottom: 6px;">No units currently match this criteria</h4>
-                        <p style="color: var(--color-text-muted); font-size: 0.9rem; max-width: 440px; margin: 0 auto 18px;">
-                            Call 910-224-6282 or visit our showroom at 3621 Sycamore Dairy Rd, Fayetteville NC!
-                        </p>
-                        <button class="btn-hero-primary" onclick="resetAllFilters()">Reset All Filters</button>
-                    </div>
-                `;
-                return;
-            }
-
-            productGridContainer.innerHTML = filtered.map(item => {
-                const dollarSavings = Math.max(0, item.msrp - item.outletPrice);
-                const percentSavings = Math.round((dollarSavings / item.msrp) * 100);
-
-                return `
-                    <article class="product-card">
-                        <div class="product-media-wrap">
-                            <span class="badge-condition">${item.conditionLabel}</span>
-                            <span class="badge-discount-percent">${percentSavings}% OFF</span>
-                            <img src="${item.imageUrl}" alt="${escapeHtml(item.brand)} ${escapeHtml(item.model)}" loading="lazy" onerror="this.src='p4.jpg'">
-                        </div>
-
-                        <div class="product-info-wrap">
-                            <div class="brand-meta-row">
-                                <span>${escapeHtml(item.brand)}</span>
-                                <span class="stock-indicator">
-                                    <span class="stock-dot"></span> In Showroom
-                                </span>
-                            </div>
-
-                            <h3 class="product-title">${escapeHtml(item.brand)} ${escapeHtml(item.model)}</h3>
-                            <span class="product-model-code">SKU: ${escapeHtml(item.id)} | Type: ${escapeHtml(item.type)}</span>
-
-                            <div class="bf-card-tag">${item.bfPromo}</div>
-
-                            <div style="font-size: 0.75rem; color: #047857; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 4px;">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                ${item.warrantyDesc}
-                            </div>
-
-                            <div class="price-section">
-                                <div class="msrp-line">
-                                    <span>Original MSRP:</span>
-                                    <del>$${item.msrp.toLocaleString()}</del>
-                                </div>
-                                <div class="sale-price-line">
-                                    <div class="sale-price">$${item.outletPrice.toLocaleString()}</div>
-                                    <span class="savings-chip">Save $${dollarSavings.toLocaleString()}</span>
-                                </div>
-                            </div>
-
-                            <div class="card-actions-grid">
-                                <button class="btn-card-hold" onclick="openReserveModal('${item.id}')">
-                                    Hold for 24h
-                                </button>
-                                <button class="btn-card-view" onclick="openDetailModal('${item.id}')">
-                                    Details
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join('');
-        }
-
-        function escapeHtml(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-
-        liveSearchInput.addEventListener('input', (e) => {
-            searchQuery = e.target.value.trim();
-            renderProducts();
-        });
-
-        function handleSortSelect(val) {
-            currentSort = val;
-            renderProducts();
-        }
-
-        function resetAllFilters() {
-            currentSelectedType = 'ALL';
-            searchQuery = '';
-            currentSort = 'featured';
-            liveSearchInput.value = '';
-            document.getElementById('sortSelect').value = 'featured';
-            if (mobileCategorySelect) mobileCategorySelect.value = 'ALL';
-            document.querySelectorAll('#dynamicCategoryPills .pill-btn').forEach((b, idx) => b.classList.toggle('active', idx === 0));
-            renderProducts();
-        }
-
-        function scrollToElement(id) {
-            const target = document.getElementById(id);
-            if (target) {
-                const headerOffset = 65;
-                const elementPosition = target.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: "smooth"
-                });
-            }
-        }
-
-        function openGradingModal() { document.getElementById('gradingModalOverlay').classList.add('active'); }
-        function closeGradingModal() { document.getElementById('gradingModalOverlay').classList.remove('active'); }
-
-        function openDetailModal(id) {
-            const item = rawInventoryData.find(x => x.id === id);
-            if (!item) return;
-
-            const savings = Math.max(0, item.msrp - item.outletPrice);
-            const pct = Math.round((savings / item.msrp) * 100);
-
-            const detailHtml = `
-                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-                    <span class="badge-condition" style="position: static;">${item.conditionLabel}</span>
-                    <span style="font-size: 0.8rem; font-weight: 700; color: #059669;">● In Showroom</span>
-                </div>
-                <h3 style="font-size: 1.35rem; line-height: 1.3; margin-bottom: 4px;">${escapeHtml(item.brand)} ${escapeHtml(item.model)}</h3>
-                <div style="font-size: 0.78rem; color: var(--color-text-subtle); font-family: monospace; margin-bottom: 12px;">
-                    SKU: ${item.id} | Category: ${escapeHtml(item.type)}
-                </div>
-
-                <div style="text-align: center; margin-bottom: 16px; background: #f8fafc; border-radius: var(--radius-md); padding: 12px; border: 1px solid var(--color-border);">
-                    <img src="${item.imageUrl}" alt="${escapeHtml(item.model)}" style="max-height: 220px; max-width: 100%; object-fit: contain;" onerror="this.src='p4.jpg'">
-                </div>
-
-                <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 10px; font-size: 0.82rem; color: #991b1b; font-weight: 700;">
-                    ${item.bfPromo}
-                </div>
-
-                <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 14px; font-size: 0.82rem; color: #166534;">
-                    🛡️ <strong>Warranty Included:</strong> ${item.warrantyDesc}
-                </div>
-
-                <div style="background: #f8fafc; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 14px; margin-bottom: 16px;">
-                    <strong style="font-size: 0.84rem; color: var(--color-brand-navy); display: block; margin-bottom: 4px;">Inspection & Notes:</strong>
-                    <p style="font-size: 0.82rem; color: #475569; line-height: 1.5;">${escapeHtml(item.note)}</p>
-                </div>
-
-                <div class="price-section" style="margin-bottom: 20px;">
-                    <div class="msrp-line">
-                        <span>Original MSRP:</span>
-                        <del>$${item.msrp.toLocaleString()}</del>
-                    </div>
-                    <div class="sale-price-line">
-                        <div class="sale-price">$${item.outletPrice.toLocaleString()}</div>
-                        <span class="savings-chip">Save $${savings.toLocaleString()} (${pct}% Off)</span>
-                    </div>
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 10px;">
-                    <button class="btn-card-hold" style="padding: 12px;" onclick="closeDetailModal(); openReserveModal('${item.id}');">
-                        Hold This Unit for 24h
-                    </button>
-                    <button class="btn-card-view" style="padding: 12px;" onclick="closeDetailModal()">
-                        Close
-                    </button>
-                </div>
-            `;
-
-            document.getElementById('detailModalContainer').innerHTML = detailHtml;
-            document.getElementById('detailModalOverlay').classList.add('active');
-        }
-
-        function closeDetailModal() { document.getElementById('detailModalOverlay').classList.remove('active'); }
-
-        function openReserveModal(id) {
-            const item = rawInventoryData.find(x => x.id === id);
-            if (item) {
-                document.getElementById('holdModalTitle').textContent = `Hold ${item.brand} ${item.model}`;
-                document.getElementById('holdModalSub').textContent = `Clearance Price: $${item.outletPrice.toLocaleString()} • 7-Day Guarantee, 1-Yr Warranty & Black Friday Perks Included`;
-                document.getElementById('holdProductSku').value = item.id;
-            }
-            document.getElementById('reserveModalOverlay').classList.add('active');
-        }
-
-        function closeReserveModal() { document.getElementById('reserveModalOverlay').classList.remove('active'); }
-
-        window.addEventListener('click', (e) => {
-            if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('active');
-        });
-
-        function handleReserveSubmit(e) {
-            e.preventDefault();
-            const name = document.getElementById('resName').value;
-            const phone = document.getElementById('resPhone').value;
-            closeReserveModal();
-            triggerToast(`24-Hour Hold Confirmed for ${name}! Voucher sent to ${phone}.`);
-            e.target.reset();
-        }
-
-        function handleGeneralInquiry(e) {
-            e.preventDefault();
-            const name = document.getElementById('formName').value;
-            triggerToast(`Thank you ${name}! Call us anytime at 910-224-6282.`);
-            e.target.reset();
-        }
-
-        function toggleFaq(btn) {
-            const item = btn.parentElement;
-            const answer = item.querySelector('.faq-answer');
-            const isActive = item.classList.contains('active');
-
-            document.querySelectorAll('.faq-item').forEach(i => {
-                i.classList.remove('active');
-                i.querySelector('.faq-answer').style.maxHeight = null;
-            });
-
-            if (!isActive) {
-                item.classList.add('active');
-                answer.style.maxHeight = answer.scrollHeight + "px";
-            }
-        }
-
-        function triggerToast(message) {
-            toastText.textContent = message;
-            toastElement.classList.add('show');
-            setTimeout(() => { toastElement.classList.remove('show'); }, 4500);
-        }
-
-        document.addEventListener('DOMContentLoaded', fetchLiveInventory);
     </script>
+    <script type="module" src="./js/main.js"></script>
 </body>
 </html>
