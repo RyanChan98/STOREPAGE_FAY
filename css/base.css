@@ -1,0 +1,80 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-shadow: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: var(--bg-primary);
+    background-image: radial-gradient(rgba(30, 67, 110, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--text-primary, #F8FAFC);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden !important;
+    position: relative;
+    padding-bottom: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-display);
+    color: var(--text-primary, #F8FAFC);
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    border: none;
+    outline: none;
+    background: none;
+    cursor: pointer;
+}
+
+.mobile-drawer-links a,
+.spotlight-actions,
+.price-section,
+[style*="dashed"] {
+    border-style: solid !important;
+}
+
+:is(
+    [class*="price" i],
+    [class*="discount" i],
+    [class*="sku" i],
+    .product-model-code,
+    .phone-badge,
+    a[href^="tel:"],
+    input[type="tel"]
+) {
+    font-variant-numeric: tabular-nums;
+}
