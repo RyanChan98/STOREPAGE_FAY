@@ -12,6 +12,7 @@ export function initializeJourneyOpening() {
     const controls = opening.querySelector('.journey-controls');
     const buttons = [...controls.querySelectorAll('nav button')];
     const next = opening.querySelector('.journey-next');
+    const prices = opening.querySelector('.journey-shop');
     const title = opening.querySelector('.journey-title');
     const caption = opening.querySelector('.journey-caption');
     const location = opening.querySelector('.journey-location');
@@ -77,7 +78,10 @@ export function initializeJourneyOpening() {
         const chapterEnd = chapters[index + 1]?.start ?? end;
         const fill = Math.min(1, Math.max(0, (time - chapters[index].start) / (chapterEnd - chapters[index].start)));
         buttons.forEach((button, i) => button.style.setProperty('--fill', i < index ? 1 : i === index ? fill : 0));
-        const hint = index === chapters.length - 1 ? 'See starting prices' : index === 0 && scrub ? 'Scroll to explore' : 'Next chapter';
+        const atEnd = index === chapters.length - 1;
+        if (atEnd && document.activeElement === next) prices.focus({preventScroll:true});
+        next.hidden = atEnd;
+        const hint = index === 0 && scrub ? 'Scroll to explore' : 'Next chapter';
         if (next.firstChild.nodeValue !== hint + ' ') next.firstChild.nodeValue = hint + ' ';
         if (scene && !reduced.matches && (lastDrawn !== time || resizeNeeded)) {
             scene.draw(time);
@@ -122,11 +126,7 @@ export function initializeJourneyOpening() {
         }
     }
     buttons.forEach((button, i) => button.addEventListener('click', () => goToChapter(i)));
-    next.addEventListener('click', () => {
-        if (selected === chapters.length - 1) {
-            document.getElementById('shop-by-category').scrollIntoView({behavior:reduced.matches ? 'instant' : 'smooth'});
-        } else goToChapter(selected + 1);
-    });
+    next.addEventListener('click', () => goToChapter(selected + 1));
     canvas.addEventListener('webglcontextlost', useStills);
     reduced.addEventListener('change', () => {
         if (reduced.matches) {
