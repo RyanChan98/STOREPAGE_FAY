@@ -36,7 +36,7 @@ function loadStock() {
                 const date = new Date(data.updated + 'T12:00:00Z');
                 return {
                     models: data.models,
-                    date: isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-US', {
+                    date: isNaN(date.getTime()) ? '' : date.toLocaleDateString(document.documentElement.lang === 'es' ? 'es-US' : 'en-US', {
                         month:'short', day:'numeric', year:'numeric', timeZone:'UTC'
                     })
                 };
@@ -148,7 +148,7 @@ function itemRow(item, inCategory) {
         photo.src = imageUrl;
     }
     const link = element('a', isSet ? 'Text for the set price & photos' : 'Text for price & actual photos', 'stock-quote');
-    link.href = sms('Hi! Can you confirm the price and availability of ' +
+    link.href = document.documentElement.lang === 'es' ? sms('¡Hola! ¿Me pueden confirmar el precio y la disponibilidad de '+models+' en Fayetteville y enviar fotos reales?') : sms('Hi! Can you confirm the price and availability of ' +
         (isSet ? 'the brand-new washer and dryer set ' : '') + models + ' in Fayetteville and send photos of the actual unit' + (isSet ? 's' : '') + '?');
     details.append(link);
     row.append(details);
@@ -188,7 +188,7 @@ async function search() {
     } else {
         const row = element('li','');
         const link = element('a', 'Text us about ' + value);
-        link.href = sms('Hi! Can you confirm availability and pricing for ' + value + ' in Fayetteville?');
+        link.href = document.documentElement.lang === 'es' ? sms('¡Hola! ¿Tienen '+value+' en Fayetteville? ¿Cuánto cuesta?') : sms('Hi! Can you confirm availability and pricing for ' + value + ' in Fayetteville?');
         row.append(link);
         list.append(row);
     }
@@ -204,7 +204,7 @@ function showEmpty(message,action) {
     link.textContent = 'Text us about availability';
     const query = refine.value.trim();
     const type = laundryType === 'all' ? heading.textContent : laundryType;
-    link.href = sms('Hi! What ' + type.toLowerCase() + ' models are available in Fayetteville?' +
+    link.href = document.documentElement.lang === 'es' ? sms('¡Hola! ¿Qué modelos de '+heading.textContent.toLowerCase()+' tienen disponibles en Fayetteville?'+(query?' Busco '+query+'.':'')) : sms('Hi! What ' + type.toLowerCase() + ' models are available in Fayetteville?' +
         (query ? ' I’m looking for ' + query + '.' : ''));
 }
 
