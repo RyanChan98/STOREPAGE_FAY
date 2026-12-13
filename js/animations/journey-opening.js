@@ -1,4 +1,14 @@
-import { JOURNEY_CHAPTERS as chapters, JOURNEY_START, journeyChapter } from './journey-chapters.js';
+import { JOURNEY_CHAPTERS as chapters, JOURNEY_START, journeyChapter, PLAZA_START, PLAZA_END } from './journey-chapters.js';
+
+// Stretch only the exterior drive. Buttons and reverse scrolling use the same time scale.
+const driveScale = 5;
+const driveLength = PLAZA_END - PLAZA_START;
+function routeTime(t) {
+    return t + Math.min(driveLength, Math.max(0, t - PLAZA_START)) * (driveScale - 1);
+}
+function storyTime(t) {
+    return t - Math.min(driveLength, Math.max(0, t - PLAZA_START) / driveScale) * (driveScale - 1);
+}
 
 export function initializeJourneyOpening() {
     const opening = document.querySelector('.journey-opening');
@@ -21,8 +31,8 @@ export function initializeJourneyOpening() {
     const strip = document.querySelector('.top-strip');
     const bottomBar = document.querySelector('.mobile-bottom-bar');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const short = matchMedia('(max-height: 569px)');
-    const stillUrl = chapter => new URL('../../assets/models/journey-stills/' + chapter.still + '.webp', import.meta.url).href;
+    const short = matchMedia('(max-height: 569px), (max-width: 768px)');
+    const stillUrl = chapter => new URL('../../assets/models/journey-stills/' + chapter.still + '.webp' + new URL(import.meta.url).search, import.meta.url).href;
     let scene, loadAttempted = false, visible = true, scrub = false;
     let end = 38.999, time = JOURNEY_START, selected = -1, frameId = 0;
     let lastDrawn = NaN, resizeNeeded = true, headerHeight = 0;
@@ -37,6 +47,10 @@ export function initializeJourneyOpening() {
         title.firstElementChild.textContent = chapter.title[0] + ' ';
         title.lastElementChild.textContent = chapter.title[1];
         caption.textContent = chapter.caption;
+        if (!reduced.matches && caption.animate) {
+            caption.animate([{opacity:.35, transform:'translateY(5px)'}, {opacity:1, transform:'none'}],
+                {duration:260, easing:'ease-out'});
+        }
         location.textContent = chapter.place;
         count.textContent = String(index + 1).padStart(2, '0') + ' / 07';
         buttons.forEach((button, i) => {
@@ -71,17 +85,18 @@ export function initializeJourneyOpening() {
         measure();
         if (scrub) {
             const p = Math.min(1, Math.max(0, (headerHeight - opening.getBoundingClientRect().top) / span()));
-            time = JOURNEY_START + p * (end - JOURNEY_START);
+            time = storyTime(JOURNEY_START + p * (routeTime(end) - JOURNEY_START));
         }
         const index = journeyChapter(time);
         showChapter(index);
         const chapterEnd = chapters[index + 1]?.start ?? end;
-        const fill = Math.min(1, Math.max(0, (time - chapters[index].start) / (chapterEnd - chapters[index].start)));
+        const chapterStart = routeTime(chapters[index].start);
+        const fill = Math.min(1, Math.max(0, (routeTime(time) - chapterStart) / (routeTime(chapterEnd) - chapterStart)));
         buttons.forEach((button, i) => button.style.setProperty('--fill', i < index ? 1 : i === index ? fill : 0));
         const atEnd = index === chapters.length - 1;
         if (atEnd && document.activeElement === next) prices.focus({preventScroll:true});
         next.hidden = atEnd;
-        const hint = index === 0 && scrub ? 'Scroll to explore' : 'Next chapter';
+        const hint = index === 0 && !reduced.matches && scene ? 'Watch it arrive' : 'Next chapter';
         if (next.firstChild.nodeValue !== hint + ' ') next.firstChild.nodeValue = hint + ' ';
         if (scene && !reduced.matches && (lastDrawn !== time || resizeNeeded)) {
             scene.draw(time);
@@ -113,13 +128,46 @@ export function initializeJourneyOpening() {
             requestPaint();
         } catch { useStills(); }
     }
+    let glide = 0;
+    function stopGlide() {
+        cancelAnimationFrame(glide);
+        glide = 0;
+    }
+    // Yield immediately when a visitor takes over the scroll position.
+    for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+        window.addEventListener(event, () => { if (scrub && glide) stopGlide(); }, {passive:true});
+    }
     function goToChapter(index) {
+        stopGlide();
         measure();
         const target = chapters[index].pose;
-        if (scrub) {
-            const start = scrollY + opening.getBoundingClientRect().top - headerHeight;
-            const top = start + span() * (target - JOURNEY_START) / (end - JOURNEY_START);
-            window.scrollTo({top, behavior:'smooth'});
+        const adjacent = Math.abs(index - selected) === 1;
+        const arrival = adjacent && (selected === 0 || index === 0);
+        const drive = adjacent && [selected,index].some(i => chapters[i].still === 'freight');
+        const showroom = adjacent && [selected,index].some(i => chapters[i].still === 'showroom');
+        const origin = scrollY + opening.getBoundingClientRect().top - headerHeight;
+        const scale = span() / (routeTime(end) - JOURNEY_START);
+        const scrollTop = t => origin + scale * (t - JOURNEY_START);
+        if (scene && !reduced.matches && adjacent && (!scrub || arrival || drive || showroom)) {
+            const scrolling = scrub;
+            const from = routeTime(time), to = routeTime(target);
+            const start = performance.now();
+            const distance = Math.abs(to - from);
+            const duration = arrival ? Math.min(3600, distance * 380) :
+                drive ? Math.min(5200, distance * 380) :
+                showroom ? Math.min(4300, distance * 430) : 900;
+            function advance(now) {
+                if (scrolling !== scrub || reduced.matches || (scrolling && !visible)) return stopGlide();
+                const t = !visible ? 1 : Math.min(1, Math.max(0, (now - start) / duration));
+                const position = from + (to - from) * t * t * (3 - 2 * t);
+                if (scrolling) window.scrollTo({top:scrollTop(position), behavior:'instant'});
+                else time = storyTime(position);
+                requestPaint();
+                glide = t < 1 ? requestAnimationFrame(advance) : 0;
+            }
+            glide = requestAnimationFrame(advance);
+        } else if (scrub) {
+            window.scrollTo({top:scrollTop(routeTime(target)), behavior:'smooth'});
         } else {
             time = target;
             requestPaint();
@@ -129,6 +177,7 @@ export function initializeJourneyOpening() {
     next.addEventListener('click', () => goToChapter(selected + 1));
     canvas.addEventListener('webglcontextlost', useStills);
     reduced.addEventListener('change', () => {
+        stopGlide();
         if (reduced.matches) {
             opening.dataset.render = 'stills';
             marker.hidden = true;

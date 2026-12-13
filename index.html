@@ -4,19 +4,20 @@
     <meta charset="UTF-8">
     <link rel="icon" href="./assets/models/appliances-4-less-original.png" type="image/png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="See how open-box appliances reach Appliances 4 Less Fayetteville. Follow a refrigerator through inspection, then explore starting prices or ask our Fayetteville team for a quote.">
-    <title>Appliances 4 Less Fayetteville | Open-Box Appliances &amp; Holiday Deals</title>
+    <meta name="description" content="Shop open-box and scratch &amp; dent GE and LG appliances at Appliances 4 Less Fayetteville. See starting prices or text us for availability.">
+    <title>Appliances 4 Less Fayetteville | Open-Box &amp; Scratch &amp; Dent Appliances</title>
 
-    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <!-- Inter variable: optical size and weight -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/variables.css">
     <link rel="stylesheet" href="./css/base.css">
 
     <link rel="stylesheet" href="./css/layout.css">
     <link rel="stylesheet" href="./css/components.css">
     <link rel="stylesheet" href="./css/journey.css">
+    <link rel="stylesheet" href="./css/stock-browser.css?v=inventory-1">
 </head>
 <body>
 
@@ -104,26 +105,208 @@
         </div>
     </div>
 
+    <section class="store-intro" aria-labelledby="store-heading">
+        <div class="container store-lead">
+            <div>
+                <button type="button" class="store-location" popovertarget="map-picker" aria-label="Fayetteville, NC — Choose a map for directions"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Fayetteville, NC</button>
+                <div id="map-picker" popover role="dialog" aria-labelledby="map-title">
+                    <div id="map-title">Get directions</div>
+                    <p>3621 Sycamore Dairy Rd<br>Fayetteville, NC 28303</p>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=3621+Sycamore+Dairy+Rd,+Fayetteville,+NC+28303" target="_blank" rel="noopener noreferrer">Google Maps</a>
+                    <a href="https://maps.apple.com/?daddr=3621%20Sycamore%20Dairy%20Rd%2C%20Fayetteville%2C%20NC%2028303" target="_blank" rel="noopener noreferrer">Apple Maps</a>
+                    <button type="button" popovertarget="map-picker" popovertargetaction="hide">Cancel</button>
+                </div>
+                <h1 id="store-heading">Open-box appliances.<br><span>Outlet prices.</span></h1>
+                <details class="store-details">
+                    <summary>View details</summary>
+                    <p>Our open-box appliances have never been used in a home. You may see a scratch or dent, but you won&rsquo;t inherit years of wear. We&rsquo;re an authorized GE Appliances AS-IS retailer.</p>
+                    <p>We also carry a limited selection of brand-new Whirlpool and GE models.</p>
+                </details>
+                <ul class="store-assurances">
+                    <li>
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11c0 5.2 3.9 9 8.5 11 4.6-2 8.5-5.8 8.5-11V5.5Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></svg>
+                        <details class="store-details warranty-info">
+                            <summary>
+                                <span><strong>Warranty included</strong>Extended warranty available</span>
+                                <span class="warranty-link">Details</span>
+                            </summary>
+                            <p><b>Open-box, never used in a home.</b></p>
+                            <p>Authorized GE Appliances AS-IS retailer</p>
+                            <p>Open-box GE models include a <b>1-year factory warranty backed by GE.</b> Dents and scratches are excluded.</p>
+                        </details>
+                    </li>
+                    <li>
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>
+                        <strong>100% INSPECTED</strong>
+                    </li>
+                </ul>
+                <form id="stock-check" role="search" aria-label="Store inventory">
+                    <label for="stock-model">Check availability by model number</label>
+                    <div class="stock-field"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                        <input id="stock-model" type="search" placeholder="Enter a model, e.g. GIE22" autocomplete="off" maxlength="60" required>
+                        <button type="submit">Search</button>
+                    </div>
+                    <p role="status" id="stock-status"></p>
+                    <ul id="stock-results"></ul>
+                </form>
+                <div class="store-links">
+                    <a class="quote-primary" href="#shop-by-category">See all prices</a>
+                    <a class="quote-link" href="sms:+19102246282?body=Hi%21%20Which%20refrigerators%20are%20available%20today%3F">Text for availability</a>
+                </div>
+            </div>
+            <a class="story-preview" href="#opening">
+                <picture class="kitchen-stage">
+                    <img src="./assets/refrigerator-inspection.webp?v=4" width="1536" height="1024" fetchpriority="high" alt="Stainless steel French-door refrigerator and range in a sunlit kitchen">
+                </picture>
+                <canvas class="kitchen-view" aria-hidden="true" hidden></canvas>
+                <span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>How we check an open-box refrigerator <b aria-hidden="true">&rarr;</b></span>
+            </a>
+        </div>
+    </section>
+
+    <section class="journey-shopping" id="shop-by-category" aria-labelledby="journey-shop-title">
+        <div class="container">
+            <h2 id="journey-shop-title">Showroom starting prices</h2>
+            <p class="section-intro category-savings"><strong>At least 40% off original retail</strong> on open-box appliances, even those with no visible flaws. Savings vary by cosmetic condition.</p>
+            <div class="quote-grid">
+                <article class="quote-card" data-stock-type="Refrigerator">
+                    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14v20H5zM5 15h14M12 2v13M10 7v4m4-4v4M9 17h6"/></svg>
+                    <h3>Refrigerators</h3>
+                    <p>From <strong>$500</strong></p>
+                    <div class="stock-actions">
+                        <button type="button" class="browse-stock" aria-haspopup="dialog" aria-controls="category-stock" aria-label="View inventory for Refrigerators">View inventory <span aria-hidden="true">&rarr;</span></button>
+                        <a class="quote-link category-text" href="sms:+19102246282?body=Hi!%20I%20saw%20refrigerators%20start%20at%20%24500.%20What%20models%20do%20you%20have%20available%3F" aria-label="Text about Refrigerators">Text us</a>
+                    </div>
+                </article>
+                <article class="quote-card" data-stock-type="Laundry">
+                    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h10v13H1zM13 6h10v13H13zM1 9h10m2 0h10M4 14a2 2 0 1 0 4 0 2 2 0 1 0-4 0m12 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>
+                    <h3>Washers &amp; dryers</h3>
+                    <p>From <strong>$950</strong> per new pair</p>
+                    <small>Our lowest-priced pair is brand new with factory warranties. Individual units are also available.</small>
+                    <div class="stock-actions">
+                        <button type="button" class="browse-stock" aria-haspopup="dialog" aria-controls="category-stock" aria-label="View inventory for Washers &amp; dryers">View inventory <span aria-hidden="true">&rarr;</span></button>
+                        <a class="quote-link category-text" href="sms:+19102246282?body=Hi!%20Can%20you%20confirm%20availability%20of%20the%20new%20washer%20and%20dryer%20set%20WTW4816TW%20and%20WED4815EW%3F" aria-label="Text about Washers &amp; dryers">Text about set</a>
+                    </div>
+                </article>
+                <article class="quote-card" data-stock-type="WashTower">
+                    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1h12v22H6zM6 11h12M6 13h12M9 6a3 3 0 1 0 6 0 3 3 0 1 0-6 0m0 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg>
+                    <h3>WashTowers</h3>
+                    <p>From <strong>$1,099</strong></p>
+                    <div class="stock-actions">
+                        <button type="button" class="browse-stock" aria-haspopup="dialog" aria-controls="category-stock" aria-label="View inventory for WashTowers">View inventory <span aria-hidden="true">&rarr;</span></button>
+                        <a class="quote-link category-text" href="sms:+19102246282?body=Hi!%20I%20saw%20WashTowers%20start%20at%20%241%2C099.%20What%20models%20do%20you%20have%20available%3F" aria-label="Text about WashTowers">Text us</a>
+                    </div>
+                </article>
+                <article class="quote-card" data-stock-type="Dishwasher">
+                    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM4 7h16M8 10h8M7 5h1m8 0h1M4 19h16"/></svg>
+                    <h3>Dishwashers</h3>
+                    <p>From <strong>$350</strong></p>
+                    <div class="stock-actions">
+                        <button type="button" class="browse-stock" aria-haspopup="dialog" aria-controls="category-stock" aria-label="View inventory for Dishwashers">View inventory <span aria-hidden="true">&rarr;</span></button>
+                        <a class="quote-link category-text" href="sms:+19102246282?body=Hi!%20I%20saw%20dishwashers%20start%20at%20%24350.%20What%20models%20do%20you%20have%20available%3F" aria-label="Text about Dishwashers">Text us</a>
+                    </div>
+                </article>
+                <article class="quote-card" data-stock-type="Electric Range">
+                    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4zM4 9h16M7 12h10v6H7zM7 3h10M7 7h1m3 0h2m3 0h1"/></svg>
+                    <h3>Electric ranges</h3>
+                    <p>From <strong>$550</strong></p>
+                    <div class="stock-actions">
+                        <button type="button" class="browse-stock" aria-haspopup="dialog" aria-controls="category-stock" aria-label="View inventory for Electric ranges">View inventory <span aria-hidden="true">&rarr;</span></button>
+                        <a class="quote-link category-text" href="sms:+19102246282?body=Hi!%20I%20saw%20electric%20ranges%20start%20at%20%24550.%20What%20models%20do%20you%20have%20available%3F" aria-label="Text about Electric ranges">Text us</a>
+                    </div>
+                </article>
+                <article class="quote-card" data-stock-type="Gas Range">
+                    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v15H4zM4 10h16M7 13h10v5H7zM5 4h5m4 0h5M7 8h1m3 0h2m3 0h1M6 4V2m3 2V2m6 2V2m3 2V2"/></svg>
+                    <h3>Gas ranges</h3>
+                    <p>From <strong>$625</strong></p>
+                    <div class="stock-actions">
+                        <button type="button" class="browse-stock" aria-haspopup="dialog" aria-controls="category-stock" aria-label="View inventory for Gas ranges">View inventory <span aria-hidden="true">&rarr;</span></button>
+                        <a class="quote-link category-text" href="sms:+19102246282?body=Hi!%20I%20saw%20gas%20ranges%20start%20at%20%24625.%20What%20models%20do%20you%20have%20available%3F" aria-label="Text about Gas ranges">Text us</a>
+                    </div>
+                </article>
+                <article class="quote-card" data-stock-type="Microwave">
+                    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM5 8h10v8H5zM18 9h1m-1 3h1m-1 3h1"/></svg>
+                    <h3>Microwave ovens</h3>
+                    <p>From <strong>$185</strong></p>
+                    <div class="stock-actions">
+                        <button type="button" class="browse-stock" aria-haspopup="dialog" aria-controls="category-stock" aria-label="View inventory for Microwave ovens">View inventory <span aria-hidden="true">&rarr;</span></button>
+                        <a class="quote-link category-text" href="sms:+19102246282?body=Hi!%20I%20saw%20microwave%20ovens%20start%20at%20%24185.%20What%20models%20do%20you%20have%20available%3F" aria-label="Text about Microwave ovens">Text us</a>
+                    </div>
+                </article>
+                <a class="quote-card" href="#delivery" aria-labelledby="delivery-fees-link">
+                    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17V5h12v12H8m-6 0h2M14 9h5l3 5v3h-2m-4 0h-2M4 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0m12 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0M14 14h8"/></svg>
+                    <h3 id="delivery-fees-link" class="quote-link">View delivery fees <span aria-hidden="true">↓</span></h3>
+                    <p>Check delivery and haul-away rates for your appliance.</p>
+                </a>
+            </div>
+            <div class="quote-actions"><a class="quote-primary" href="tel:9102246282">Call 910-224-6282</a><a class="quote-link" href="sms:9102246282">Text for a quote</a><a href="#catalog" data-live-inventory hidden>View available appliances</a></div>
+        </div>
+    </section>
+
+    <dialog id="category-stock" aria-labelledby="category-stock-title">
+        <div class="stock-browser-head">
+            <div class="stock-title-row">
+                <h2 id="category-stock-title"></h2>
+                <button type="button" class="stock-close" aria-label="Close inventory">
+                    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="m5 5 14 14M19 5 5 19"/></svg>
+                </button>
+            </div>
+            <label class="stock-refine">
+                <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <input type="search" aria-label="Filter by model or brand" placeholder="Search by model or brand" autocomplete="off" maxlength="60">
+            </label>
+            <div class="laundry-filters" role="group" aria-label="Laundry type" hidden>
+                <button type="button" data-type="all" aria-pressed="true">All</button>
+                <button type="button" data-type="Washer">Washers</button>
+                <button type="button" data-type="Dryer">Dryers</button>
+                <button type="button" data-type="Washer/Dryer">Combos</button>
+                <button type="button" data-type="Washer &amp; Dryer Set">Sets</button>
+            </div>
+            <p role="status" id="category-stock-status"></p>
+        </div>
+        <div class="stock-scroll" tabindex="0" role="region" aria-label="Matching inventory">
+            <ul id="category-stock-list"></ul>
+            <div class="stock-empty" hidden>
+                <p></p>
+                <button type="button"></button>
+                <a></a>
+            </div>
+        </div>
+        <div class="stock-browser-foot">Open-box discounts vary by condition. Text us for today’s price and photos.</div>
+    </dialog>
+
+    <section class="showroom-offers" id="holiday-sale" aria-labelledby="holiday-sale-title">
+        <div class="container">
+            <p class="offer-season">December Holiday &amp; Christmas Sale</p>
+            <h2 id="holiday-sale-title">Save over 70% on select refrigerators</h2>
+            <div class="offer-details">
+                <article><h3>Open-box laundry</h3><p>Take $50 off each individual washer or dryer. On select single washers, you can choose a free 3-year warranty upgrade instead of the discount. This is a promotional upgrade.</p></article>
+                <article><h3>Qualifying refrigerators</h3><p>Get $100 in store credit toward another item and 50% off an extended warranty plan. Two-door compact and top-freezer models are excluded.</p></article>
+                <article><h3>Hookup accessories</h3><p>The matching refrigerator water line, washer hoses or dryer power cord is included. Dryer vent ducts are sold separately. <a class="quote-link" href="#delivery">See delivery fees and installation rules</a>.</p></article>
+            </div>
+        </div>
+    </section>
+
     <section class="journey-opening" id="opening" aria-label="From stock to showroom">
         <div class="journey-pin">
             <div class="journey-shell">
                 <div class="journey-layout">
                     <div class="journey-copy">
                         <p class="journey-kicker">Fayetteville, NC <span></span> Open-box appliances</p>
-                        <h1 class="journey-title"><span>From stock </span><em>to showroom.</em></h1>
-                        <p class="journey-caption">Follow one refrigerator from a big-box receiving dock to our sales floor. See where the dent happened and how we test it before it goes on display.</p>
+                        <h2 class="journey-title"><span>Why is it </span><em>open-box?</em></h2>
+                        <p class="journey-caption">See how this refrigerator got a dent during delivery and what we check before it reaches our showroom.</p>
                         <div class="journey-actions">
                             <button type="button" class="journey-next" hidden>Scroll to explore <span aria-hidden="true">↓</span></button>
-                            <a class="journey-shop" href="#shop-by-category">See starting prices <span aria-hidden="true">↓</span></a>
+                            <a class="journey-shop" href="#shop-by-category">Back to prices <span aria-hidden="true">↓</span></a>
                         </div>
                     </div>
                     <figure class="journey-shot" aria-label="The journey of an open-box refrigerator">
                         <div class="journey-screen">
-                            <img class="journey-still" src="./assets/models/journey-stills/retail.webp" width="1280" height="800" fetchpriority="high" alt="The delivery flatbed arrives at the appliance superstore.">
+                            <img class="journey-still" src="./assets/models/journey-stills/retail.webp?v=arrival-3" width="1280" height="800" loading="lazy" alt="A delivery truck carries a boxed refrigerator past the windows of an appliance retailer.">
                             <canvas class="journey-canvas" aria-hidden="true"></canvas>
                             <span class="journey-marker" aria-hidden="true" hidden><span></span></span>
                         </div>
-                        <figcaption class="journey-slate"><span class="journey-location">Superstore receiving</span><span class="journey-count">01 / 07</span></figcaption>
+                        <figcaption class="journey-slate"><span class="journey-location">Retailer delivery</span><span class="journey-count">01 / 07</span></figcaption>
                     </figure>
                 </div>
                 <div class="journey-controls" hidden>
@@ -143,72 +326,11 @@
         </div>
     </section>
 
-    <section class="journey-shopping" id="shop-by-category" aria-labelledby="journey-shop-title">
-        <div class="container">
-            <h2 id="journey-shop-title">Showroom starting prices</h2>
-            <p class="section-intro">Most of our open-box appliances are higher-end models. Ask us for the model number so you can compare our price with what the same appliance costs new.</p>
-            <div class="quote-grid">
-                <article class="quote-card">
-                    <h3>Refrigerators</h3>
-                    <p>From <strong>$500</strong></p>
-                    <a class="quote-link category-text" href="sms:+19102246282?body=Hi!%20I%20saw%20refrigerators%20start%20at%20%24500.%20What%20models%20do%20you%20have%20available%3F">Text about refrigerators</a>
-                </article>
-                <article class="quote-card">
-                    <h3>Brand-new washer &amp; dryer set</h3>
-                    <p>From <strong>$950</strong> for the pair</p>
-                    <a class="quote-link category-text" href="sms:+19102246282?body=Hi!%20I%20saw%20the%20brand-new%20washer%20and%20dryer%20set%20starts%20at%20%24950%20for%20the%20pair.%20Which%20models%20are%20available%3F">Text about the new laundry set</a>
-                </article>
-                <article class="quote-card">
-                    <h3>WashTowers</h3>
-                    <p>From <strong>$1,099</strong></p>
-                    <a class="quote-link category-text" href="sms:+19102246282?body=Hi!%20I%20saw%20WashTowers%20start%20at%20%241%2C099.%20What%20models%20do%20you%20have%20available%3F">Text about WashTowers</a>
-                </article>
-                <article class="quote-card">
-                    <h3>Dishwashers</h3>
-                    <p>From <strong>$350</strong></p>
-                    <a class="quote-link category-text" href="sms:+19102246282?body=Hi!%20I%20saw%20dishwashers%20start%20at%20%24350.%20What%20models%20do%20you%20have%20available%3F">Text about dishwashers</a>
-                </article>
-                <article class="quote-card">
-                    <h3>Electric ranges</h3>
-                    <p>From <strong>$550</strong></p>
-                    <a class="quote-link category-text" href="sms:+19102246282?body=Hi!%20I%20saw%20electric%20ranges%20start%20at%20%24550.%20What%20models%20do%20you%20have%20available%3F">Text about electric ranges</a>
-                </article>
-                <article class="quote-card">
-                    <h3>Gas ranges</h3>
-                    <p>From <strong>$625</strong></p>
-                    <a class="quote-link category-text" href="sms:+19102246282?body=Hi!%20I%20saw%20gas%20ranges%20start%20at%20%24625.%20What%20models%20do%20you%20have%20available%3F">Text about gas ranges</a>
-                </article>
-                <article class="quote-card">
-                    <h3>Microwave ovens</h3>
-                    <p>From <strong>$185</strong></p>
-                    <a class="quote-link category-text" href="sms:+19102246282?body=Hi!%20I%20saw%20microwave%20ovens%20start%20at%20%24185.%20What%20models%20do%20you%20have%20available%3F">Text about microwave ovens</a>
-                </article>
-                <a class="quote-card" href="#delivery" aria-labelledby="delivery-fees-link">
-                    <h3 id="delivery-fees-link" class="quote-link">View delivery fees <span aria-hidden="true">↓</span></h3>
-                    <p>Check delivery and haul-away rates for your appliance.</p>
-                </a>
-            </div>
-            <div class="quote-actions"><a class="quote-primary" href="tel:9102246282">Call 910-224-6282</a><a class="quote-link" href="sms:9102246282">Text for a quote</a><a href="#catalog" data-live-inventory hidden>View available appliances</a></div>
-        </div>
-    </section>
-
-    <section class="showroom-offers" id="holiday-sale" aria-labelledby="holiday-sale-title">
-        <div class="container">
-            <p class="offer-season">December Holiday &amp; Christmas Sale</p>
-            <h2 id="holiday-sale-title">Save up to 60% on select appliances</h2>
-            <div class="offer-details">
-                <article><h3>Open-box laundry</h3><p>Take $50 off each individual washer or dryer. Select single washers qualify for a free upgrade to a 3-year warranty in place of the discount.</p></article>
-                <article><h3>Qualifying refrigerators</h3><p>Get $100 in store credit toward another item and 50% off an extended warranty plan. Two-door compact and top-freezer models are excluded.</p></article>
-                <article><h3>Hookup accessories</h3><p>The matching refrigerator water line, washer hoses or dryer power cord is included. Dryer vent ducts are sold separately. <a class="quote-link" href="#delivery">See delivery fees and installation rules</a>.</p></article>
-            </div>
-        </div>
-    </section>
-
     <section class="trust-strip" id="why-a4l" aria-label="Shopping at Appliances 4 Less">
         <div class="container trust-grid">
-            <div class="trust-item"><div class="trust-content"><h5>Function tested</h5><p>We check each appliance before it reaches the floor.</p></div></div>
+            <div class="trust-item"><div class="trust-content"><h5>Function tested</h5><p>We test every open-box appliance before it goes on display. It has never been used in a home.</p></div></div>
             <div class="trust-item"><div class="trust-content"><h5>See the condition</h5><p>Inspect cosmetic marks in person or <button type="button" class="quote-link" onclick="openGradingModal()">read the grading guide</button>.</p></div></div>
-            <div class="trust-item"><div class="trust-content"><h5>Warranty coverage</h5><p>Ask us to confirm the warranty on the model you choose.</p></div></div>
+            <div class="trust-item"><div class="trust-content"><h5>Warranty coverage</h5><p>GE includes a 1-year factory warranty. LG includes a 1-year limited store warranty. New Whirlpool appliances include a factory warranty.</p></div></div>
             <div class="trust-item"><div class="trust-content"><h5>Local delivery</h5><p>Large refrigerators can be delivered within one week.</p></div></div>
         </div>
     </section>
@@ -274,18 +396,18 @@
                 <div>
                     <h3 style="color: #fff; font-size: 1.8rem; font-weight: 900; margin-bottom: 10px;">No Credit Needed Financing: Snap! Finance (In-Store Only)</h3>
                     <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px;">
-                        Take home your December holiday deals with <strong>low down payment</strong> and our <strong>90-day no interest payment option</strong>. Snap! Finance applications are processed directly <strong>at our showroom desk</strong>.
+                        Apply at our showroom desk for Snap Finance lease-to-own. You need a <strong>steady monthly income of at least $750</strong>. Ask about the <strong>100-day early buyout option</strong>. Lease costs and fees may apply.
                     </p>
                     <div class="partner-logos-wrap">
-                        <span class="partner-pill snap-highlight">★ Apply In-Store with Snap!</span>
+                        <span class="partner-pill snap-highlight">Apply In-Store with Snap!</span>
                         <span class="partner-pill">Low Down Payment</span>
-                        <span class="partner-pill">90-Day No Interest</span>
+                        <span class="partner-pill">100-Day Early Buyout</span>
                         <span class="partner-pill">No Credit Needed</span>
                     </div>
                 </div>
                 <div style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius-md); padding: 24px; text-align: center;">
                     <h4 style="color: #fff; font-size: 1.1rem; margin-bottom: 8px;">Visit Showroom to Apply</h4>
-                    <p style="color: #94a3b8; font-size: 0.82rem; margin-bottom: 16px;">Stop by our store with your photo ID and checking account info to complete your Snap approval in minutes.</p>
+                    <p style="color: #94a3b8; font-size: 0.82rem; margin-bottom: 16px;">Bring your photo ID and checking account information. Minimum steady income: $750/month for lease-to-own.</p>
                     <a href="https://www.google.com/maps/dir/?api=1&destination=3621+Sycamore+Dairy+Rd,+Fayetteville,+NC+28303" target="_blank" rel="noopener noreferrer" class="btn-hero-primary" style="width: 100%; justify-content: center;">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                         Get Directions to Apply In Store
@@ -382,11 +504,11 @@
                     <h3>Delivery examples within 20 miles</h3>
                     <p>These examples are for one ground-floor delivery. Haul-away is extra.</p>
                     <ul>
-                        <li><strong>Washer + dryer (2 items) · $110</strong><br>$85 for the washer + $25 for the dryer. This rate applies to both brand-new and open-box sets. Extra mileage, upstairs delivery and haul-away are billed separately.</li>
+                        <li><strong>Washer + dryer (2 items) · $110</strong><br>$85 for the washer + $25 for the dryer. Extra mileage, upstairs delivery and haul-away are billed separately.</li>
                         <li><strong>Refrigerator + washer + dryer (3 items) · $150</strong><br>$100 for the refrigerator + $25 each for the washer and dryer.</li>
                     </ul>
                     <h3>Installation</h3>
-                    <p>Installation is free when you purchase the required accessories from our store. We deliver dishwashers but do not install them.</p>
+                    <p>Basic installation is free with local delivery. We deliver dishwashers but do not install them.</p>
                     <a class="quote-link" href="tel:9102246282">Call (910) 224-6282 for a delivery quote</a>
                 </div>
             </div>
@@ -415,6 +537,20 @@
 
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>Why choose open-box over used?</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>With open-box appliances, you can inspect the cosmetic marks before you buy. You also know the machine has no previous household use or wear from years of laundry cycles.</p>
+                        <p style="margin-top: 10px;">Suppose your washer stops draining. If the cause is a covered defect, your warranty may pay for parts and repair labor. If you’re comparing an exchange-only offer, ask who pays to move the old machine out, deliver the replacement and reconnect it.</p>
+                        <p style="margin-top: 10px;">Ask us to walk you through the written warranty for your model before you buy. Not every repair or service charge is covered.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
                     <span>What warranty comes with my appliance?</span>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </button>
@@ -423,8 +559,9 @@
                         <p><strong>First 7 Days:</strong> Every unit is covered directly by our showroom with our 7-Day In-Store Guarantee.</p>
                         <p style="margin-top: 8px;"><strong>Warranty coverage by brand</strong></p>
                         <ul style="margin: 6px 0 0 18px; line-height: 1.5;">
-                            <li><strong>GE Appliances:</strong> Covered by GE's official 1-year manufacturer factory warranty.</li>
-                            <li><strong>LG appliances:</strong> Ask the showroom to confirm the coverage on your model.</li>
+                            <li><strong>GE Appliances:</strong> Our open-box GE appliances come with a 1-year factory warranty from GE Appliances.</li>
+                            <li><strong>LG appliances:</strong> We provide a 1-year limited store warranty. Ask us which repairs and costs are covered before you buy.</li>
+                            <li><strong>New Whirlpool appliances:</strong> Each appliance comes with a Whirlpool limited factory warranty. Coverage and exclusions depend on the model.</li>
                         </ul>
                     </div>
                 </div>
@@ -437,7 +574,7 @@
                 </button>
                 <div class="faq-answer">
                     <div class="faq-answer-inner">
-                        Snap! Finance applications <strong>must be completed in person at our showroom</strong>. Our staff will guide you through the fast, paperless application on our store terminal. You get an immediate approval decision with low down payment and a 90-day no interest payment option. No credit needed!
+                        Apply in person at our showroom. Snap Finance lease-to-own requires <strong>at least $750 in steady monthly income</strong>. Approval is not guaranteed. If your agreement includes the 100-day early buyout option, make all scheduled payments on time and complete the buyout by the deadline. Check your agreement for the exact amount and any fees.
                     </div>
                 </div>
             </div>
@@ -557,7 +694,7 @@
                     </div>
 
                     <p style="font-size: 0.84rem; line-height: 1.6; margin-bottom: 16px; color: #64748b;">
-                        Appliances 4 Less (Fayetteville) specializes in verified open-box, excess overstock, and scratch & dent premium household appliances in Fayetteville, North Carolina.
+                        Appliances 4 Less Fayetteville carries brand-new Whirlpool and GE appliances, plus open-box, overstock and scratch &amp; dent appliances.
                     </p>
                     <div style="font-weight: 800; color: #ffffff; font-size: 0.95rem; margin-bottom: 6px;">
                         Direct Line: <a href="tel:9102246282" style="color: #f87171;">910-224-6282</a>
@@ -578,7 +715,7 @@
                     <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px;">
                         <li><a href="#financing">Snap! Finance (In-Store)</a></li>
                         <li><a href="#financing">Low Down Payment</a></li>
-                        <li><a href="#financing">90-Day No Interest</a></li>
+                        <li><a href="#financing">100-Day Early Buyout</a></li>
                         <li><a href="#faq">7-Day In-Store Guarantee</a></li>
                     </ul>
                 </div>
@@ -604,10 +741,17 @@
     <script type="importmap">
         {
             "imports": {
-                "three": "./vendor/three.module.js"
+                "three": "./vendor/three.module.js",
+                "./js/animations/journey-opening.js": "./js/animations/journey-opening.js?v=arrival-3",
+                "./js/animations/journey-chapters.js": "./js/animations/journey-chapters.js?v=arrival-3",
+                "./js/animations/journey-scene.js": "./js/animations/journey-scene.js?v=arrival-3",
+                "./js/animations/plaza.js": "./js/animations/plaza.js?v=showroom-2",
+                "./js/animations/showroom.js": "./js/animations/showroom.js?v=showroom-2"
             }
         }
     </script>
+    <script type="module" src="./js/animations/kitchen.js"></script>
     <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/modules/stock-check.js?v=ranges-1"></script>
 </body>
 </html>
