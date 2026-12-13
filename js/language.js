@@ -1,5 +1,9 @@
 (() => {
 const messages = {
+  "Map": "Mapa",
+  "Copy address": "Copiar dirección",
+  "Address copied": "Dirección copiada",
+  "Press and hold the address to copy": "Mantén pulsada la dirección para copiarla",
   "Appliances 4 Less Fayetteville | Open-Box & Scratch & Dent Appliances": "Appliances 4 Less Fayetteville | Electrodomésticos de caja abierta y con detalles estéticos",
   "Call the showroom · 910-224-6282": "Llama a la tienda · 910-224-6282",
   "Appliances 4 Less Home": "Inicio de Appliances 4 Less",
@@ -420,6 +424,21 @@ button.addEventListener('click',()=>{
         location.replace(here);
     } else update(); // Preserve in-progress encrypted check-ins.
 });
+const copy = document.querySelector('#copy-address');
+if (copy) {
+    const picker = document.querySelector('#map-picker');
+    const address = picker.querySelector('p');
+    picker.addEventListener('toggle', () => { copy.textContent = 'Copy address'; });
+    copy.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(address.innerText.trim().replace(/\n+/g, ', '));
+            copy.textContent = 'Address copied';
+        } catch {
+            window.getSelection()?.selectAllChildren(address);
+            copy.textContent = 'Press and hold the address to copy';
+        }
+    });
+}
 update();
 new MutationObserver(records=>{
     for (const record of records) {
@@ -435,9 +454,11 @@ new MutationObserver(records=>{
 if (spanish) for (const link of document.querySelectorAll('a[href^="sms:"][href*="body="]')) {
     const sms = new URL(link.href);
     const original = sms.searchParams.get('body');
-    const category = link.closest('[data-stock-type]')?.querySelector('h3')?.textContent || 'refrigeradores';
+    const category = link.closest('[data-stock-type]')?.querySelector('h3')?.textContent;
     const price = original.match(/\$[\d,]+/)?.[0];
-    const message = original.includes('WTW4816TW')
+    const message = !category
+        ? '¡Hola! ¿Me pueden ayudar a consultar disponibilidad y precios?'
+        : original.includes('WTW4816TW')
         ? '¡Hola! ¿Tienen disponible el conjunto nuevo WTW4816TW y WED4815EW?'
         : '¡Hola! ¿Qué modelos de '+category.toLowerCase()+(price?' desde '+price:'')+' tienen disponibles hoy?';
     link.href = link.href.split('?')[0]+'?body='+encodeURIComponent(message);
