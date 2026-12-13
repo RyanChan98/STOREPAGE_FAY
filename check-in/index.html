@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://tmgciwdzqlitbovugoml.supabase.co; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Showroom check-in | Appliances 4 Less Fayetteville</title>
+<link rel="stylesheet" href="./check.css">
+<link rel="icon" href="../assets/models/appliances-4-less-original.png">
+<script type="module" src="./check.mjs"></script>
+</head>
+<body>
+<header><img src="../assets/models/appliances-4-less-original.png" alt="Appliances 4 Less"><span>Fayetteville, NC</span></header>
+<main>
+<div class="label">Showroom &nbsp; / &nbsp; Practice only</div>
+<section id="entry">
+<h1>In-store check-in</h1>
+<p>Ask your sales associate to open a practice quote. Use fictional details only.</p>
+<article><h2>On your phone</h2><p>Use your camera to scan the QR code on the sales desk. Open the link to review your items and fees.</p></article>
+<article><h2>On the store iPad</h2><p>Use the checkout screen provided by your associate. Enter the six-digit code there.</p></article>
+<p id="note" role="status"></p>
+<a href="../">Back to the showroom</a>
+</section>
+<section id="checkout" hidden>
+<h1>Review your quote</h1>
+<div id="quote"></div><p id="expiry"></p>
+<form autocomplete="off" method="post">
+<h2>Contact</h2><p>Practice only. Use fictional details. No payment or order will be placed.</p>
+<button type="button" id="sample" class="secondary">Fill sample details</button>
+<label>Full name<input name="name" minlength="2" maxlength="80" required></label>
+<label>Phone number<input name="phone" type="tel" inputmode="tel" maxlength="24" required></label>
+<label>Email (optional)<input name="email" type="email" maxlength="120"></label>
+<fieldset disabled hidden><legend>Delivery address</legend>
+<label>Street and apartment<input name="street" minlength="2" maxlength="140" required></label>
+<label>City<input name="city" minlength="2" maxlength="80" required></label>
+<div class="pair"><label>State<input name="region" pattern="[A-Za-z]{2}" maxlength="2" required></label>
+<label>ZIP code<input name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></label></div>
+<label>Access notes (optional)<input name="access" maxlength="90"></label></fieldset>
+<h2>Practice acknowledgment</h2>
+<p id="policy"></p><label class="check"><input name="agree" type="checkbox" required>I reviewed the quote and the practice terms.</label>
+<label>Type your full name to sign<input name="signature" maxlength="80" required></label>
+<p>Only the sales desk can read your encrypted reply. Ask staff to confirm receipt. This form clears after two minutes of inactivity.</p>
+<p id="error" role="alert"></p>
+<button id="submit">Send to sales desk</button>
+<button type="button" class="secondary" id="exit">Clear &amp; exit</button>
+</form></section>
+<section id="done" hidden><h1 id="title"></h1><p id="message" role="status"></p><a href="./">Return to check-in</a></section>
+</main></body></html>
