@@ -1,0 +1,294 @@
+const form = document.querySelector('#stock-check');
+const input = form.querySelector('input');
+const status = form.querySelector('[role=status]');
+const list = form.querySelector('ul');
+const dialog = document.getElementById('category-stock');
+const heading = dialog.querySelector('h2');
+const refine = dialog.querySelector('input');
+const filters = dialog.querySelector('.laundry-filters');
+const summary = dialog.querySelector('[role=status]');
+const results = dialog.querySelector('ul');
+const scrollArea = dialog.querySelector('.stock-scroll');
+const empty = dialog.querySelector('.stock-empty');
+const close = dialog.querySelector('.stock-close');
+const normalize = value => String(value || '').normalize('NFD').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const modelQuery = value => normalize(value.trim().replace(/^model\s*#?\s*/i, ''));
+const dollars = new Intl.NumberFormat('en-US', {
+    style:'currency', currency:'USD', minimumFractionDigits:0
+});
+const laundry = ['Washer & Dryer Set', 'Washer', 'Dryer', 'Washer/Dryer'];
+const appliances = new Set([...laundry, 'Refrigerator', 'WashTower', 'Dishwasher', 'Microwave', 'Electric Range', 'Gas Range']);
+const sms = message => 'sms:+19102246282?body=' + encodeURIComponent(message);
+let inventory;
+let currentType;
+let laundryType;
+let categoryRequest = 0;
+let searchRequest = 0;
+
+// Both entry points use the same customer-facing export. Never fetch the source order sheet.
+function loadStock() {
+    if (!inventory) {
+        inventory = fetch(new URL('../../assets/stock.json', import.meta.url), {cache:'no-cache'})
+            .then(async response => {
+                if (!response.ok) throw new Error('Inventory unavailable');
+                const data = await response.json();
+                if (!Array.isArray(data.models)) throw new Error('Invalid inventory');
+                const date = new Date(data.updated + 'T12:00:00Z');
+                return {
+                    models: data.models,
+                    date: isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-US', {
+                        month:'short', day:'numeric', year:'numeric', timeZone:'UTC'
+                    })
+                };
+            })
+            .catch(error => {
+                inventory = undefined;
+                throw error;
+            });
+    }
+    return inventory;
+}
+
+function matches(item,query) {
+    const range = item.type === 'Gas Range' || item.type === 'Electric Range';
+    return [item.model, item.brand, item.type, item.description, item.condition,
+        item.brand + ' ' + item.model, item.brand + ' ' + item.type,
+        range && 'Oven Range', range && item.type + 's', range && item.type.replace('Range','Stove'),
+        range && item.brand === 'Café' && 'GE Cafe',
+        item.isSet && item.brand + ' Washer and Dryer Set']
+        .some(field => field && normalize(field).includes(query));
+}
+
+function findItems(models,query,type,subtype) {
+    const found = [];
+    for (const item of models) {
+        if (type === 'Laundry' ? !laundry.includes(item.type) : type && item.type !== type) continue;
+        const single = subtype === 'Washer' || subtype === 'Dryer';
+        const parts = (item.components || []).map(part => ({
+            ...part, brand:item.brand, condition:item.condition
+        }));
+        if (single && parts.length) {
+            found.push(...parts.filter(part => part.type === subtype && matches(part,query)));
+            continue;
+        }
+        if (subtype && subtype !== 'all' && item.type !== subtype) continue;
+        const matchingParts = query ? parts.filter(part => matches(part,query)) : [];
+        if (matchingParts.length === 1 && subtype !== 'Washer & Dryer Set') {
+            found.push(matchingParts[0]);
+        } else if (matches(item,query) || matchingParts.length) {
+            found.push(item);
+        }
+    }
+    return found.sort((a,b) => Number(normalize(b.model) === query) - Number(normalize(a.model) === query)
+        || Number(Boolean(b.isSet)) - Number(Boolean(a.isSet)));
+}
+
+function element(tag, content, className) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    node.textContent = content;
+    return node;
+}
+
+function itemRow(item, inCategory) {
+    const {brand, model, description, condition, type, isSet, imageUrl, productUrl, mapPrice} = item;
+    const row = element('li', '', 'stock-item');
+    const details = element('div', '', 'stock-details');
+    const models = isSet ? item.components.map(part => part.model).join(' + ') : model;
+    const title = isSet ? 'Washer & dryer set' : [brand, model].filter(Boolean).join(' ');
+    const isOpenBox = appliances.has(type) && (!condition || normalize(condition) === 'OPENBOX');
+    const name = element('div', title, 'stock-name');
+    details.append(name);
+    if (description || type) {
+        const quantity = item.quantity > 1 ? ' · ' + item.quantity + ' units' : '';
+        details.append(element('div', (description || type) + quantity, 'stock-description'));
+    }
+    if (condition && !isOpenBox) details.append(element('strong', condition, 'stock-condition'));
+    if (Number.isFinite(mapPrice) && mapPrice > 0) {
+        details.append(element('div', 'Reference price (MAP) ' + dollars.format(mapPrice), 'reference-price'));
+    }
+    if (isOpenBox) {
+        details.append(element('div', 'Open-box · 40% off or more', 'stock-discount'));
+    }
+    if (!inCategory) {
+        const warranty = brand === 'GE' ? '1-year GE factory warranty' :
+            brand === 'LG' ? '1-year limited store warranty' :
+            condition === 'Brand New' ? (isSet ? 'Factory warranty on both machines' : 'Factory warranty') : '';
+        if (warranty) details.append(element('div', warranty, 'stock-coverage'));
+    }
+
+    const official = element('a', isSet ? 'View dryer photos' : 'View manufacturer photos', 'stock-official');
+    if (productUrl) {
+        official.href = productUrl;
+        official.target = '_blank';
+        official.rel = 'noopener noreferrer';
+        official.hidden = Boolean(imageUrl);
+        details.append(official);
+    }
+    if (imageUrl) {
+        const preview = element('a', '', 'model-preview');
+        preview.href = imageUrl;
+        preview.target = '_blank';
+        preview.rel = 'noopener noreferrer';
+        preview.setAttribute('aria-label', 'Open manufacturer image for ' + model);
+        const photo = new Image(112,112);
+        photo.alt = model + ' manufacturer photo';
+        photo.loading = 'lazy';
+        photo.referrerPolicy = 'no-referrer';
+        const note = element('small', isSet ? 'Manufacturer photo of dryer only.' :
+            isOpenBox ? 'Stock photo. Actual condition may vary.' : 'Manufacturer photo.');
+        photo.addEventListener('error', () => {
+            preview.remove();
+            note.remove();
+            official.hidden = false;
+        }, {once:true});
+        preview.append(photo);
+        row.append(preview);
+        details.append(note);
+        photo.src = imageUrl;
+    }
+    const link = element('a', isSet ? 'Text for the set price & photos' : 'Text for price & actual photos', 'stock-quote');
+    link.href = sms('Hi! Can you confirm the price and availability of ' +
+        (isSet ? 'the brand-new washer and dryer set ' : '') + models + ' in Fayetteville and send photos of the actual unit' + (isSet ? 's' : '') + '?');
+    details.append(link);
+    row.append(details);
+    return row;
+}
+
+async function search() {
+    const request = ++searchRequest;
+    list.replaceChildren();
+    list.scrollTop = 0;
+    const value = input.value.trim();
+    const query = modelQuery(value);
+    status.textContent = '';
+    if (!value) return;
+    if (query.length < 2) {
+        status.textContent = 'Enter at least two letters or numbers.';
+        return;
+    }
+    status.textContent = 'Checking inventory…';
+    let data;
+    try {
+        data = await loadStock();
+    } catch {
+        if (request !== searchRequest) return;
+        status.textContent = 'Inventory unavailable. Please contact the store.';
+    }
+    if (request !== searchRequest) return;
+    const items = data ? findItems(data.models,query) : [];
+    if (data) {
+        const date = data.date ? ' on ' + data.date : '';
+        status.textContent = items.length
+            ? items.length + (items.length === 1 ? ' listing' : ' listings') + ' in stock' + date + '. Confirm before visiting.'
+            : 'No match on the inventory list' + date + '. Ask about new arrivals.';
+    }
+    if (items.length) {
+        list.replaceChildren(...items.map(item => itemRow(item,false)));
+    } else {
+        const row = element('li','');
+        const link = element('a', 'Text us about ' + value);
+        link.href = sms('Hi! Can you confirm availability and pricing for ' + value + ' in Fayetteville?');
+        row.append(link);
+        list.append(row);
+    }
+}
+
+function showEmpty(message,action) {
+    empty.hidden = false;
+    empty.querySelector('p').textContent = message;
+    const button = empty.querySelector('button');
+    button.hidden = !action;
+    button.textContent = action || '';
+    const link = empty.querySelector('a');
+    link.textContent = 'Text us about availability';
+    const query = refine.value.trim();
+    const type = laundryType === 'all' ? heading.textContent : laundryType;
+    link.href = sms('Hi! What ' + type.toLowerCase() + ' models are available in Fayetteville?' +
+        (query ? ' I’m looking for ' + query + '.' : ''));
+}
+
+async function browseCategory() {
+    const request = ++categoryRequest;
+    const query = modelQuery(refine.value);
+    results.replaceChildren();
+    empty.hidden = true;
+    scrollArea.scrollTop = 0;
+    summary.textContent = 'Checking inventory…';
+    let data;
+    try {
+        data = await loadStock();
+    } catch {
+        if (request !== categoryRequest) return;
+        summary.textContent = 'Inventory unavailable';
+        dialog.classList.add('is-unlisted');
+        showEmpty('We couldn’t load the inventory list.', 'Try again');
+        return;
+    }
+    if (!dialog.open || request !== categoryRequest) return;
+    const items = findItems(data.models,query,currentType,laundryType);
+    dialog.classList.toggle('is-unlisted', !items.length && !query && laundryType === 'all');
+    const units = items.reduce((sum, item) => sum + (item.quantity || 1), 0);
+    const count = items.length + (items.length === 1 ? ' listing' : ' listings') +
+        (units > items.length ? ' · ' + units + ' units' : '');
+    summary.textContent = count + (data.date ? ' · Updated ' + data.date : '');
+    if (!items.length) {
+        showEmpty(query ? 'No matching models in this category.' :
+            'No models in this category on the latest list. Ask us about new arrivals.', query ? 'Clear search' : '');
+        return;
+    }
+    results.replaceChildren(...items.map(item => itemRow(item,true)));
+}
+
+function selectLaundryType(type) {
+    laundryType = type;
+    for (const button of filters.querySelectorAll('button')) {
+        button.setAttribute('aria-pressed',String(button.dataset.type === type));
+    }
+}
+
+for (const card of document.querySelectorAll('[data-stock-type]')) {
+    card.addEventListener('click', event => {
+        if (event.target.closest('a')) return;
+        card.querySelector('.browse-stock').focus({preventScroll:true});
+        dialog.classList.remove('is-unlisted');
+        currentType = card.dataset.stockType;
+        heading.textContent = card.querySelector('h3').textContent;
+        refine.value = '';
+        filters.hidden = currentType !== 'Laundry';
+        selectLaundryType('all');
+        dialog.showModal();
+        close.focus({preventScroll:true});
+        browseCategory();
+    });
+}
+filters.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    selectLaundryType(button.dataset.type);
+    browseCategory();
+});
+refine.addEventListener('input',browseCategory);
+empty.querySelector('button').addEventListener('click', () => {
+    if (inventory) refine.value = '';
+    dialog.classList.remove('is-unlisted');
+    refine.focus();
+    browseCategory();
+});
+close.addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+});
+dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    ++categoryRequest;
+    results.replaceChildren();
+});
+form.addEventListener('submit', event => {
+    event.preventDefault();
+    search();
+});
+input.addEventListener('input', search);

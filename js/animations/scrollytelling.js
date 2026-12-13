@@ -29,7 +29,7 @@ const PILLARS = [
         metric: '1-WK',
         eyebrow: '04 // SHOWROOM LOGISTICS',
         title: 'Snap! financing in store; large fridges within one week.',
-        detail: 'Snap! Finance is available only at the showroom desk, with no credit needed, low down payment, and 90-day no interest. Large refrigerators deliver within 1 week.',
+        detail: 'Snap! Finance is available only at the showroom desk, with no credit needed, low down payment, and a 100-day early buyout option. Lease-to-own requires at least $750 in steady monthly income. Large refrigerators deliver within 1 week.',
         telemetry: 'DELIVERY WINDOW // LARGE FRIDGES',
         accent: '#EF4444'
     }

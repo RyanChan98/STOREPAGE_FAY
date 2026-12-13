@@ -1,0 +1,779 @@
+{
+  "updated": "2026-12-12",
+  "models": [
+    {
+      "model": "CCWK15C1WSS",
+      "brand": "GE",
+      "type": "Microwave",
+      "mapPrice": 1019,
+      "productUrl": "https://www.cafeappliances.com/appliance/CAFE-1-5-Cu-Ft-Smart-Countertop-Convection-Microwave-Oven-CCWK15C1WSS",
+      "imageUrl": "https://cdn11.bigcommerce.com/s-dj46qhetxl/images/stencil/780x665/products/137964/563405/cspl8hkzpemt4wtn7mak__45704.1776527333.jpg?c=1"
+    },
+    {
+      "model": "DLE8200W",
+      "brand": "LG",
+      "type": "Dryer",
+      "mapPrice": 1149,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/1514713e-9ebe-468b-893c-593d684fb946/Dryer-DLE8200W-Gallery-01_5000x5000?io=transform%3Afill%2Cwidth%3A1536",
+      "productUrl": "https://www.lg.com/us/support/product/lg-DLE8200W"
+    },
+    {
+      "model": "DLEX8900B",
+      "brand": "LG",
+      "type": "Dryer",
+      "mapPrice": 1799,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/3f96b588-4e4b-4fc5-aaf0-0cdb0174b7d3/Dryer-DLEX8900B-Gallery-01_5000x5000?io=transform%3Afill%2Cwidth%3A600",
+      "productUrl": "https://www.lg.com/us/washers-dryers/lg-dlex8900b-front-load-electric-dryer"
+    },
+    {
+      "model": "DLG3401W",
+      "brand": "LG",
+      "type": "Dryer",
+      "mapPrice": 1149,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/e5af4849-1fe6-4369-9a4f-8a344f8eef59/Dryer-DLG3401W-Gallery-01_5000x5000?io=transform%3Afill%2Cwidth%3A1536",
+      "productUrl": "https://www.lg.com/us/support/product/lg-DLG3401W"
+    },
+    {
+      "model": "DLG8401BE",
+      "brand": "LG",
+      "type": "Dryer",
+      "mapPrice": 1549,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/2a1c5520-c380-4603-9dff-b1c18040f647/Dryer-DLG8401BE-Gallery-01_5000x5000?io=transform%3Afill%2Cwidth%3A600",
+      "productUrl": "https://www.lg.com/us/washers-dryers/lg-dlg8401be-front-load-gas-dryer"
+    },
+    {
+      "model": "DLG8401WE",
+      "brand": "LG",
+      "type": "Dryer",
+      "mapPrice": 1449,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/5ff939ce-442d-447b-aa91-5f05382b8538/Dryer-DLG8401WE-Gallery-01_5000x5000?io=transform%3Afill%2Cwidth%3A1536",
+      "productUrl": "https://www.lg.com/us/support/product/lg-DLG8401WE"
+    },
+    {
+      "model": "DSKP333ECWW",
+      "brand": "GE",
+      "type": "Dryer",
+      "mapPrice": 799,
+      "imageUrl": "https://images.salsify.com/image/upload/s--deGxOleU--/e1ce47a82e8da3000360c6763716e0ebff0ccb12.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/DSKP333ECWW/support"
+    },
+    {
+      "model": "GDF510PGRWW",
+      "brand": "GE",
+      "type": "Dishwasher",
+      "mapPrice": 569,
+      "imageUrl": "https://images.salsify.com/image/upload/s--LEvTB-Jt--/294037e8907f1aeba0a139d5ccd6fe647846e0cb.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GDF510PGRWW/support"
+    },
+    {
+      "model": "GDT630PYRFS",
+      "brand": "GE",
+      "type": "Dishwasher",
+      "mapPrice": 849,
+      "imageUrl": "https://images.salsify.com/image/upload/s--bsWn15wO--/e7ff40fc86e2954b93fc63c6e55a24f71ac9c864.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GDT630PYRFS/support"
+    },
+    {
+      "model": "GDT670SYVFS",
+      "brand": "GE",
+      "type": "Dishwasher",
+      "mapPrice": 1049,
+      "imageUrl": "https://images.salsify.com/image/upload/s--WfqTWGFa--/wo4tnadi50tllh5002d7.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GDT670SYVFS/support"
+    },
+    {
+      "model": "GFD35ESSYWW",
+      "brand": "GE",
+      "type": "Dryer",
+      "mapPrice": 949,
+      "imageUrl": "https://images.salsify.com/image/upload/s--w-tRf12---/lz6kpxwi9rpyrljmywa9.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GFD35ESSYWW/support"
+    },
+    {
+      "model": "GFD55ESSNWW",
+      "brand": "GE",
+      "type": "Dryer",
+      "mapPrice": 1099,
+      "imageUrl": "https://images.salsify.com/image/upload/s--Xn1_bUyi--/5679f1fe5c4b18b59ba9fa7c79c67269dcf5d9e9.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GFD55ESSNWW/support"
+    },
+    {
+      "model": "GFD65ESSVWW",
+      "brand": "GE",
+      "type": "Dryer",
+      "mapPrice": 1249,
+      "imageUrl": "https://images.salsify.com/image/upload/s--SQ9beUb3--/aht4odirounlfwvl8hc9.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GFD65ESSVWW/support"
+    },
+    {
+      "model": "GFE26JYMFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 2899,
+      "imageUrl": "https://images.salsify.com/image/upload/s--30WLqYPY--/6e0722a1deef5bfa26636d9334b589de3d654443.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GFE26JYMFS/support"
+    },
+    {
+      "model": "GFE28GYNFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 3499,
+      "imageUrl": "https://images.salsify.com/image/upload/s--_EQEZg4K--/5325ddd9070db8689fa1f80de862a393a4dec7a9.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GFE28GYNFS/support"
+    },
+    {
+      "model": "GFW350SSYWW",
+      "brand": "GE",
+      "type": "Washer",
+      "mapPrice": 949,
+      "imageUrl": "https://images.salsify.com/image/upload/s--vTLODHGf--/au8g1y7btm7yi1fa7vmg.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GFW350SSYWW/support"
+    },
+    {
+      "model": "GFW550SSNWW",
+      "brand": "GE",
+      "type": "Washer",
+      "mapPrice": 1099,
+      "imageUrl": "https://images.salsify.com/image/upload/s--cUkDtTnu--/wtwnkgpkizusc54thtrp.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GFW550SSNWW/support"
+    },
+    {
+      "model": "GFW655SPVDS",
+      "brand": "GE",
+      "type": "Washer",
+      "mapPrice": 1349,
+      "imageUrl": "https://images.salsify.com/image/upload/s--8sPdJGKk--/ifrzyeugiiqgah16t0ln.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GFW655SPVDS/support"
+    },
+    {
+      "model": "GFW655SSVWW",
+      "brand": "GE",
+      "type": "Washer",
+      "mapPrice": 1249,
+      "imageUrl": "https://images.salsify.com/image/upload/s--YqQehEYq--/x9mo3gzy3zyg36kyi0f0.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GFW655SSVWW/support"
+    },
+    {
+      "model": "GIE19JSNRSS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 1429,
+      "imageUrl": "https://images.salsify.com/image/upload/s--ZL_fx1Th--/50865a5ca1d425517b2eb5e9db96cd344e8e36f9.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GIE19JSNRSS/support"
+    },
+    {
+      "model": "GIE22JSNRSS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 1799,
+      "imageUrl": "https://images.salsify.com/image/upload/s--DFaoZUtm--/33fb016d9c55d7fd0654e3ca357e058c80604e65.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GIE22JSNRSS/support"
+    },
+    {
+      "model": "GNE25JYKFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 2299,
+      "imageUrl": "https://images.salsify.com/image/upload/s--7GCwooLq--/18415a8d0564c3a19e4cdaa85140addea86bb2b3.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GNE25JYKFS/support"
+    },
+    {
+      "model": "GNE27JYMFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 2599,
+      "imageUrl": "https://images.salsify.com/image/upload/s--SfIlo_o7--/c01d5143938ef568149e89efc18b724a108aa6ea.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GNE27JYMFS/support"
+    },
+    {
+      "model": "GOS29NYYFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 1999,
+      "imageUrl": "https://images.salsify.com/image/upload/s--PYjviXQk--/r1jart4buoahnukqo45r.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GOS29NYYFS/support"
+    },
+    {
+      "model": "GPE12FSKSB",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 1299,
+      "imageUrl": "https://images.salsify.com/image/upload/s--zjNeHHKa--/b6bb5de24fb4c04f57ec3571e442d1c5f0c6bcd4.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GPE12FSKSB/support"
+    },
+    {
+      "model": "GPS19LYZFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 1129,
+      "productUrl": "https://www.geappliances.com/appliance/GE-19-Cu-Ft-Garage-Ready-Top-Freezer-Refrigerator-GPS19LYZFS",
+      "imageUrl": "https://cdn11.bigcommerce.com/s-pacto3wrn2/images/stencil/780x665/products/426846/1219946/eeex9txm287qwprjf09v__56068.1796160965.jpg?c=2"
+    },
+    {
+      "model": "GPS21KYZFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 1149,
+      "imageUrl": "https://images.salsify.com/image/upload/s--WWHrzfeK--/vpphkije3k9goyprzads.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GPS21KYZFS/support"
+    },
+    {
+      "model": "GPT225SSLSS",
+      "brand": "GE",
+      "type": "Dishwasher",
+      "mapPrice": 1049,
+      "imageUrl": "https://images.salsify.com/image/upload/s--Z22nFL0C--/45caea21e7eded379253eb565e7de9b29d5acb51.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GPT225SSLSS/support"
+    },
+    {
+      "model": "GSE28NYYFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 2099,
+      "imageUrl": "https://images.salsify.com/image/upload/s--LNzE3y2j--/atffvran3ysfvbpsiodq.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GSE28NYYFS/support"
+    },
+    {
+      "model": "GSS25IYNFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 2199,
+      "imageUrl": "https://images.salsify.com/image/upload/s--UXJyXRkQ--/60f5c33a8fff850ee1b3467e1cd62744503c35f7.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GSS25IYNFS/support"
+    },
+    {
+      "model": "GSS28HYYFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 2199,
+      "imageUrl": "https://images.salsify.com/image/upload/s--acOIbxKX--/nzczlvgstts6wcrm8lgn.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GSS28HYYFS/support"
+    },
+    {
+      "model": "GSS28NGYWW",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 1999,
+      "imageUrl": "https://images.salsify.com/image/upload/s--SAbwjVHu--/fn0y5ucjpluz4i79cbk8.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GSS28NGYWW/support"
+    },
+    {
+      "model": "GSS28NYYFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 1999,
+      "imageUrl": "https://images.salsify.com/image/upload/s--LNzE3y2j--/atffvran3ysfvbpsiodq.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GSS28NYYFS/support"
+    },
+    {
+      "model": "GSS28PYYFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 2199,
+      "imageUrl": "https://images.salsify.com/image/upload/s--9tdFP8Om--/jqdknxenufthywajwion.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GSS28PYYFS/support"
+    },
+    {
+      "model": "GTD48EASWWB",
+      "brand": "GE",
+      "type": "Dryer",
+      "mapPrice": 849,
+      "imageUrl": "https://images.salsify.com/image/upload/s--hm8Ee819--/s0torngwpb6toz2orwhs.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GTD48EASWWB/support"
+    },
+    {
+      "model": "GTD58EBSVWS",
+      "brand": "GE",
+      "type": "Dryer",
+      "mapPrice": 899,
+      "imageUrl": "https://images.salsify.com/image/upload/s--zuyQLdJo--/29cd70d517b16a2a08f1281b28c55b474673d8c7.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GTD58EBSVWS/support"
+    },
+    {
+      "model": "GTS22KYNRFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 1299,
+      "imageUrl": "https://images.salsify.com/image/upload/s--gnDjbB6Q--/b1609092acf96a4a10e1921b7e79c70d091b53d3.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GTS22KYNRFS/support"
+    },
+    {
+      "model": "GTW325ASWWW",
+      "brand": "GE",
+      "type": "Washer",
+      "mapPrice": 699,
+      "imageUrl": "https://images.salsify.com/image/upload/s--frCQxnT3--/p84ue3mxhqdaardcvsuj.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GTW325ASWWW/support"
+    },
+    {
+      "model": "GTW385ASWWS",
+      "brand": "GE",
+      "type": "Washer",
+      "mapPrice": 749,
+      "imageUrl": "https://images.salsify.com/image/upload/s--Dhz3SBYE--/fs0t8pixixful00dnxuu.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GTW385ASWWS/support"
+    },
+    {
+      "model": "GTW485ASWWB",
+      "brand": "GE",
+      "type": "Washer",
+      "mapPrice": 849,
+      "imageUrl": "https://images.salsify.com/image/upload/s--w5vnXU1m--/tyw7oao5iy7u4v1ckysu.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GTW485ASWWB/support"
+    },
+    {
+      "model": "GTW490ACJWS",
+      "brand": "GE",
+      "type": "Washer",
+      "mapPrice": 849,
+      "imageUrl": "https://images.salsify.com/image/upload/s--cdMr0KMi--/aea91d7a0fe9851adb7830ecf05e310ce8da60c8.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GTW490ACJWS/support"
+    },
+    {
+      "model": "GTW525ACWWB",
+      "brand": "GE",
+      "type": "Washer",
+      "mapPrice": 1149,
+      "imageUrl": "https://images.salsify.com/image/upload/s--4h-lMkBr--/ta3h4iouk0to4ldlrcqb.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GTW525ACWWB/support"
+    },
+    {
+      "model": "GUD24ESSMWW",
+      "brand": "GE",
+      "type": "WashTower",
+      "mapPrice": 1699,
+      "imageUrl": "https://images.salsify.com/image/upload/s--_GcvCF27--/b5390cabe40d9913705e915a3d8ce52425358bb3.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GUD24ESSMWW/support"
+    },
+    {
+      "model": "GUD24GSSMWW",
+      "brand": "GE",
+      "type": "WashTower",
+      "mapPrice": 1799,
+      "imageUrl": "https://images.salsify.com/image/upload/s--_GcvCF27--/b5390cabe40d9913705e915a3d8ce52425358bb3.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GUD24GSSMWW/support"
+    },
+    {
+      "model": "GUD27ESSMWW",
+      "brand": "GE",
+      "type": "WashTower",
+      "mapPrice": 1749,
+      "imageUrl": "https://images.salsify.com/image/upload/s--WrDfuEVt--/d66e19996b63ef4750068438c932f4951d7ad542.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GUD27ESSMWW/support"
+    },
+    {
+      "model": "GWE22JYMFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 2699,
+      "imageUrl": "https://images.salsify.com/image/upload/s--SfIlo_o7--/c01d5143938ef568149e89efc18b724a108aa6ea.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GWE22JYMFS/support"
+    },
+    {
+      "model": "GYE21JYMFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 2999,
+      "imageUrl": "https://images.salsify.com/image/upload/s--30WLqYPY--/6e0722a1deef5bfa26636d9334b589de3d654443.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GYE21JYMFS/support"
+    },
+    {
+      "model": "GYE22GYNFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 3699,
+      "imageUrl": "https://images.salsify.com/image/upload/s--Ic64taT0--/2db7276d8a3696092adb38ec7368df35dc0fea88.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GYE22GYNFS/support"
+    },
+    {
+      "model": "GZS24PYYFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 2299,
+      "imageUrl": "https://images.salsify.com/image/upload/s--9tdFP8Om--/jqdknxenufthywajwion.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GZS24PYYFS/support"
+    },
+    {
+      "model": "HTW265ASWWW",
+      "brand": "GE",
+      "type": "Washer",
+      "mapPrice": 629,
+      "imageUrl": "https://images.salsify.com/image/upload/s--KJKmFER9--/igj1ccvlawlkboyh1qx4.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/HTW265ASWWW/support"
+    },
+    {
+      "model": "HTX26EASWWW",
+      "brand": "GE",
+      "type": "Dryer",
+      "mapPrice": 629,
+      "imageUrl": "https://images.salsify.com/image/upload/s--ESKDKguo--/pat6nku5c0ednpntnjvu.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/HTX26EASWWW/support"
+    },
+    {
+      "model": "JNM3163RJSS",
+      "brand": "GE",
+      "type": "Microwave",
+      "mapPrice": 409,
+      "imageUrl": "https://images.salsify.com/image/upload/s--FdlHsV7l--/9f4352521568f759c797794cf5265b6aa7b1c178.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/JNM3163RJSS/support"
+    },
+    {
+      "model": "JVM3160DFBB",
+      "brand": "GE",
+      "type": "Microwave",
+      "mapPrice": 349,
+      "imageUrl": "https://images.salsify.com/image/upload/s--lz22pljT--/572698c0c211ba5e5c8e6da961eb8547fc387e3b.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/JVM3160DFBB/support"
+    },
+    {
+      "model": "JVM3160RFSS",
+      "brand": "GE",
+      "type": "Microwave",
+      "mapPrice": 389,
+      "imageUrl": "https://images.salsify.com/image/upload/s--Oy6owA3J--/fqxpddvbznwevve8vzjt.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/JVM3160RFSS/support"
+    },
+    {
+      "model": "JVM3162RJSS",
+      "brand": "GE",
+      "type": "Microwave",
+      "mapPrice": 389,
+      "imageUrl": "https://images.salsify.com/image/upload/s--Fs4JXPun--/9d6186ee6bad060e114b9e093e4883ab6774d838.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/JVM3162RJSS/support"
+    },
+    {
+      "model": "JVM6175DKBB",
+      "brand": "GE",
+      "type": "Microwave",
+      "mapPrice": 419,
+      "imageUrl": "https://images.salsify.com/image/upload/s--lyiX8vSk--/d3dd9eac63c4517e8948bd1ef8e2b3a748066d2b.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/JVM6175DKBB/support"
+    },
+    {
+      "model": "JVM6175SKSS",
+      "brand": "GE",
+      "type": "Microwave",
+      "mapPrice": 499,
+      "imageUrl": "https://images.salsify.com/image/upload/s--xZJAhTsd--/bc5debf267cfd1e7fcd7886756783131f5f2f11d.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/JVM6175SKSS/support"
+    },
+    {
+      "model": "JVM7195SKSS",
+      "brand": "GE",
+      "type": "Microwave",
+      "mapPrice": 569,
+      "imageUrl": "https://images.salsify.com/image/upload/s--Hj1wOUu1--/1c6d8fe44606ed6d3cd201c871e898bbbee57efe.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/JVM7195SKSS/support"
+    },
+    {
+      "model": "LDNPQ445S",
+      "brand": "LG",
+      "type": "Dishwasher",
+      "mapPrice": 1049,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/fb3b1507-ade8-48bc-b152-6a2e40c5990d/Dishwasher-LDNPQ445S-gallery-01_1500x1500?io=transform%3Afill%2Cwidth%3A600",
+      "productUrl": "https://www.lg.com/us/dishwashers/lg-ldnpq445s-top-control-dishwasher"
+    },
+    {
+      "model": "LDNTM545D",
+      "brand": "LG",
+      "type": "Dishwasher",
+      "mapPrice": 1199,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/f11f88ea-9c3d-4942-bc3f-40ce4b8fd46c/Dishwasher-LDNTM545D-gallery-01_2500x2500?io=transform%3Afill%2Cwidth%3A600",
+      "productUrl": "https://www.lg.com/us/dishwashers/lg-ldntm545d-top-control-dishwasher"
+    },
+    {
+      "model": "LF25H6200S",
+      "brand": "LG",
+      "type": "Refrigerator",
+      "mapPrice": 1899,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/af71071c-47a6-4710-8382-96eb9713c9c2/Refrigerator-LF25H6200S-gallery-01_5000x5000?io=transform%3Afill%2Cwidth%3A600",
+      "productUrl": "https://www.lg.com/us/refrigerators/lg-lf25h6200s-french-3-door-refrigerator"
+    },
+    {
+      "model": "LF29S8230V",
+      "brand": "LG",
+      "type": "Refrigerator",
+      "mapPrice": 3499,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/2742e668-82da-49b8-9c65-22ecfa5f6de6/Refrigerator-LF29S8230V-gallery-01_2500x2500?io=transform%3Afill%2Cwidth%3A600",
+      "productUrl": "https://www.lg.com/us/refrigerators/lg-lf29s8230v-french-4-door-refrigerator"
+    },
+    {
+      "model": "LF30S8210S",
+      "brand": "LG",
+      "type": "Refrigerator",
+      "mapPrice": 3299,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/efe942ef-4460-4f74-973b-26c3c2f97dc2/Refrigerator_LF30S8210S_gallery_01_5000x5000?io=transform%3Afill%2Cwidth%3A600",
+      "productUrl": "https://www.lg.com/us/refrigerators/lg-lf30s8210s-french-4-door-refrigerator?region_id=REGIONN9Z"
+    },
+    {
+      "model": "LHFS28XBS",
+      "brand": "LG",
+      "type": "Refrigerator",
+      "mapPrice": 3099,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/8f02dd0a-b69e-4043-90dc-d883b9367f15/Refrigerator_LHFS28XBS_gallery_01_5000x5000?io=transform%3Afill%2Cwidth%3A1536",
+      "productUrl": "https://www.lg.com/us/support/product/lg-LHFS28XBS"
+    },
+    {
+      "model": "LK60C",
+      "brand": "LG",
+      "type": "Ice Maker Kit",
+      "mapPrice": 119,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/e0ce2e54-55ee-4842-b782-11d992be44f3/Kitchen-Accessories_LK60C_Gallery_02_5000x5000?io=transform%3Afill%2Cwidth%3A600",
+      "productUrl": "https://www.lg.com/us/support/product/lg-LK60C"
+    },
+    {
+      "model": "LMXS28626S",
+      "brand": "LG",
+      "type": "Refrigerator",
+      "mapPrice": 3499,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/37651a9b-6a64-4070-94c1-9d25c1ee8048/Refrigerator_LMXS28626S_gallery_01_5000x5000?io=transform%3Afill%2Cwidth%3A1536",
+      "productUrl": "https://www.lg.com/us/support/product/lg-LMXS28626S"
+    },
+    {
+      "model": "LRFLC2706S",
+      "brand": "LG",
+      "type": "Refrigerator",
+      "mapPrice": 3199,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/211f3861-53b3-4596-85b2-f3462e69e32c/Refrigerator_LRFLC2706S_lg-largest-badge_gallery_01-V2_5000x5000?io=transform%3Afill%2Cwidth%3A1536",
+      "productUrl": "https://www.lg.com/us/support/product/lg-LRFLC2706S"
+    },
+    {
+      "model": "LRFLC2716D",
+      "brand": "LG",
+      "type": "Refrigerator",
+      "mapPrice": 3299,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/322d0d0c-9788-4629-8c2b-af5553538df7/Refrigerator-LRFLC2716D-Reliability-gallery-01_2500x2500?io=transform%3Afill%2Cwidth%3A600",
+      "productUrl": "https://www.lg.com/us/refrigerators/lg-lrflc2716d-french-3-door-refrigerator"
+    },
+    {
+      "model": "LRFXC2606S",
+      "brand": "LG",
+      "type": "Refrigerator",
+      "mapPrice": 3599,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/f37bfbf0-f0f5-4b68-a850-a4d4adba5c04/Refrigerator_LRFXC2606S_lg-largest-badge_gallery_01_5000x5000?io=transform%3Afill%2Cwidth%3A1536",
+      "productUrl": "https://www.lg.com/us/support/product/lg-LRFXC2606S"
+    },
+    {
+      "model": "LRSOS2706S",
+      "brand": "LG",
+      "type": "Refrigerator",
+      "mapPrice": 2599,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/867807f4-fb06-46be-95dc-aa6456058c86/Refrigerator_LRSOS2706S_gallery_01_5000x5000?io=transform%3Afill%2Cwidth%3A1536",
+      "productUrl": "https://www.lg.com/us/support/product/lg-LRSOS2706S"
+    },
+    {
+      "model": "PDT795SYVFS",
+      "brand": "GE",
+      "type": "Dishwasher",
+      "mapPrice": 1499,
+      "imageUrl": "https://images.salsify.com/image/upload/s--3Kdjjq9l--/sbkilgpmhivuwmkekeq4.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/PDT795SYVFS/support"
+    },
+    {
+      "model": "PFQ97HSPVDS",
+      "brand": "GE",
+      "type": "Washer/Dryer",
+      "mapPrice": 2999,
+      "imageUrl": "https://images.salsify.com/image/upload/s---5tdGIcO--/drnk7hqtd3t4ejymv4x3.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/PFQ97HSPVDS/support"
+    },
+    {
+      "model": "PFQ97HSPVRS",
+      "brand": "GE",
+      "type": "Washer/Dryer",
+      "mapPrice": 2999,
+      "imageUrl": "https://images.salsify.com/image/upload/s--ocbh7p-T--/uut1cqmyvujle7qqzpxr.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/PFQ97HSPVRS/support"
+    },
+    {
+      "model": "PFW870SPVRS",
+      "brand": "GE",
+      "type": "Washer",
+      "mapPrice": 1449,
+      "imageUrl": "https://images.salsify.com/image/upload/s--GiwmpBla--/ozd71f488earmlqxzkyy.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/PFW870SPVRS/support"
+    },
+    {
+      "model": "PGE29BYTFS",
+      "brand": "GE",
+      "type": "Refrigerator",
+      "mapPrice": 4199,
+      "imageUrl": "https://images.salsify.com/image/upload/s--PrcG_DGH--/kve1g9nttfipuhird0of.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/PGE29BYTFS/support"
+    },
+    {
+      "model": "PTW705BSTWS",
+      "brand": "GE",
+      "type": "Washer",
+      "mapPrice": 1049,
+      "imageUrl": "https://images.salsify.com/image/upload/s--uXuCg18d--/juntkie50lpogmhgoxgd.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/PTW705BSTWS/support"
+    },
+    {
+      "model": "PVM9179SRSS",
+      "brand": "GE",
+      "type": "Microwave",
+      "mapPrice": 809,
+      "imageUrl": "https://images.salsify.com/image/upload/s--IovgpLWs--/hahse3zhe8rngnfdaufc.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/PVM9179SRSS/support"
+    },
+    {
+      "model": "PVM9215SKSS",
+      "brand": "GE",
+      "type": "Microwave",
+      "mapPrice": 719,
+      "imageUrl": "https://images.salsify.com/image/upload/s--2swoxwQX--/d0d4ww787jactg1v1ttw.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/PVM9215SKSS/support"
+    },
+    {
+      "model": "WD200CB",
+      "brand": "LG",
+      "type": "Laundry Pedestal",
+      "mapPrice": 929,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/85d96bdc-8715-4fb5-ad43-4c4e994b37f8/Washers_WD200CB_gallery_01_5000x5000?io=transform%3Afill%2Cwidth%3A600",
+      "productUrl": "https://www.lg.com/us/washers-dryers/lg-sidekick-wd200cb-pedestal-washer"
+    },
+    {
+      "model": "WDP5B",
+      "brand": "LG",
+      "type": "Laundry Pedestal",
+      "mapPrice": 399,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/1a2f9c29-7732-49f2-9363-e14edb465747/md08002330-DZ-01-jpg?io=transform%3Afill%2Cwidth%3A600",
+      "productUrl": "https://www.lg.com/us/appliances-accessories/lg-wdp5b-laundry-pedestal"
+    },
+    {
+      "model": "WDP6A",
+      "brand": "LG",
+      "type": "Laundry Pedestal",
+      "mapPrice": 359,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/313a8455-dc53-43a2-92f8-a480b8fc72ce/Pedastal-washer-WDP6A-gallery-01_5000x5000?io=transform%3Afill%2Cwidth%3A600",
+      "productUrl": "https://www.lg.com/us/appliances-accessories/lg-wdp6a-pedestal-storage-drawer"
+    },
+    {
+      "model": "WDP6V",
+      "brand": "LG",
+      "type": "Laundry Pedestal",
+      "mapPrice": 379,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/0c7d06d4-61a2-424f-8ed2-b0be7c90cf30/md08003534-450_v-jpg?io=transform%3Afill%2Cwidth%3A1536",
+      "productUrl": "https://www.lg.com/us/support/product/lg-WDP6V"
+    },
+    {
+      "model": "WKE100HWA",
+      "brand": "LG",
+      "type": "WashTower",
+      "mapPrice": 2599,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/50921d68-0796-491d-adf4-c64a222c16d1/Dryer-WKE100HWA-gallery-01_5000x5000?io=transform%3Afill%2Cwidth%3A1536",
+      "productUrl": "https://www.lg.com/us/support/product/lg-WKE100HWA"
+    },
+    {
+      "model": "WKGX201HBA",
+      "brand": "LG",
+      "type": "WashTower",
+      "mapPrice": 2999,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/c9ea21b0-000a-4b0c-9293-b266cac50a8f/Dryer-WKGX201HBA-gallery-01_5000x5000?io=transform%3Afill%2Cwidth%3A1536",
+      "productUrl": "https://www.lg.com/us/support/product/lg-WKGX201HBA"
+    },
+    {
+      "model": "WM4000HWA",
+      "brand": "LG",
+      "type": "Washer",
+      "mapPrice": 1249,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/a18a7451-361e-4ec5-8028-3f087a75f779/Washer-WM4000HWA-Front-gallery_5000x5000?io=transform%3Afill%2Cwidth%3A1536",
+      "productUrl": "https://www.lg.com/us/support/product/lg-WM4000HWA"
+    },
+    {
+      "model": "WM5800HVA",
+      "brand": "LG",
+      "type": "Washer",
+      "mapPrice": 1449,
+      "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/d8509f28-90ef-4546-8590-cd360389f172/Washer-WM5800HVA-Consumer-Report-Badge-gallery-01-new_5000x5000?io=transform%3Afill%2Cwidth%3A1536",
+      "productUrl": "https://www.lg.com/us/support/product/lg-WM5800HVA"
+    },
+    {
+      "model": "GGS500SVSS",
+      "brand": "GE",
+      "type": "Gas Range",
+      "mapPrice": 1349,
+      "quantity": 1,
+      "description": "30\" slide-in gas range",
+      "imageUrl": "https://images.salsify.com/image/upload/s--jHtHs0tQ--/srzisvhpqglbxcdodipk.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GGS500SVSS/support"
+    },
+    {
+      "model": "GRS600AVDS",
+      "brand": "GE",
+      "type": "Electric Range",
+      "mapPrice": 1749,
+      "quantity": 1,
+      "description": "30\" slide-in electric range",
+      "imageUrl": "https://images.salsify.com/image/upload/s--8ogSaG59--/iq4azuqg3hoancraviya.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GRS600AVDS/support"
+    },
+    {
+      "model": "GGF500PVSS",
+      "brand": "GE",
+      "type": "Gas Range",
+      "mapPrice": 1099,
+      "quantity": 1,
+      "description": "30\" freestanding gas range",
+      "imageUrl": "https://images.salsify.com/image/upload/s--_s7WFwN1--/z5rs9osbmodlrdu4a8a6.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GGF500PVSS/support"
+    },
+    {
+      "model": "GGS600AVFS",
+      "brand": "GE",
+      "type": "Gas Range",
+      "mapPrice": 1649,
+      "quantity": 1,
+      "description": "30\" slide-in gas range",
+      "imageUrl": "https://images.salsify.com/image/upload/s--ASuzmrwt--/ud8c6rzmbnprjzrowfp6.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GGS600AVFS/support"
+    },
+    {
+      "model": "JGBS66REKSS",
+      "brand": "GE",
+      "type": "Gas Range",
+      "mapPrice": 979,
+      "quantity": 2,
+      "description": "30\" freestanding gas range",
+      "imageUrl": "https://images.salsify.com/image/upload/s--6eUK3IWz--/7b95c107465cd60995a632a8ce25af1cf2223312.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/JGBS66REKSS/support"
+    },
+    {
+      "model": "CGS700P3MD1",
+      "brand": "Café",
+      "type": "Gas Range",
+      "mapPrice": 3999,
+      "quantity": 1,
+      "description": "30\" slide-in gas range",
+      "imageUrl": "https://images.salsify.com/image/upload/s--UJbxtCem--/ffb51d78485033ab9bd8bd83acecdc1ee6e8f591.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/CGS700P3MD1/support"
+    },
+    {
+      "brand": "Whirlpool",
+      "type": "Washer & Dryer Set",
+      "description": "3.8 cu. ft. washer (WTW4816TW) + 7.0 cu. ft. AutoDry electric dryer (WED4815EW). Both white. Also sold separately.",
+      "condition": "Brand New",
+      "model": "WED4815EW",
+      "imageUrl": "https://www.whirlpool.com/is/image/content/dam/global/whirlpool/laundry/dryer/images/hero-WED4815EW.tif?fmt=webp-alpha&wid=721",
+      "productUrl": "https://www.whirlpool.com/laundry/dryers/electric-dryer-matches-top-load-washer/p.7.0-cu.ft-top-load-electric-dryer-with-autodry.wed4815ew.html",
+      "isSet": true,
+      "components": [
+        {
+          "model": "WTW4816TW",
+          "type": "Washer",
+          "description": "3.8 cu. ft. top-load washer with agitator (White)",
+          "imageUrl": "https://www.whirlpool.com/is/image/content/dam/global/whirlpool/laundry/washer/images/hero-WTW4816TW.tif?fmt=webp-alpha&wid=721",
+          "productUrl": "https://www.whirlpool.com/laundry/washers/he-top-load-washer/p.3.8-cu.-ft.-top-load-washer-with-stainless-steel-wash-basket-and-360-wash-agitator.wtw4816tw.html"
+        },
+        {
+          "model": "WED4815EW",
+          "type": "Dryer",
+          "description": "7.0 cu. ft. AutoDry vented electric dryer (White)",
+          "imageUrl": "https://www.whirlpool.com/is/image/content/dam/global/whirlpool/laundry/dryer/images/hero-WED4815EW.tif?fmt=webp-alpha&wid=721",
+          "productUrl": "https://www.whirlpool.com/laundry/dryers/electric-dryer-matches-top-load-washer/p.7.0-cu.ft-top-load-electric-dryer-with-autodry.wed4815ew.html"
+        }
+      ]
+    }
+  ]
+}

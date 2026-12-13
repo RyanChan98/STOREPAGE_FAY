@@ -29,8 +29,8 @@ const CURATOR_PICKS = [
         index: '04',
         label: 'SHOWROOM // FINANCING',
         title: 'Snap! Finance at the showroom',
-        detail: 'In-store only: no credit needed, a low down payment, and 90-day no-interest financing.',
-        metric: '90-DAY',
+        detail: 'In-store only: no credit needed, a low down payment, and a 100-day early buyout option. Minimum steady monthly income for lease-to-own: $750.',
+        metric: '100-DAY',
         accent: '#EF4444'
     }
 ];
