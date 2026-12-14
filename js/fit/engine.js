@@ -1,0 +1,112 @@
+export const axes = ['width','height','depth'];
+export const key = value => String(value ?? '').toUpperCase().replace(/[^A-Z0-9]/g,'');
+export const category = type => / Range$/.test(type) ? 'Range' : type;
+export function inches(input) {
+    const text = String(input ?? '').trim().replace(/["″]$/,'').trim();
+    if (!text) return null;
+    const match = /^(?:(\d+)[ -])?(\d+)\/(\d+)$/.exec(text);
+    const n = match && +match[2] < +match[3] && +match[2] > 0
+        ? Number(match[1] || 0) + match[2]/match[3]
+        : /^(?:\d+\.?\d*|\.\d+)$/.test(text) ? Number(text) : NaN;
+    if (!Number.isFinite(n) || n < 0 || n > 1000) throw new RangeError('Invalid measurement');
+    return n;
+}
+const known = Number.isFinite;
+const sum = (...values) => values.every(known) ? values.reduce((a,b)=>a+b) : null;
+const max = (...values) => Math.max(...values.filter(known)) || null;
+export function listings(rows,db) {
+    const available = row => (row.quantity ?? 1)>0 && row.inStock!==false && !/^(sold|out of stock|no)$/i.test(row.status);
+    return rows.filter(available).flatMap(row => (row.components || [row]).filter(available).map(item=>{
+        const spec = db[key(item.model)];
+        return {...item,spec:spec?.appliance_category===item.type ? spec : undefined};
+    }));
+}
+export function required(s,p={}) {
+    const type=category(s.appliance_category);
+    const builtIn=['Range','Dishwasher'].includes(type);
+    const height=p.stackable==='yes' ? s.stacked_height : max(s.height,s.height_to_top_of_hinge);
+    const depth=max(s.depth,s.depth_with_handles);
+    const rear=['Dryer','WashTower','Washer/Dryer'].includes(type) && s.vent_type!=='ventless'
+        ? (known(s.vent_clearance) && known(s.rear_clearance) ? max(s.vent_clearance,s.rear_clearance) : null)
+        : s.rear_clearance;
+    const base={
+        width:sum(s.width,s.side_clearance_left,s.side_clearance_right),
+        height:sum(height,s.top_clearance),
+        depth:'front_clearance' in s?sum(depth,rear,s.front_clearance):sum(depth,rear),
+        cabinet:sum(s.depth_without_doors,s.rear_clearance),
+        swing:sum(s.depth_with_door_open_90,s.rear_clearance),
+        spread:s.width_with_door_open_90, wall:s.wall_clearance,
+        lid:s.lid_open_height, vent:s.vent_clearance
+    };
+    for (const axis of axes) {
+        const opening=s['installation_opening_'+axis];
+        if (builtIn || known(opening)) base[axis]=opening;
+        if(type==='Microwave' && axis==='depth' && known(opening)) base.depth=max(depth,opening);
+    }
+    if (p.stackable==='yes' && !known(s.stacked_height)) base.height=null;
+    return base;
+}
+export const options=['fuel_type','style','load','vent_type','stackable','counter_depth','door_style','water_connection'];
+export function match(spec,p={}) {
+    const s=spec || {};
+    const req=required(s,p);
+    const left={}, fail=[], unknown=[], missing=[];
+    if(s.verification_status!=='verified'||!axes.every(k=>known(s[k])&&s[k]>0)) return {status:'verify',fail,unknown:['model'],left,req:{}};
+    const type=category(s.appliance_category);
+    for(const [field,value] of Object.entries(req)){
+        if(!known(p[field])) {
+            if(axes.includes(field)) missing.push(field);
+            continue;
+        }
+        // Body dimensions can disprove a fit even when installation data is missing.
+        const lower=axes.includes(field) && !['Range','Dishwasher'].includes(type) ? s[field] : null;
+        if(known(value)) left[field]=p[field]-value;
+        else unknown.push(field);
+        if(left[field]<0 || (known(lower) && lower>p[field])) fail.push(field);
+    }
+    for(const field of options) {
+        if(!p[field]) continue;
+        if(!s[field] || s[field]==='na') unknown.push(field);
+        else if(s[field]!==p[field]) fail.push(field);
+    }
+    if(type==='Washer' && s.load==='top load' && p.lid==null) missing.push('lid');
+    if(['Dryer','WashTower'].includes(type) && s.vent_type!=='ventless' && p.vent==null) missing.push('vent');
+    if(['Range','Dryer'].includes(type) && !p.fuel_type) missing.push('fuel_type');
+    if(type==='Refrigerator' && known(p.height) && !known(s.height_to_top_of_hinge)) unknown.push('height');
+    if(type==='Microwave' && known(s.depth_with_handles) && Math.abs(s.depth_with_handles-s.depth)>4) unknown.push('depth');
+    if(type==='Washer' && p.stackable==='yes' && !s.compatible_stacking_kit) unknown.push('stackable');
+    if(s.installation_constraints && s.installation_constraints!=='na') unknown.push('installation');
+    const tight=Object.values(left).some(n=>n<0.5);
+    const status=fail.length?'no':unknown.length?'verify':missing.length?'partial':tight?'tight':'fits';
+    return {status,fail,unknown:[...new Set(unknown)],missing,left,req};
+}
+export function delivery(s,p){
+    if(!s || s.verification_status!=='verified' || !axes.every(k=>known(s[k])&&s[k]>0) || p.turns!=='no' ||
+        ![p.door,p.high,p.hall].every(n=>known(n)&&n>0)) return 'team';
+    const gap=Math.min(p.door,p.hall,p.narrow??Infinity);
+    if(s.height>p.high) return 'blocked';
+    if(p.high-s.height<0.5) return 'team';
+    const full=Math.min(s.width,max(s.depth,s.depth_with_handles));
+    if(gap>=full+0.5) return 'straight';
+    if(gap>=full) return 'team';
+    if(known(s.depth_without_handles) && gap>=s.depth_without_handles+0.5) return 'handles';
+    if(known(s.depth_without_doors)) {
+        if(gap>=s.depth_without_doors+0.5) return 'doors';
+        if(gap<s.depth_without_doors) return 'blocked';
+    }
+    return 'team';
+}
+export function rank(items,p,order,old) {
+    const groups=['fits','tight','partial','verify','no'];
+    const price=i=>i.salePrice>0?Number(i.salePrice):Infinity;
+    const score=i=>{
+        const s=i.spec || {};
+        const distance=old ? axes.reduce((n,k)=>n+Math.abs((s[k]??999)-old[k]),0) : 0;
+        return (p.brand && i.brand===p.brand?10:0) + (p.budget && price(i)<=p.budget?15:0)
+            + Math.min(5,...Object.values(i.result.left)) + (s.capacity||0)/10 - distance*3;
+    };
+    return items.sort((a,b)=>Number(a.result.status==='no')-Number(b.result.status==='no')
+        || (order==='price'?price(a)-price(b):order==='capacity'?(b.spec?.capacity||0)-(a.spec?.capacity||0):0)
+        || groups.indexOf(a.result.status)-groups.indexOf(b.result.status)
+        || score(b)-score(a) || price(a)-price(b) || a.model.localeCompare(b.model));
+}

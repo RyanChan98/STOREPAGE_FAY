@@ -1,3 +1,4 @@
+import { initFit } from '../fit/smart.js';
 const form = document.querySelector('#stock-check');
 const input = form.querySelector('input');
 const status = form.querySelector('[role=status]');
@@ -35,7 +36,7 @@ function loadStock() {
                 if (!Array.isArray(data.models)) throw new Error('Invalid inventory');
                 const date = new Date(data.updated + 'T12:00:00Z');
                 return {
-                    models: data.models,
+                    models: data.models.filter(row => (row.quantity ?? 1)>0 && row.inStock!==false && !/^(sold|out of stock|no)$/i.test(row.status)),
                     date: isNaN(date.getTime()) ? '' : date.toLocaleDateString(document.documentElement.lang === 'es' ? 'es-US' : 'en-US', {
                         month:'short', day:'numeric', year:'numeric', timeZone:'UTC'
                     })
@@ -150,6 +151,11 @@ function itemRow(item, inCategory) {
     const link = element('a', isSet ? 'Text for the set price & photos' : 'Text for price & actual photos', 'stock-quote');
     link.href = document.documentElement.lang === 'es' ? sms('¡Hola! ¿Me pueden confirmar el precio y la disponibilidad de '+models+' en Fayetteville y enviar fotos reales?') : sms('Hi! Can you confirm the price and availability of ' +
         (isSet ? 'the brand-new washer and dryer set ' : '') + models + ' in Fayetteville and send photos of the actual unit' + (isSet ? 's' : '') + '?');
+    if (!isSet) {
+        const fit = element('div', '', 'sf-badge');
+        fit.dataset.fitModel = model;
+        details.append(fit);
+    }
     details.append(link);
     row.append(details);
     return row;
@@ -185,6 +191,7 @@ async function search() {
     }
     if (items.length) {
         list.replaceChildren(...items.map(item => itemRow(item,false)));
+        document.dispatchEvent(new Event('fit:stock'));
     } else {
         const row = element('li','');
         const link = element('a', 'Text us about ' + value);
@@ -238,6 +245,7 @@ async function browseCategory() {
         return;
     }
     results.replaceChildren(...items.map(item => itemRow(item,true)));
+    document.dispatchEvent(new Event('fit:stock'));
 }
 
 function selectLaundryType(type) {
@@ -253,6 +261,7 @@ for (const card of document.querySelectorAll('[data-stock-type]')) {
         card.querySelector('.browse-stock').focus({preventScroll:true});
         dialog.classList.remove('is-unlisted');
         currentType = card.dataset.stockType;
+        dialog.dataset.category = currentType;
         heading.textContent = card.querySelector('h3').textContent;
         refine.value = '';
         filters.hidden = currentType !== 'Laundry';
@@ -292,3 +301,5 @@ form.addEventListener('submit', event => {
     search();
 });
 input.addEventListener('input', search);
+
+initFit(loadStock);

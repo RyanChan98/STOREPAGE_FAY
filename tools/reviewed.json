@@ -1,0 +1,83 @@
+{
+  "WED4815EW": {
+    "width": 29,
+    "height": 43.375,
+    "depth": 27.75,
+    "url": "https://www.whirlpool.com/laundry/dryers/electric-dryer-matches-top-load-washer/p.7.0-cu.ft-top-load-electric-dryer-with-autodry.wed4815ew.html",
+    "section": "Overall W/H/D",
+    "capacity": 7,
+    "fuel_type": "electric",
+    "stackable": "no",
+    "vent_type": "vented"
+  },
+  "WTW4816TW": {
+    "width": 27.125,
+    "height": 43.75,
+    "depth": 27.625,
+    "url": "https://www.whirlpool.com/content/dam/global/documents/202604/dimension-guide-w11788670-reva.pdf#page=2",
+    "section": "p2 B, A max, D max",
+    "capacity": 3.8,
+    "load": "top load",
+    "type": "dimension guide"
+  },
+  "CGS700P3MD1": {
+    "width": 29.875,
+    "height": 37.375,
+    "depth": 29.5,
+    "url": "https://www.cafeappliances.com/appliance/CAFE-30-Smart-Slide-In-Front-Control-Gas-Range-with-Convection-Oven-CGS700P3MD1",
+    "section": "Overall W/H/D",
+    "fuel_type": "gas",
+    "style": "slide-in",
+    "depth_without_handles": 26.875
+  },
+  "CCWK15C1WSS": {
+    "width": 21.75,
+    "height": 13,
+    "depth": 20,
+    "url": "https://assets.ajmadison.com/ajmadison/itemdocs/CCWK15C1WXX-Specs_Sheet.pdf#page=2",
+    "section": "Exterior including bumpout",
+    "type": "spec sheet"
+  },
+  "HTW265ASWWW": {
+    "width": 27,
+    "height": 44,
+    "depth": 27,
+    "url": "https://products.geappliances.com/appliance/hotpoint-specs/HTW265ASWWW",
+    "section": "Overall W/H/D",
+    "capacity": 4
+  },
+  "HTX26EASWWW": {
+    "width": 27,
+    "height": 44,
+    "depth": 26.75,
+    "url": "https://products.geappliances.com/appliance/hotpoint-specs/HTX26EASWWW",
+    "section": "Overall W/H/D",
+    "capacity": 6.2,
+    "fuel_type": "electric",
+    "vent_type": "vented"
+  },
+  "LMXS28626S": {
+    "width": 35.75,
+    "height": 69.75,
+    "depth": 36.25,
+    "url": "https://www.lg.com/us/refrigerators/lg-lmxs28626s-french-4-door-refrigerator",
+    "section": "Overall W/H/D",
+    "door_style": "french door"
+  },
+  "WDP5B": {
+    "width": 29,
+    "height": 14.125,
+    "depth": 30.875,
+    "url": "https://www.lg.com/us/business/download/resources/CT00021979/DLEX8900B_DLGX8901B_LG_Pro_Builder_Spec_Sheet_07022024%5B20240703_001404%5D.pdf#page=2",
+    "section": "Optional accessories pedestal",
+    "type": "spec sheet"
+  },
+  "WDP6V": {
+    "width": 27,
+    "height": 13.625,
+    "depth": 28,
+    "url": "https://media.us.lg.com/m/f57b3980d3b8c31/original/WM5500H_A-LG-Builder-Spec-Sheet.pdf#page=2",
+    "section": "Optional accessories pedestal",
+    "type": "spec sheet"
+  }
+}

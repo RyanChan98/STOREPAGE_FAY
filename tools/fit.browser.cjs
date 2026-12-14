@@ -1,0 +1,112 @@
+// Run with Playwright and Chrome available. BASE_URL selects a deployed checkout.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const root=path.resolve(__dirname,'..');
+const server=http.createServer((req,res)=>{
+    const file=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname.replace(/^\/$/,'/index.html'));
+    if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()) return res.writeHead(404).end();
+    res.setHeader('Content-Type',({js:'text/javascript',css:'text/css',html:'text/html',json:'application/json',webp:'image/webp',jpg:'image/jpeg',png:'image/png'})[file.split('.').pop()]||'application/octet-stream');
+    fs.createReadStream(file).pipe(res);
+});
+(async()=>{
+    await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+    const base=process.env.BASE_URL||'http://127.0.0.1:'+server.address().port+'/';
+    const browser=await chromium.launch({channel:'chrome',headless:true});
+    try{
+        for(const [width,lang] of [[390,'es'],[768,'en'],[1440,'en']]){
+            const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce',permissions:['clipboard-read','clipboard-write']});
+            const errors=[];
+            page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text());});
+            page.on('pageerror',err=>errors.push(err.message));
+            page.on('response',res=>{if(res.status()>=400) errors.push(res.status()+' '+res.url());});
+            page.setDefaultTimeout(6000);
+            const go=async url=>page.goto(url,{waitUntil:'domcontentloaded'});
+            const fit=page.locator('#smart-fit');
+            const action=k=>fit.locator('[data-fit="'+k+'"]').first().click();
+            const field=k=>fit.locator('[name="'+k+'"]');
+            const check=async()=>assert.deepEqual(await page.evaluate(()=>[document.documentElement,...document.querySelectorAll('#smart-fit[open],.sf-content,.sf-results')].filter(n=>n.scrollWidth>n.clientWidth+1).map(n=>n.className||n.tagName)),[]);
+            try{
+                await go(base+'?lang='+lang);
+                await page.locator('#sf-home [data-fit=size]').click();
+                await check();
+                assert.equal(await field('type').locator('option').first().textContent(),lang==='es'?'Refrigerador':'Refrigerator');
+                await field('width').fill('36 3/4');
+                await action('lock');
+                await field('sort').selectOption('capacity');
+                await field('brand').selectOption('LG');
+                await field('type').selectOption('Washer');
+                assert.equal(await field('width').inputValue(),'');
+                await field('width').fill('28');
+                await action('lock');
+                await page.reload({waitUntil:'domcontentloaded'});
+                await page.locator('#sf-home [data-fit=size]').click();
+                assert.equal(await field('width').inputValue(),'28');
+                await field('type').selectOption('Refrigerator');
+                assert.equal(await field('width').inputValue(),'36.75');
+                assert.ok(await field('width').isDisabled());
+                await action('edit');
+                await field('height').fill('74');
+                await field('depth').fill('40');
+                await action('lock');
+                assert.ok(await fit.locator('[data-status=fits]').count()>0);
+                page.once('dialog',d=>d.accept('Kitchen'));
+                await action('save');
+                assert.equal(await field('profile').inputValue(),'1');
+                page.once('dialog',d=>d.accept('Garage'));
+                await action('rename');
+                assert.equal(await field('profile').locator('option:checked').textContent(),'Garage');
+                await action('unlock');
+                await field('width').fill('10');
+                await action('lock');
+                assert.equal(await fit.locator('[data-status=no]').count(),0);
+                await field('view').selectOption('all');
+                assert.ok(await fit.locator('[data-status=no]').count()>0);
+                await field('view').selectOption('possible');
+                await field('profile').selectOption('0');
+                assert.equal(await field('width').inputValue(),'36.75');
+                await field('profile').selectOption('1');
+                page.once('dialog',d=>d.accept());
+                await action('remove');
+                assert.equal(await field('profile').locator('option').count(),1);
+                await action('copy');
+                const url=await page.evaluate(()=>navigator.clipboard.readText());
+                assert.ok(url.includes('#fit=')&&!url.includes('Kitchen'));
+                await action('clear');
+                await go(url.replace('?lang=', '?test=1&lang='));
+                await fit.locator('.sf-lock').waitFor();
+                assert.equal(await field('height').inputValue(),'74');
+                await action('close');
+                await page.locator('#sf-home [data-fit=replace]').click();
+                await field('model').fill('gfe-28gynfs');
+                await action('lookup');
+                assert.match(await fit.locator('#sf-old').innerText(),/35.75/);
+                await fit.locator('[data-path]').first().click();
+                await field('pathModel').selectOption('GFE28GYNFS');
+                for(const [k,v] of Object.entries({door:'33',high:'80',hall:'42'})) await field(k).fill(v);
+                await field('turns').selectOption('no');
+                assert.match(await fit.locator('article strong').innerText(),/Door Removal|quitar las puertas/);
+                await check();
+                await action('close');
+                await page.locator('#stock-model').fill('GFE28GYNFS');
+                await page.locator('#stock-results .sf-badge summary').first().waitFor();
+                await page.locator('[data-stock-type=Refrigerator] .browse-stock').click();
+                await page.locator('#category-stock input').fill('GFE28GYNFS');
+                await page.locator('#category-stock .sf-badge summary').first().click();
+                await page.locator('#sf-stock [data-fit=size]').click();
+                assert.equal(await field('width').inputValue(),'');
+                await action('close');
+                await page.locator('#category-stock .stock-close').click();
+                await page.locator('.faq-question').nth(1).click();
+                assert.ok(await page.locator('.faq-item').nth(1).evaluate(el=>el.classList.contains('active')));
+                await page.evaluate(()=>window.openGradingModal());
+                assert.ok(await page.locator('#gradingModalOverlay.active').count());
+                await page.evaluate(()=>window.closeGradingModal());
+                await check();
+                assert.deepEqual(errors,[]);
+                console.log('PASS',width,lang);
+            }catch(err){console.error(width,errors.slice(0,6),await fit.innerText().catch(()=>'' ).then(x=>x.slice(0,380)));throw err;}
+            finally{await page.close();}
+        }
+    }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.close());

@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {inches,key,listings,match,delivery,rank} from '../js/fit/engine.js';
+const read=name=>JSON.parse(readFileSync(new URL('../assets/'+name+'.json',import.meta.url)));
+const db=read('specs'),s=db.GFE28GYNFS;
+const p={width:37,height:73,depth:39};
+test('fractions, decimals, blanks, invalid inputs',()=>{
+    for(const v of ['35 3/4','35.75','35-3/4"']) assert.equal(inches(v),35.75);
+    assert.equal(inches(''),null);
+    assert.equal(inches(0),0);
+    for(const v of ['3/0','-1','2/2','NaN','1e2','35 ft']) assert.throws(()=>inches(v));
+});
+test('stock joins exact normalized models and drops sold units',()=>{
+    const row={model:'gfe-28gynfs',type:'Refrigerator'};
+    const units=listings([row,row,{...row,quantity:0},{...row,status:'sold'}],db);
+    assert.equal(units.length,2);
+    assert.equal(units[0].spec,s);
+    assert.equal(units[1].spec,s);
+    assert.equal(db[key(row.model+'X')],undefined);
+    const live=listings(read('stock').models,db);
+    assert.ok(live.every(i=>i.spec));
+});
+test('manufacturer allowances, hinge and handle, exact boundary',()=>{
+    assert.equal(match(s,p).status,'fits');
+    assert.equal(match(s,{width:36}).status,'partial');
+    assert.equal(match(s,{...p,width:36}).status,'tight');
+    for(const field of [{width:35.999},{depth:38},{height:71},{spread:42},{swing:50}])
+        assert.equal(match(s,{...p,...field}).status,'no');
+    assert.equal(match({...s,rear_clearance:null},p).status,'verify');
+    assert.equal(match({...s,rear_clearance:0},p).status,'fits');
+    assert.equal(match(undefined,p).status,'verify');
+});
+test('cutouts, stacking, fuel and lids',()=>{
+    assert.equal(match(db.GDF510PGRWW,{width:23.9}).status,'no');
+    assert.equal(match(db.GTW325ASWWW,{lid:53}).status,'no');
+    assert.equal(match(db.WM4000HWA,{...p,stackable:'yes'}).status,'verify');
+    assert.equal(match(db.GFD55ESSNWW,{fuel_type:'gas'}).status,'no');
+    assert.equal(match(db.GFD55ESSNWW,{fuel_type:'electric'}).status,'partial');
+});
+test('upright path needs more than one measurement',()=>{
+    const check=door=>delivery(s,{door,high:80,hall:42,turns:'no'});
+    assert.equal(delivery(s,{door:40}),'team');
+    assert.equal(check(38),'straight');
+    assert.equal(check(35.5),'handles');
+    assert.equal(check(33),'doors');
+    assert.equal(check(29),'blocked');
+    assert.equal(delivery(s,{door:37,high:80,hall:42,turns:'yes'}),'team');
+});
+test('hard exclusions precede price',()=>{
+    const items=[{result:match(s,{width:25}),salePrice:1},{result:match(s,p),salePrice:500}];
+    assert.equal(rank(items,p,'price')[0].salePrice,500);
+});
+
+test('published data distinguishes installation from body dimensions',()=>{
+    const washer=db.GTW325ASWWW;
+    assert.equal(match(washer,{width:29,height:61,depth:31,lid:56}).status,'no');
+    assert.equal(match(washer,{width:29,height:61,depth:33,lid:56}).status,'fits');
+    assert.equal(match({...washer,front_clearance:null},{depth:33}).status,'verify');
+    assert.equal(match({...s,width:null},p).status,'verify');
+    assert.equal(delivery({...s,height:null},{door:38,hall:40,high:80,turns:'no'}),'team');
+    for(const [k,spec] of Object.entries(db)){
+        assert.equal(k,key(spec.model_number));
+        if(spec.verification_status==='verified'){
+            assert.ok(spec.source_url.startsWith('https://'));
+            assert.ok(!spec.conflicts.length);
+            assert.ok(['width','height','depth'].every(axis=>spec[axis]>0));
+        }
+    }
+});
