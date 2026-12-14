@@ -79,5 +79,124 @@
     "url": "https://media.us.lg.com/m/f57b3980d3b8c31/original/WM5500H_A-LG-Builder-Spec-Sheet.pdf#page=2",
     "section": "Optional accessories pedestal",
     "type": "spec sheet"
+  },
+  "LK60C": {
+    "type": "spec sheet",
+    "url": "https://assets.ajmadison.com/ajmadison/itemdocs/LK60C_Ice_Maker_Spec_Sheet.pdf",
+    "section": "Ice maker module, separate bucket and host compatibility",
+    "width": 4.7,
+    "height": 4.9,
+    "depth": 11.6,
+    "bucket_dimensions": [
+      8.4,
+      8.2,
+      13.1
+    ],
+    "installation_constraints": "host"
+  },
+  "LF30S8210S": {
+    "type": "spec sheet",
+    "url": "https://www.lg.com/us/support/products/documents/LF30S8210S_spec_sheet.pdf",
+    "section": "Product and hinge dimensions, clearances",
+    "width": 35.75,
+    "height": 70.375,
+    "depth": 34.375,
+    "height_to_top_of_hinge": 70.375,
+    "height_to_top_of_case": 69,
+    "depth_without_doors": 30,
+    "depth_without_handles": 34.375,
+    "capacity": 29.6,
+    "door_style": "french door",
+    "counter_depth": "no",
+    "side_clearance_left": 0.125,
+    "side_clearance_right": 0.125,
+    "top_clearance": 1,
+    "rear_clearance": 2,
+    "alternates": {
+      "height": 70.25,
+      "depth_without_doors": 30.125
+    },
+    "alternate_url": "https://www.lg.com/us/refrigerators/lg-lf30s8210s-french-4-door-refrigerator"
+  },
+  "LRFXC2606S": {
+    "type": "spec sheet",
+    "url": "https://media.us.lg.com/m/2c65e58447ee4712/original/LRFXC2606S-Spec-Sheet.pdf",
+    "section": "Product and handle dimensions, clearances",
+    "width": 35.75,
+    "height": 70.25,
+    "depth": 31.625,
+    "height_to_top_of_hinge": 70.25,
+    "height_to_top_of_case": 68.875,
+    "depth_with_handles": 31.625,
+    "depth_without_handles": 29.125,
+    "depth_without_doors": 24.75,
+    "width_with_door_open_90": 44.875,
+    "capacity": 25.5,
+    "counter_depth": "yes",
+    "door_style": "french door",
+    "side_clearance_left": 0.125,
+    "side_clearance_right": 0.125,
+    "top_clearance": 1,
+    "rear_clearance": 2,
+    "alternates": {
+      "depth": 32.125,
+      "depth_without_handles": 29.25
+    },
+    "alternate_url": "https://www.lg.com/us/refrigerators/lg-lrfxc2606s-french-3-door-refrigerator"
+  },
+  "LDNTM545D": {
+    "type": "spec sheet",
+    "url": "https://www.lg.com/us/support/products/documents/LDNTM545_2025_Spec_Sheet_Dishwasher.pdf",
+    "section": "Product W/H/D, closed depth with handle and cutout W/D/H",
+    "width": 23.75,
+    "height": 33.625,
+    "depth": 26.125,
+    "depth_with_handles": 23.75,
+    "installation_opening_width": 24,
+    "installation_opening_height": 33.625,
+    "installation_opening_depth": 24,
+    "alternates": {
+      "depth": 23.75
+    }
+  },
+  "DLG3401W": {
+    "type": "spec sheet",
+    "url": "https://www.lg.com/us/business/download/resources/CT00021979/DLE3400W_DLG3401W_LG_Pro_Builder_Spec_Sheet_07022024%5B20240702_235941%5D.pdf",
+    "section": "Product, rear-vent cutout, installation drawing and stacking kit",
+    "width": 27,
+    "height": 38.6875,
+    "depth": 30.125,
+    "capacity": 7.4,
+    "installation_opening_width": 29,
+    "installation_opening_height": 38.6875,
+    "installation_opening_depth": 35.125,
+    "vent_clearance": 5,
+    "compatible_stacking_kit": "KSTK4",
+    "stackable": "yes",
+    "fuel_type": "gas",
+    "electrical_requirements": "120V, 60Hz, 5 Amps",
+    "vent_type": "vented",
+    "alternates": {
+      "height": 39
+    },
+    "alternate_url": "https://www.lg.com/us/washers-dryers/lg-dlg3401w-gas-dryer"
+  },
+  "DLEX8900B": {
+    "type": "spec sheet",
+    "url": "https://www.lg.com/us/business/download/resources/CT00021979/DLEX8900B_DLGX8901B_LG_Pro_Builder_Spec_Sheet_07022024%5B20240703_001404%5D.pdf",
+    "section": "Product, rear-vent cutout, installation drawing and stacking kit",
+    "width": 29,
+    "height": 40.75,
+    "depth": 32.125,
+    "capacity": 9,
+    "installation_opening_width": 31,
+    "installation_opening_height": 41,
+    "installation_opening_depth": 37.125,
+    "vent_clearance": 5,
+    "compatible_stacking_kit": "KSTK2",
+    "stackable": "yes",
+    "fuel_type": "electric",
+    "electrical_requirements": "240V, 60Hz, 26A",
+    "vent_type": "vented"
   }
 }

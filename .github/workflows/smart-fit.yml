@@ -4,6 +4,19 @@ on:
     branches: [main]
     paths: ['assets/stock.json']
   workflow_dispatch:
+    inputs:
+      model:
+        description: Exact old model number (optional)
+        type: string
+        required: false
+      brand:
+        description: Manufacturer
+        type: choice
+        options: [GE, LG, GE Profile]
+      category:
+        description: Appliance category
+        type: choice
+        options: [Refrigerator, Washer, Dryer, Dishwasher, Gas Range, Electric Range, WashTower, Washer/Dryer, Microwave, Laundry Pedestal, Ice Maker Kit]
 permissions:
   contents: read
 jobs:
@@ -23,6 +36,10 @@ jobs:
       - run: python -m pip install requests pypdfium2
       - run: python tools/test_specs.py
       - run: python tools/specs.py --new
+        env:
+          FIT_MODEL: ${{ inputs.model }}
+          FIT_BRAND: ${{ inputs.brand }}
+          FIT_CATEGORY: ${{ inputs.category }}
       - run: node --test tools/fit.test.mjs
       - uses: actions/upload-artifact@v4
         with:

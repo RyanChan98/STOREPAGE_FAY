@@ -32,7 +32,9 @@ export function clean(names,source){
 }
 export function facts(s){
     if(s?.verification_status!=='verified') return label('verify');
-    return [dimensions(s),s.capacity?s.capacity+' ft³':'',...options.filter(k=>s[k]).map(k=>label(k)+' · '+choice(s[k])),
+    const variant=s.alternates? t('Published dimensions vary. Check this unit.','Las medidas publicadas varían. Verifica esta unidad.'):'';
+    const bucket=s.bucket_dimensions?t('Separate bucket','Recipiente aparte')+' '+s.bucket_dimensions.map(numeric).join(' × ')+t(' · Check refrigerator compatibility',' · Verifica la compatibilidad del refrigerador'):'';
+    return [dimensions(s),variant,bucket,s.capacity?s.capacity+' ft³':'',...options.filter(k=>s[k]).map(k=>label(k)+' · '+choice(s[k])),
         s.compatible_stacking_kit,s.electrical_requirements].filter(Boolean).map(escape).join(' · ');
 }
 export function explanation(s,r){
@@ -45,7 +47,15 @@ export function explanation(s,r){
         }
         if(r.status==='fits') lines.push(t('Required space is within your limits.','El espacio requerido está dentro de tus límites.'));
     }
-    for(const [url,title] of [[s?.source_url,t('Manufacturer specifications','Especificaciones del fabricante')],[s?.installation_url,t('Installation instructions','Instrucciones de instalación')]]){
+    if(s?.alternates){
+        const variants=Object.entries(s.alternates).map(([k,v])=>{
+            const field={height:t('Height','Altura'),depth:t('Depth','Fondo'),depth_without_doors:t('Without doors','Sin puertas'),depth_without_handles:t('Without handles','Sin manijas')}[k];
+            return field+' '+numeric(s[k])+' / '+numeric(v);
+        });
+        lines.push(variants.join(' · '));
+    }
+    if(s?.vent_clearance!=null) lines.push(t('Rear vent clearance','Espacio para ducto trasero')+' · '+numeric(s.vent_clearance));
+    for(const [url,title] of [[s?.alternate_url,t('Product page','Página del producto')],[s?.source_url,t('Manufacturer specifications','Especificaciones del fabricante')],[s?.installation_url,t('Installation instructions','Instrucciones de instalación')]]){
         if(url?.startsWith('https://')) lines.push('<a target="_blank" rel="noopener noreferrer" href="'+escape(url)+'">'+title+' ↗</a>');
     }
     return lines.join('<br>');
@@ -61,12 +71,19 @@ export function measurements(type,names,values,locked){
         (locked?'<p class="sf-lock">✓ '+t('Locked','Fijado')+' · '+escape(summary)+'</p>':'')+
         '<div class="sf-grid">'+controls+'</div><div class="sf-tools">'+(names===pathFields?'':locked?button('edit')+button('unlock'):button('lock'))+button('clear')+'</div>';
 }
+function comparison(old,s){
+    if(s?.verification_status!=='verified') return '';
+    const diff=(n,unit)=>(n>0?'+':'')+Number(n.toFixed(4))+unit;
+    const delta=axes.map(k=>diff(s[k]-old[k],'″')).join(' × ');
+    const capacity=old.capacity&&s.capacity?' · '+diff(s.capacity-old.capacity,' ft³'):'';
+    return '<p>'+t('Change in W × H × D','Cambio en ancho × alto × fondo')+' · '+delta+capacity+'</p>';
+}
 export function card({model,spec:s,result:r,salePrice,brand},p,old){
     const price=salePrice>0?'$'+Number(salePrice)+(p.budget&&salePrice>p.budget?' · '+t('Over budget','Supera el presupuesto'):''):t('Confirm price','Consultar precio');
     const sms=encodeURIComponent(t('Please confirm price and fit for ','Confirmen precio y medidas de ')+model);
     const status=!Object.keys(p).length&&!old?t('Compare dimensions','Comparar medidas'):label(r.status);
     return '<article data-status="'+r.status+'"><strong>'+escape([['GE','LG'].includes(brand)?brand:'',model].join(' '))+'</strong> <b>'+status+'</b><p>'+
-        (old?escape(old.model_number)+' · '+facts(old)+'<br>→ ':'')+facts(s)+'</p><details><summary>'+t('Why this result?','¿Por qué este resultado?')+'</summary>'+explanation(s,r)+'</details>'+
+        (old?escape(old.model_number)+' · '+facts(old)+'<br>→ ':'')+facts(s)+'</p>'+(old?comparison(old,s):'')+'<details><summary>'+t('Why this result?','¿Por qué este resultado?')+'</summary>'+explanation(s,r)+'</details>'+
         '<div class="sf-tools"><a href="sms:+19102246282?body='+sms+'">'+price+'</a><button type="button" data-path="'+escape(model)+'">'+label('path')+'</button></div></article>';
 }
 export function pathResult(s,status){

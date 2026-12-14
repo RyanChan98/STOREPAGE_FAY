@@ -1,5 +1,5 @@
 """Run from repository root. Source cache and audit trail stay outside Pages."""
-import sys
+import sys, os
 import concurrent.futures, hashlib, json, re, time, requests
 from pathlib import Path
 from urllib.parse import urlsplit, urljoin
@@ -18,6 +18,16 @@ def key(model):
 def saleable(row):
     return float(row.get('quantity',1))>0 and row.get('inStock') is not False and str(row.get('status','')).lower() not in ('sold','out of stock','no')
 
+categories={'Refrigerator','Washer','Dryer','Dishwasher','Gas Range','Electric Range','WashTower','Washer/Dryer','Microwave','Laundry Pedestal','Ice Maker Kit'}
+
+def requested(row):
+    # Staff requests contain no URLs, free text, private customer or stock fields.
+    model=str(row.get('model','')).strip().upper()
+    if (row.get('brand') not in ('GE','LG','GE Profile') or row.get('type') not in categories
+            or not re.fullmatch('[A-Z0-9][A-Z0-9-]{3,29}',model) or not re.search('[0-9]',model)):
+        raise ValueError('Check the exact model, brand and category.')
+    return dict(model=model,brand=row['brand'],type=row['type'],requested=True)
+
 def inventory():
     models = {}
     for row in json.loads(stock.read_text('utf8'))['models']:
@@ -26,13 +36,17 @@ def inventory():
             if saleable(part):
                 models[key(part['model'])] = dict(brand=row['brand'], **{k:part.get(k) for k in ('model','type','productUrl')})
     queued=cache/'requests.json'
-    if queued.exists():
-        for row in json.loads(queued.read_text('utf8')):
-            if row.get('brand') in ('GE','LG','GE Profile') and re.fullmatch('[A-Za-z0-9-]{4,30}',row['model']):
-                models.setdefault(key(row['model']),row)
+    jobs=json.loads(queued.read_text('utf8')) if queued.exists() else []
+    if os.getenv('FIT_MODEL'):
+        jobs.append(dict(model=os.environ['FIT_MODEL'],brand=os.getenv('FIT_BRAND'),type=os.getenv('FIT_CATEGORY')))
+    for row in jobs:
+        item=requested(row)
+        models.setdefault(key(item['model']),item)
     if '--new' in sys.argv and output.exists():
         existing=json.loads(output.read_text('utf8'))
-        return {m:r for m,r in models.items() if m not in existing}
+        return {m:r for m,r in models.items() if m not in existing or (
+            existing[m].get('verification_status')!='verified' and not existing[m].get('manual')
+            and not existing[m].get('conflicts'))}
     return models
 
 def request(url, host, robots=False):

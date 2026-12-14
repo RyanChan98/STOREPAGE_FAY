@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import specs
-from research import saleable
+from research import saleable, requested, source
 
 class Extraction(unittest.TestCase):
     def test_units(self):
@@ -13,6 +13,12 @@ class Extraction(unittest.TestCase):
         self.assertEqual(specs.inches('0 in'),0)
         self.assertIsNone(specs.inches('unknown'))
         self.assertFalse(saleable({'status':'sold'}))
+
+    def test_staff_requests(self):
+        row=requested(dict(model='gfe28gynfs',brand='GE',type='Refrigerator',productUrl='ignored'))
+        self.assertEqual(source(row['model'],row),'https://products.geappliances.com/appliance/gea-specs/GFE28GYNFS/support')
+        for value in ['ABC','http://invalid','GE 1234','../../file']:
+            with self.assertRaises(ValueError): requested(dict(row,model=value))
 
     def test_identity(self):
         data=b'<title>ABC123</title><script type="application/ld+json">{"@type":"Product","sku":"ABC123","width":{"value":762,"unitCode":"MMT"}}</script>'

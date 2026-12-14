@@ -31,6 +31,7 @@ const server=http.createServer((req,res)=>{
                 await page.locator('#sf-home [data-fit=size]').click();
                 await check();
                 assert.equal(await field('type').locator('option').first().textContent(),lang==='es'?'Refrigerador':'Refrigerator');
+                if(await field('budget').isDisabled()) assert.ok(await field('sort').locator('[value="price"]').evaluate(option=>option.disabled));
                 await field('width').fill('36 3/4');
                 await action('lock');
                 await field('sort').selectOption('capacity');
@@ -78,6 +79,13 @@ const server=http.createServer((req,res)=>{
                 assert.equal(await field('height').inputValue(),'74');
                 await action('close');
                 await page.locator('#sf-home [data-fit=replace]').click();
+                await field('model').fill('ABC999XYZ');
+                await action('lookup');
+                assert.match(await fit.locator('#sf-old a').getAttribute('href'),/^sms:.*ABC999XYZ/);
+                await field('model').fill('gfe-28gskss');
+                await action('lookup');
+                assert.match(await fit.locator('.sf-results').innerText(),/Change in W|Cambio en ancho/);
+                assert.equal(await fit.locator('[data-path="GFE28GSKSS"]').count(),0);
                 await field('model').fill('gfe-28gynfs');
                 await action('lookup');
                 assert.match(await fit.locator('#sf-old').innerText(),/35.75/);

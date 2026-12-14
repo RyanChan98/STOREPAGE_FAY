@@ -64,6 +64,14 @@ export function initFit(loadStock){
             (mode==='replace'?'<p>'+t('The old body size is not the installation opening. Measure your space separately.','El tamaño anterior no equivale al hueco de instalación. Mide el espacio por separado.')+'</p><div class="sf-tools">'+field('model',old?.model_number)+button('lookup')+'</div><div id="sf-old">'+(old?facts(old):'')+'</div>':'')+
             '<form><div class="sf-grid">'+field('type',type)+(path?field('pathModel',focusModel,pathList):field('sort',order)+field('view',view))+'</div>'+
             measurements(type,names(),values,locked)+'</form><p class="sf-message" role="alert"></p><div class="sf-count" role="status"></div><div class="sf-share"></div><section class="sf-results"></section>';
+        if(!path && !items.some(i=>category(i.type)===type&&i.salePrice>0)){
+            $('sort').querySelector('[value="price"]').disabled=true;
+            $('budget').disabled=true;
+            $('budget').placeholder=t('Ask store','Consultar');
+            const note=document.createElement('p');
+            note.textContent=t('Ask the store for current prices. Budget and price sorting need store prices.','Consulta los precios en la tienda. El presupuesto y el orden por precio requieren precios de la tienda.');
+            $('budget').closest('.sf-grid').after(note);
+        }
         if(locked) for(const k of names().filter(k=>!['budget','brand'].includes(k))) $(k).disabled=true;
         render();
     }
@@ -87,17 +95,16 @@ export function initFit(loadStock){
                 return;
             }
             const criteria={...p};
-            if(old) for(const k of ['fuel_type','vent_type','style','stackable','water_connection']){
+            if(old) for(const k of ['fuel_type','vent_type','style','water_connection']){
                 if(!criteria[k]&&old[k]) criteria[k]=old[k];
             }
-            const noPrice=models.length&&!models.some(i=>i.salePrice>0);
+
             models=models.filter(i=>!old||key(i.model)!==old.normalized_model_number).map(i=>({...i,result:match(i.spec,criteria)}));
             rank(models,p,order,old);
             models=models.filter(i=>view==='all'||(view==='pending'?i.result.status==='verify':i.result.status!=='no'));
             const possible=models.filter(i=>['fits','partial','tight'].includes(i.result.status)).length;
             count.textContent=possible+' '+label('possible')+' · '+models.length+' '+t('shown','visibles')+' · '+date;
             if(!Object.keys(p).length&&!old) count.textContent=t('Enter a measurement to check fit.','Ingresa una medida para comprobar el ajuste.')+' · '+date;
-            if(noPrice&&(p.budget||order==='price')) count.textContent+=' · '+t('Store prices unavailable. Budget and price sorting cannot be applied.','Precios no disponibles. No se puede aplicar el presupuesto ni ordenar por precio.');
             if(!possible) out.innerHTML='<p>'+t('No confirmed candidates. Adjust measurements or review unverified models.','Sin candidatos confirmados. Ajusta las medidas o revisa modelos sin verificar.')+'</p><div class="sf-tools">'+button('edit')+button('pending',label('pending'))+'<a href="tel:9102246282">910-224-6282</a></div>';
             out.insertAdjacentHTML('beforeend',models.map(i=>card(i,p,old)).join(''));
             if(shared) for(const el of out.querySelectorAll('article')){
@@ -132,18 +139,30 @@ export function initFit(loadStock){
         const model=$('model').value,s=db[key(model)];
         if(s?.verification_status!=='verified'){
             old=null;draw();$('model').value=model;
-            host.querySelector('#sf-old').textContent=t('Model unverified. Enter measurements below or text the store.','Modelo sin verificar. Ingresa las medidas o escribe a la tienda.');
+            const notice=host.querySelector('#sf-old');
+            notice.textContent=t('Model unverified. Enter measurements below or ask the store to research it.','Modelo sin verificar. Ingresa las medidas o pide a la tienda que lo investigue.');
+            if(/^[a-z0-9][a-z0-9 ._-]{3,29}$/i.test(model.trim()) && /[0-9]/.test(model)){
+                const request=document.createElement('a');
+                const text=t('Please look up appliance dimensions and replacement options for model ','Por favor, consulten medidas y opciones de reemplazo para el modelo ')+model.trim().toUpperCase();
+                request.href='sms:+19102246282?body='+encodeURIComponent(text);
+                request.textContent=t('Request model lookup','Solicitar consulta de modelo')+' · '+model.trim().toUpperCase();
+                notice.append(document.createElement('br'),request);
+            }
             return;
         }
         old=s;type=category(s.appliance_category);draw();
     }
     host.addEventListener('submit',e=>e.preventDefault());
     host.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.name==='model') lookup();});
-    host.addEventListener('input',e=>{if(e.target.tagName==='INPUT'&&e.target.name!=='model') render();});
+    host.addEventListener('input',e=>{if(e.target.name==='model'){
+            old=null;
+            host.querySelector('#sf-old').replaceChildren();
+            render();
+        }else if(e.target.tagName==='INPUT') render();});
     host.addEventListener('change',e=>{
         const {name,value}=e.target;
         if(name==='profile'){state.active=Number(value);type=current().lastType||types[0];old=null;persist();draw();return;}
-        if(name==='type'){type=value;old=null;focusModel='';draw();return;}
+        if(name==='type'){type=value;if(order==='price'&&!items.some(i=>category(i.type)===type&&i.salePrice>0)) order='best';old=null;focusModel='';draw();return;}
         if(name==='sort') order=value;
         if(name==='view') view=value;
         if(name==='pathModel') focusModel=value;
@@ -164,7 +183,8 @@ export function initFit(loadStock){
         const action=el.dataset.fit;
         if(el.dataset.path) return open('path',type,el.dataset.path);
         if(modes.includes(action)){
-            const selected=stock.open&&!dialog.open?category(stock.dataset.category):type;
+            const laundry=stock.querySelector('.laundry-filters [aria-pressed=true]')?.dataset.type;
+            const selected=stock.open&&!dialog.open?(stock.dataset.category==='Laundry'&&types.includes(laundry)?laundry:category(stock.dataset.category)):type;
             return open(action,selected==='Laundry'?'Washer':selected);
         }
         if(action==='close') return dialog.close();

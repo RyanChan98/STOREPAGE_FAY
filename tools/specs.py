@@ -21,7 +21,7 @@ fields.update({
     'top air clearances':'top_clearance','back air clearances':'rear_clearance',
     'door edge clearance with handle':'wall_clearance','width':'width','height':'height','depth':'depth'
 })
-extra = 'capacity stackable compatible_stacking_kit fuel_type electrical_requirements vent_type vent_clearance installation_constraints side_clearance_left side_clearance_right counter_depth door_style water_connection load style stacked_height'.split()
+extra = 'alternates alternate_url bucket_dimensions capacity stackable compatible_stacking_kit fuel_type electrical_requirements vent_type vent_clearance installation_constraints side_clearance_left side_clearance_right counter_depth door_style water_connection load style stacked_height'.split()
 allowed = set(fields.values()) | set(extra)
 def inches(raw):
     text = str(raw).lower().strip().replace('\\"','').strip('" ')
@@ -108,9 +108,6 @@ def parse(data,m):
         if axis not in values and other in values:
             values[axis]=values[other]
             evidence[axis]=evidence[other]
-    if m=='LRFXC2606S': conflicts.add('depth')
-    if m=='LF30S8210S': conflicts.update(['height','depth_without_doors'])
-    if m=='LDNTM545D': conflicts.add('depth')
     for field in conflicts: values.pop(field,None)
     return values,evidence,sorted(conflicts)
 
@@ -131,7 +128,17 @@ def build(rows):
         else:
             try:
                 url=product(m,url)
-                values,evidence,conflicts=parse(fetch(url),m)
+                data=fetch(url)
+                values,evidence,conflicts=parse(data,m)
+                if row.get('requested'):
+                    title=re.search(r'<title>(.*?)</title>',data.decode(errors='ignore'),re.I|re.S)
+                    name=title[1].lower().replace('-', ' ') if title else ''
+                    kind=row['type'].lower()
+                    words={'gas range':'range','electric range':'range','washer/dryer':'combo','laundry pedestal':'pedestal','ice maker kit':'ice maker'}
+                    if not re.search(r'\b'+re.escape(words.get(kind,kind))+r'\b',name):
+                        conflicts.append('appliance_category')
+                    if kind.endswith(' range') and values.get('fuel_type')!=kind.split()[0]:
+                        conflicts.append('fuel_type')
             except Exception as err:
                 print(m,type(err).__name__)
                 if old: continue

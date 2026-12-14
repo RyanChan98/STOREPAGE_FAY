@@ -68,3 +68,25 @@ test('published data distinguishes installation from body dimensions',()=>{
         }
     }
 });
+
+test('competing dimensions cannot decide a borderline installation or move',()=>{
+    const fridge=db.LRFXC2606S;
+    assert.equal(match(fridge,{...p,depth:34}).status,'verify');
+    assert.equal(match(fridge,{...p,depth:33}).status,'no');
+    assert.equal(match(fridge,p).status,'fits');
+    assert.equal(match(db.LF30S8210S,{...p,height:71.3}).status,'verify');
+    assert.equal(delivery(fridge,{door:32.25,hall:40,high:80,turns:'no'}),'team');
+    assert.equal(match(db.LK60C,p).status,'verify');
+    assert.equal(delivery(db.LK60C,{door:36,hall:40,high:80,turns:'no'}),'team');
+});
+test('rear vent, stacked height and replacement-only models',()=>{
+    const dryer=db.DLEX8900B;
+    const opening={width:32,height:42,depth:38,vent:6,fuel_type:'electric'};
+    assert.equal(match(dryer,opening).status,'fits');
+    assert.equal(match(dryer,{...opening,vent:4}).status,'no');
+    assert.equal(match(dryer,{...opening,stackable:'yes'}).status,'verify');
+    assert.equal(match({...dryer,stacked_height:80,top_clearance:1},{...opening,stackable:'yes'}).status,'no');
+    const rows=listings([{model:'GFE28GYNFS',type:'Refrigerator'}],db);
+    assert.ok(db.GFE28GSKSS);
+    assert.deepEqual(rows.map(r=>r.model),['GFE28GYNFS']);
+});

@@ -43,11 +43,44 @@ export function required(s,p={}) {
         if (builtIn || known(opening)) base[axis]=opening;
         if(type==='Microwave' && axis==='depth' && known(opening)) base.depth=max(depth,opening);
     }
-    if (p.stackable==='yes' && !known(s.stacked_height)) base.height=null;
+    if (p.stackable==='yes') {
+        const stack=sum(s.stacked_height,s.top_clearance);
+        base.height=known(stack)?Math.max(stack,base.height??stack):null;
+    }
     return base;
 }
 export const options=['fuel_type','style','load','vent_type','stackable','counter_depth','door_style','water_connection'];
-export function match(spec,p={}) {
+// Compare both published configurations. A discrepancy must never decide a sale.
+function alternate(s){
+    const alt={...s,...s.alternates};
+    if (s.alternates.height!=null) {
+        alt.height_to_top_of_hinge=alt.height;
+        if (s.appliance_category==='Dryer') alt.installation_opening_height=Math.max(alt.height,s.installation_opening_height);
+    }
+    if (s.alternates.depth!=null) alt.depth_with_handles=alt.depth;
+    return alt;
+}
+export function match(spec,p={}){
+    const primary=evaluate(spec,p);
+    if(!spec?.alternates || spec.verification_status!=='verified') return primary;
+    const other=evaluate(alternate(spec),p);
+    for(const field of Object.keys(primary.req)){
+        const a=primary.req[field],b=other.req[field];
+        if(!known(a)||!known(b)||a===b) continue;
+        primary.req[field]=Math.max(a,b);
+        if(!known(p[field])) continue;
+        primary.left[field]=p[field]-primary.req[field];
+        if(p[field]>=Math.min(a,b)&&primary.left[field]<0){
+            primary.fail=primary.fail.filter(k=>k!==field);
+            primary.unknown.push(field);
+        }
+    }
+    if(primary.fail.length) primary.status='no';
+    else if(primary.unknown.length) primary.status='verify';
+    else if(other.status==='tight') primary.status='tight';
+    return primary;
+}
+function evaluate(spec,p) {
     const s=spec || {};
     const req=required(s,p);
     const left={}, fail=[], unknown=[], missing=[];
@@ -69,18 +102,24 @@ export function match(spec,p={}) {
         if(!s[field] || s[field]==='na') unknown.push(field);
         else if(s[field]!==p[field]) fail.push(field);
     }
+    if(type==='Dryer' && p.stackable==='yes' && !known(s.stacked_height)) unknown.push('height');
     if(type==='Washer' && s.load==='top load' && p.lid==null) missing.push('lid');
     if(['Dryer','WashTower'].includes(type) && s.vent_type!=='ventless' && p.vent==null) missing.push('vent');
     if(['Range','Dryer'].includes(type) && !p.fuel_type) missing.push('fuel_type');
     if(type==='Refrigerator' && known(p.height) && !known(s.height_to_top_of_hinge)) unknown.push('height');
     if(type==='Microwave' && known(s.depth_with_handles) && Math.abs(s.depth_with_handles-s.depth)>4) unknown.push('depth');
-    if(type==='Washer' && p.stackable==='yes' && !s.compatible_stacking_kit) unknown.push('stackable');
+    if(p.stackable==='yes' && !s.compatible_stacking_kit) unknown.push('stackable');
     if(s.installation_constraints && s.installation_constraints!=='na') unknown.push('installation');
     const tight=Object.values(left).some(n=>n<0.5);
     const status=fail.length?'no':unknown.length?'verify':missing.length?'partial':tight?'tight':'fits';
     return {status,fail,unknown:[...new Set(unknown)],missing,left,req};
 }
 export function delivery(s,p){
+    if(s?.bucket_dimensions) return 'team';
+    const primary=passage(s,p);
+    return s?.alternates && primary!==passage(alternate(s),p)?'team':primary;
+}
+function passage(s,p){
     if(!s || s.verification_status!=='verified' || !axes.every(k=>known(s[k])&&s[k]>0) || p.turns!=='no' ||
         ![p.door,p.high,p.hall].every(n=>known(n)&&n>0)) return 'team';
     const gap=Math.min(p.door,p.hall,p.narrow??Infinity);
