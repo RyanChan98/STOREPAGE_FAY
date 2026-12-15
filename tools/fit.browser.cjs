@@ -38,11 +38,13 @@ const server=http.createServer((req,res)=>{
                 await field('brand').selectOption('LG');
                 await field('type').selectOption('Washer');
                 assert.equal(await field('width').inputValue(),'');
+                await field('elbows').selectOption('yes');
                 await field('width').fill('28');
                 await action('lock');
                 await page.reload({waitUntil:'domcontentloaded'});
                 await page.locator('#sf-home [data-fit=size]').click();
                 assert.equal(await field('width').inputValue(),'28');
+                assert.equal(await field('elbows').inputValue(),'yes');
                 await field('type').selectOption('Refrigerator');
                 assert.equal(await field('width').inputValue(),'36.75');
                 assert.ok(await field('width').isDisabled());

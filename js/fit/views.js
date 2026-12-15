@@ -34,7 +34,8 @@ export function facts(s){
     if(s?.verification_status!=='verified') return label('verify');
     const variant=s.alternates? t('Published dimensions vary. Check this unit.','Las medidas publicadas varían. Verifica esta unidad.'):'';
     const bucket=s.bucket_dimensions?t('Separate bucket','Recipiente aparte')+' '+s.bucket_dimensions.map(numeric).join(' × ')+t(' · Check refrigerator compatibility',' · Verifica la compatibilidad del refrigerador'):'';
-    return [dimensions(s),variant,bucket,s.capacity?s.capacity+' ft³':'',...options.filter(k=>s[k]).map(k=>label(k)+' · '+choice(s[k])),
+    const hoses=s.requires_elbows?t('Check hose clearance','Verifica el espacio de las mangueras'):'';
+    return [dimensions(s),variant,bucket,hoses,s.capacity?s.capacity+' ft³':'',...options.filter(k=>s[k]).map(k=>label(k)+' · '+choice(s[k])),
         s.compatible_stacking_kit,s.electrical_requirements].filter(Boolean).map(escape).join(' · ');
 }
 export function explanation(s,r){
@@ -53,6 +54,11 @@ export function explanation(s,r){
             return field+' '+numeric(s[k])+' / '+numeric(v);
         });
         lines.push(variants.join(' · '));
+    }
+    if(s?.requires_elbows){
+        lines.push(t('Zero rear clearance requires 90° elbow hoses. Allow service access and closet ventilation.','Se requieren mangueras con codo de 90° para dejar cero espacio atrás. Deja acceso para servicio y ventilación.'));
+        lines.push(label('level')+' · '+numeric(s.height)+' – '+numeric(s.level_height));
+        if(s.stacked_height) lines.push(t('Stacked minimum with legs retracted','Altura mínima apilada con patas retraídas')+' · '+numeric(s.stacked_height));
     }
     if(s?.vent_clearance!=null) lines.push(t('Rear vent clearance','Espacio para ducto trasero')+' · '+numeric(s.vent_clearance));
     for(const [url,title] of [[s?.alternate_url,t('Product page','Página del producto')],[s?.source_url,t('Manufacturer specifications','Especificaciones del fabricante')],[s?.installation_url,t('Installation instructions','Instrucciones de instalación')]]){

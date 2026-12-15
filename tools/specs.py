@@ -21,7 +21,7 @@ fields.update({
     'top air clearances':'top_clearance','back air clearances':'rear_clearance',
     'door edge clearance with handle':'wall_clearance','width':'width','height':'height','depth':'depth'
 })
-extra = 'alternates alternate_url bucket_dimensions capacity stackable compatible_stacking_kit fuel_type electrical_requirements vent_type vent_clearance installation_constraints side_clearance_left side_clearance_right counter_depth door_style water_connection load style stacked_height'.split()
+extra = 'front_clearance installation_url requires_elbows level_height alternates alternate_url bucket_dimensions capacity stackable compatible_stacking_kit fuel_type electrical_requirements vent_type vent_clearance installation_constraints side_clearance_left side_clearance_right counter_depth door_style water_connection load style stacked_height'.split()
 allowed = set(fields.values()) | set(extra)
 def inches(raw):
     text = str(raw).lower().strip().replace('\\"','').strip('" ')
@@ -125,6 +125,8 @@ def build(rows):
             url=review['url']
             values={k:v for k,v in review.items() if k in allowed}
             evidence={k:[review['section'],v] for k,v in values.items()}
+            if 'installation_url' in review and not review['installation_url'].startswith('https://'):
+                raise ValueError('Installation source must use HTTPS')
         else:
             try:
                 url=product(m,url)

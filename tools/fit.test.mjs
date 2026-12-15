@@ -90,3 +90,16 @@ test('rear vent, stacked height and replacement-only models',()=>{
     assert.ok(db.GFE28GSKSS);
     assert.deepEqual(rows.map(r=>r.model),['GFE28GYNFS']);
 });
+
+test('zero rear space requires an explicit elbow hose selection',()=>{
+    const washer=db.GFW550SSNWW;
+    const space={width:30,height:42,depth:34};
+    assert.equal(match(washer,space).status,'verify');
+    assert.equal(match(washer,{...space,elbows:'no'}).status,'verify');
+    assert.equal(match(washer,{...space,elbows:'yes'}).status,'fits');
+    assert.equal(match(washer,{...space,elbows:'yes',height:40}).status,'verify');
+    assert.equal(match(washer,{...space,stackable:'yes',height:79}).status,'no');
+    assert.equal(match(washer,{...space,stackable:'yes',height:81,elbows:'yes'}).status,'verify');
+    assert.equal(match(db.PFQ97HSPVDS,{...space,height:50,elbows:'yes',vent_type:'ventless',vent:0}).status,'fits');
+    assert.equal(match(db.PFQ97HSPVRS,{...space,height:50,vent_type:'vented'}).status,'no');
+});

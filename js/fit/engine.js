@@ -29,10 +29,11 @@ export function required(s,p={}) {
     const rear=['Dryer','WashTower','Washer/Dryer'].includes(type) && s.vent_type!=='ventless'
         ? (known(s.vent_clearance) && known(s.rear_clearance) ? max(s.vent_clearance,s.rear_clearance) : null)
         : s.rear_clearance;
+    const hoseSpace=s.requires_elbows && p.elbows!=='yes' ? null : rear;
     const base={
         width:sum(s.width,s.side_clearance_left,s.side_clearance_right),
         height:sum(height,s.top_clearance),
-        depth:'front_clearance' in s?sum(depth,rear,s.front_clearance):sum(depth,rear),
+        depth:'front_clearance' in s?sum(depth,hoseSpace,s.front_clearance):sum(depth,hoseSpace),
         cabinet:sum(s.depth_without_doors,s.rear_clearance),
         swing:sum(s.depth_with_door_open_90,s.rear_clearance),
         spread:s.width_with_door_open_90, wall:s.wall_clearance,
@@ -87,6 +88,7 @@ function evaluate(spec,p) {
     if(s.verification_status!=='verified'||!axes.every(k=>known(s[k])&&s[k]>0)) return {status:'verify',fail,unknown:['model'],left,req:{}};
     const type=category(s.appliance_category);
     for(const [field,value] of Object.entries(req)){
+        if(field==='vent' && s.vent_type==='ventless') continue;
         if(!known(p[field])) {
             if(axes.includes(field)) missing.push(field);
             continue;
@@ -103,6 +105,9 @@ function evaluate(spec,p) {
         else if(s[field]!==p[field]) fail.push(field);
     }
     if(type==='Dryer' && p.stackable==='yes' && !known(s.stacked_height)) unknown.push('height');
+    if(s.requires_elbows && known(p.depth) && p.elbows!=='yes') unknown.push('elbows');
+    if(s.level_height && known(p.height) && p.height<s.level_height && p.stackable!=='yes') unknown.push('level');
+    if(s.stacked_height && p.stackable==='yes') unknown.push('pair');
     if(type==='Washer' && s.load==='top load' && p.lid==null) missing.push('lid');
     if(['Dryer','WashTower'].includes(type) && s.vent_type!=='ventless' && p.vent==null) missing.push('vent');
     if(['Range','Dryer'].includes(type) && !p.fuel_type) missing.push('fuel_type');
