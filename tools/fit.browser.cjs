@@ -126,6 +126,10 @@ const server=http.createServer((req,res)=>{
                 await field('door').fill('38');
                 await field('high').fill('69 3/4');
                 assert.match(await fit.locator('article strong').innerText(),/Likely Fits|Probablemente pasa/);
+                await field('door').fill('36');
+                assert.match(await fit.locator('article strong').innerText(),/Likely Fits|Probablemente pasa/);
+                assert.match(await fit.locator('article').innerText(),/0.25″/);
+                assert.match(await fit.locator('article b').innerText(),/Tight fit|Paso justo/);
                 await field('high').fill('69.5');
                 assert.match(await fit.locator('article strong').innerText(),/Insufficient Clearance|Espacio insuficiente/);
                 await check();

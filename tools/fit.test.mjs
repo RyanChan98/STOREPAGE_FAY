@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {inches,key,listings,match,delivery,rank} from '../js/fit/engine.js';
+import {inches,key,listings,match,delivery,rank,rollingClearance} from '../js/fit/engine.js';
 const read=name=>JSON.parse(readFileSync(new URL('../assets/'+name+'.json',import.meta.url)));
 const db=read('specs'),s=db.GFE28GYNFS;
 const p={width:37,height:73,depth:39};
@@ -75,7 +75,8 @@ test('competing dimensions cannot decide a borderline installation or move',()=>
     assert.equal(match(fridge,{...p,depth:33}).status,'no');
     assert.equal(match(fridge,p).status,'fits');
     assert.equal(match(db.LF30S8210S,{...p,height:71.3}).status,'verify');
-    assert.equal(delivery(fridge,{door:32.25,hall:40,high:80,turns:'no'}),'team');
+    assert.equal(delivery(fridge,{door:32,hall:40,high:80,turns:'no'}),'team');
+    assert.equal(delivery(fridge,{door:32.25,hall:40,high:80,turns:'no'}),'straight');
     assert.equal(match(db.LK60C,p).status,'verify');
     assert.equal(delivery(db.LK60C,{door:36,hall:40,high:80,turns:'no'}),'team');
 });
@@ -132,4 +133,18 @@ test('rolling refrigerators use actual upright height without an added margin',(
     assert.equal(delivery({...fridge,height_to_top_of_hinge:70.125},path),'blocked');
     assert.equal(delivery(fridge,{...path,turns:'yes'}),'team');
     assert.equal(delivery(db.GFW550SSNWW,{...path,high:40}),'team');
+});
+
+test('refrigerator width uses actual clearance at the narrowest opening',()=>{
+    const path={door:36,hall:42,high:80,turns:'no'};
+    assert.equal(s.width,35.75);
+    assert.equal(delivery(s,path),'straight');
+    assert.deepEqual(rollingClearance(s,path),{sideways:false,remaining:0.25,tight:true});
+    assert.equal(delivery(s,{...path,hall:35.75}),'straight');
+    assert.equal(rollingClearance(s,{...path,hall:35.75}).remaining,0);
+    assert.equal(rollingClearance(s,{...path,door:36.25}).tight,false);
+    assert.equal(delivery(s,{...path,narrow:35.74}),'handles');
+    assert.equal(delivery(s,{...path,turns:'yes'}),'team');
+    assert.equal(delivery(db.GFW550SSNWW,{...path,door:28.25}),'team');
+    assert.equal(match(s,{width:35.75}).status,'no');
 });

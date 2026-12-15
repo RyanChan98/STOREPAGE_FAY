@@ -142,6 +142,14 @@ function evaluate(spec,p) {
     const status=fail.length?'no':unknown.length?'verify':missing.length?'partial':tight?'tight':'fits';
     return {status,profile,fail,unknown:[...new Set(unknown)],missing,left,req};
 }
+// Prefer rolling straight in. Only use the narrower side when width won't pass.
+export function rollingClearance(s,p){
+    const gap=Math.min(p.door,p.hall,p.narrow??Infinity);
+    const sideways=gap<s.width;
+    const size=sideways?max(s.depth,s.depth_with_handles,s.alternates?.depth):s.width;
+    const remaining=gap-size;
+    return {sideways,remaining,tight:remaining>=0 && remaining<0.5};
+}
 export function delivery(s,p){
     if(s?.bucket_dimensions) return 'team';
     const primary=passage(s,p);
@@ -158,7 +166,7 @@ function passage(s,p){
     if(transportHeight>p.high) return 'blocked';
     if(!fridge && p.high-transportHeight<0.5) return 'team';
     const full=Math.min(s.width,max(s.depth,s.depth_with_handles));
-    if(gap>=full+0.5) return 'straight';
+    if(fridge ? gap>=full : gap>=full+0.5) return 'straight';
     if(gap>=full) return 'team';
     if(known(s.depth_without_handles) && gap>=s.depth_without_handles+0.5) return 'handles';
     if(known(s.depth_without_doors)) {

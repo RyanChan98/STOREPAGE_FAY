@@ -106,7 +106,7 @@ export function initFit(loadStock){
                 out.textContent=t('Shared model unavailable. Choose another model.','Modelo compartido no disponible. Elige otro.');
                 return;
             }
-            out.innerHTML=pathResult(item?.spec,delivery(item?.spec,p));
+            out.innerHTML=pathResult(item?.spec,delivery(item?.spec,p),p);
             models=item?[item]:[];
         }else{
             if(mode==='replace'&&!old&&!Object.keys(p).length){

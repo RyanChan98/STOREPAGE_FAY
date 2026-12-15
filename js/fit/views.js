@@ -1,4 +1,4 @@
-import {axes,options,inches} from './engine.js';
+import {axes,options,inches,rollingClearance} from './engine.js';
 import {t,label,choices,extra} from './labels.js';
 
 export const escape=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -116,9 +116,17 @@ export function card({model,spec:s,result:r,salePrice,brand},p,old){
         (old?escape(old.model_number)+' · '+facts(old)+'<br>→ ':'')+sizeLine+hingeNote+'</p>'+(old?comparison(old,s):'')+'<details><summary>'+t('Why this result?','¿Por qué este resultado?')+'</summary>'+explanation(s,r)+'</details>'+
         '<div class="sf-tools"><a href="sms:+19102246282?body='+sms+'">'+price+'</a><button type="button" data-path="'+escape(model)+'">'+label('path')+'</button></div></article>';
 }
-export function pathResult(s,status){
+export function pathResult(s,status,p){
     const rolling=s?.appliance_category==='Refrigerator'&&s.verification_status==='verified';
-    return '<article><strong>'+label(status)+'</strong><p>'+facts(s)+'</p>'+
+    let clearance='';
+    if(rolling && status==='straight'){
+        const {sideways,remaining,tight}=rollingClearance(s,p);
+        const direction=sideways?t('Sideways','De lado'):t('Straight ahead','De frente');
+        const note=tight?t('Tight fit. Recheck the narrowest point.','Paso justo. Vuelve a medir el punto más estrecho.'):'';
+        clearance='<p>'+direction+' · '+t('Total width left','Ancho libre total')+' '+numeric(remaining)+'</p>'+
+            (note?'<p><b>'+note+'</b></p>':'');
+    }
+    return '<article><strong>'+label(status)+'</strong>'+clearance+'<p>'+facts(s)+'</p>'+
         (rolling?'<p>'+t('Upright height','Altura vertical')+' · '+numeric(Math.max(s.height,s.height_to_top_of_hinge??s.height))+
             t(' including the highest point. Measure the clear opening at the threshold.',' incluido el punto más alto. Mide el paso libre desde el umbral.')+'</p>':'')+
         (s?.verification_status==='verified'?'<p>'+t('Depth without handles / doors','Fondo sin manijas / puertas')+' · '+numeric(s.depth_without_handles)+' / '+numeric(s.depth_without_doors)+'</p>':'')+
