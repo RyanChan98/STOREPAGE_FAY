@@ -66,13 +66,18 @@ export function explanation(s,r){
     }
     return lines.join('<br>');
 }
-export function measurements(type,names,values,locked){
+export function measurements(type,names,values,locked,quick=false,options=''){
     const opening=[t('Opening width','Ancho del hueco'),t('Opening height','Altura del hueco'),t('Installation depth','Fondo de instalación')];
     const summary=Object.entries(values).filter(([,v])=>v!=null).map(([k,v])=>label(k)+' '+(choices[k]?choice(v):k==='budget'?'$'+v:numeric(v))).join(' · ');
-    const controls=names.map(k=>{
+    const controls=names.filter(k=>!quick||!['width','height'].includes(k)).map(k=>{
         const name=['Dishwasher','Range'].includes(type)&&axes.includes(k)?opening[axes.indexOf(k)]:label(k);
         return field(k,values[k],choices[k]?['',...choices[k]]:null,name);
     }).join('');
+    if(quick){
+        return (locked?'<p class="sf-lock">✓ '+t('Locked','Fijado')+' · '+escape(summary)+'</p>':'')+
+            '<div class="sf-tools sf-actions">'+(locked?button('edit')+button('unlock'):button('lock'))+button('clear')+'</div>'+
+            options+'<div class="sf-grid">'+controls+'</div></details>';
+    }
     return '<p>'+t('Inches · Width × height × depth. Use decimals or fractions.','Pulgadas · Ancho × alto × fondo. Usa decimales o fracciones.')+'</p>'+
         (locked?'<p class="sf-lock">✓ '+t('Locked','Fijado')+' · '+escape(summary)+'</p>':'')+
         '<div class="sf-grid">'+controls+'</div><div class="sf-tools">'+(names===pathFields?'':locked?button('edit')+button('unlock'):button('lock'))+button('clear')+'</div>';
@@ -87,9 +92,18 @@ function comparison(old,s){
 export function card({model,spec:s,result:r,salePrice,brand},p,old){
     const price=salePrice>0?'$'+Number(salePrice)+(p.budget&&salePrice>p.budget?' · '+t('Over budget','Supera el presupuesto'):''):t('Confirm price','Consultar precio');
     const sms=encodeURIComponent(t('Please confirm price and fit for ','Confirmen precio y medidas de ')+model);
-    const status=!Object.keys(p).length&&!old?t('Compare dimensions','Comparar medidas'):label(r.status);
+    const measured=['width','height'].filter(k=>p[k]!=null);
+    const simple=!old && measured.length && p.depth==null && r.status==='partial';
+    const tight=simple && measured.some(k=>r.left[k]<0.5);
+    const fitText=measured.length===2?t('Width & height fit','Ancho y altura compatibles'):
+        p.width!=null?t('Width fits','Ancho compatible'):t('Height fits','Altura compatible');
+    const status=simple?(tight?t('Tight fit · Check clearance','Ajuste justo · Verifica el espacio'):fitText):
+        !Object.keys(p).length&&!old?t('Compare dimensions','Comparar medidas'):label(r.status);
+    const sizeLine=simple?t('Space needed','Espacio necesario')+' · '+
+        measured.map(k=>numeric(r.req[k])).join(' × ')+'<br>'+
+        measured.map(k=>(k==='width'?t('Extra width','Ancho extra'):t('Extra height','Altura extra'))+' '+numeric(r.left[k])).join(' · '):facts(s);
     return '<article data-status="'+r.status+'"><strong>'+escape([['GE','LG'].includes(brand)?brand:'',model].join(' '))+'</strong> <b>'+status+'</b><p>'+
-        (old?escape(old.model_number)+' · '+facts(old)+'<br>→ ':'')+facts(s)+'</p>'+(old?comparison(old,s):'')+'<details><summary>'+t('Why this result?','¿Por qué este resultado?')+'</summary>'+explanation(s,r)+'</details>'+
+        (old?escape(old.model_number)+' · '+facts(old)+'<br>→ ':'')+sizeLine+'</p>'+(old?comparison(old,s):'')+'<details><summary>'+t('Why this result?','¿Por qué este resultado?')+'</summary>'+explanation(s,r)+'</details>'+
         '<div class="sf-tools"><a href="sms:+19102246282?body='+sms+'">'+price+'</a><button type="button" data-path="'+escape(model)+'">'+label('path')+'</button></div></article>';
 }
 export function pathResult(s,status){

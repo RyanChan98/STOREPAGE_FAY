@@ -15,7 +15,7 @@ const server=http.createServer((req,res)=>{
     const browser=await chromium.launch({channel:'chrome',headless:true});
     try{
         for(const [width,lang] of [[390,'es'],[768,'en'],[1440,'en']]){
-            const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce',permissions:['clipboard-read','clipboard-write']});
+            const page=await browser.newPage({locale:'es-US',viewport:{width,height:850},reducedMotion:'reduce',permissions:['clipboard-read','clipboard-write']});
             const errors=[];
             page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text());});
             page.on('pageerror',err=>errors.push(err.message));
@@ -27,12 +27,23 @@ const server=http.createServer((req,res)=>{
             const field=k=>fit.locator('[name="'+k+'"]');
             const check=async()=>assert.deepEqual(await page.evaluate(()=>[document.documentElement,...document.querySelectorAll('#smart-fit[open],.sf-content,.sf-results')].filter(n=>n.scrollWidth>n.clientWidth+1).map(n=>n.className||n.tagName)),[]);
             try{
-                await go(base+'?lang='+lang);
+                await go(lang==='en'?base:base+'?lang=es');
+                await page.locator('#sf-home button').waitFor();
+                assert.equal(await page.locator('html').getAttribute('lang'),lang);
+                assert.equal(await page.locator('#sf-home button').count(),1);
+                assert.equal(await page.locator('#sf-home strong').textContent(),lang==='en'?'Will It Fit?':'¿Cabe en mi espacio?');
                 await page.locator('#sf-home [data-fit=size]').click();
                 await check();
                 assert.equal(await field('type').locator('option').first().textContent(),lang==='es'?'Refrigerador':'Refrigerator');
                 if(await field('budget').isDisabled()) assert.ok(await field('sort').locator('[value="price"]').evaluate(option=>option.disabled));
+                assert.equal(await fit.locator('input:visible').count(),2);
+                assert.equal(await fit.locator('article').count(),0);
                 await field('width').fill('36 3/4');
+                await field('height').fill('74');
+                assert.match(await fit.locator('.sf-results').innerText(),/Extra width|Ancho extra/);
+                await check();
+                await field('height').fill('');
+                await fit.locator('.sf-options>summary').click();
                 await action('lock');
                 await field('sort').selectOption('capacity');
                 await field('brand').selectOption('LG');
@@ -48,6 +59,7 @@ const server=http.createServer((req,res)=>{
                 await field('type').selectOption('Refrigerator');
                 assert.equal(await field('width').inputValue(),'36.75');
                 assert.ok(await field('width').isDisabled());
+                await fit.locator('.sf-options>summary').click();
                 await action('edit');
                 await field('height').fill('74');
                 await field('depth').fill('40');
@@ -72,6 +84,7 @@ const server=http.createServer((req,res)=>{
                 page.once('dialog',d=>d.accept());
                 await action('remove');
                 assert.equal(await field('profile').locator('option').count(),1);
+                await fit.locator('.sf-share summary').click();
                 await action('copy');
                 const url=await page.evaluate(()=>navigator.clipboard.readText());
                 assert.ok(url.includes('#fit=')&&!url.includes('Kitchen'));
@@ -80,7 +93,9 @@ const server=http.createServer((req,res)=>{
                 await fit.locator('.sf-lock').waitFor();
                 assert.equal(await field('height').inputValue(),'74');
                 await action('close');
-                await page.locator('#sf-home [data-fit=replace]').click();
+                await page.locator('#sf-home [data-fit=size]').click();
+                await fit.locator('.sf-options>summary').click();
+                await action('replace');
                 await field('model').fill('ABC999XYZ');
                 await action('lookup');
                 assert.match(await fit.locator('#sf-old a').getAttribute('href'),/^sms:.*ABC999XYZ/);

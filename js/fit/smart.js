@@ -52,18 +52,32 @@ export function initFit(loadStock){
         delete values.brand;delete values.budget;
         return {...values,...p};
     }
-    function draw(){
+    function draw(keepOptions=true){
+        const expanded=keepOptions && host.querySelector('.sf-options')?.open;
+        dialog.querySelector('#sf-title').textContent=label(mode);
         const path=mode==='path',locked=space().locked&&!path;
         const values=path?current().path||{}:space().values||{};
         const pathList=items.filter(i=>category(i.type)===type).map(i=>i.model);
         const profiles=state.profiles.map((p,i)=>'<option value="'+i+'" '+(state.active===i?'selected':'')+'>'+escape(p.name)+'</option>').join('');
-        host.innerHTML='<nav>'+modes.map(k=>'<button type="button" data-fit="'+k+'" aria-pressed="'+(mode===k)+'">'+label(k)+'</button>').join('')+'</nav>'+
+        const quick=mode==='size';
+        const nav='<nav>'+modes.filter(k=>k!==mode).map(k=>button(k)).join('')+'</nav>';
+        const profile=
             (!persistent?'<p>'+t('Storage unavailable. Changes last only this visit.','Sin almacenamiento. Los cambios duran solo esta visita.')+'</p>':'')+
             (shared?'<p>'+t('Shared preview · saved spaces unchanged','Vista compartida · espacios guardados sin cambios')+'</p>':
-            '<div class="sf-tools"><label>'+label('profile')+'<select name="profile">'+profiles+'</select></label>'+button('save')+button('rename')+(state.profiles.length>1?button('remove'):'')+'</div>')+
+            '<div class="sf-tools"><label>'+label('profile')+'<select name="profile">'+profiles+'</select></label>'+button('save')+button('rename')+(state.profiles.length>1?button('remove'):'')+'</div>');
+        const advanced=field('sort',order)+field('view',view);
+        const intro=t('Measure your opening in inches. Enter one or both to see matches.','Mide el espacio en pulgadas. Ingresa una o ambas medidas para ver opciones.');
+        const active=Object.keys(values).filter(k=>k!=='width'&&k!=='height'&&values[k]!=null).length;
+        const optionsTitle=t('More options','Más opciones')+(active?' ('+active+')':'');
+        host.innerHTML=(quick?'<p class="sf-intro">'+intro+'</p>':nav+profile)+
             (mode==='replace'?'<p>'+t('The old body size is not the installation opening. Measure your space separately.','El tamaño anterior no equivale al hueco de instalación. Mide el espacio por separado.')+'</p><div class="sf-tools">'+field('model',old?.model_number)+button('lookup')+'</div><div id="sf-old">'+(old?facts(old):'')+'</div>':'')+
-            '<form><div class="sf-grid">'+field('type',type)+(path?field('pathModel',focusModel,pathList):field('sort',order)+field('view',view))+'</div>'+
-            measurements(type,names(),values,locked)+'</form><p class="sf-message" role="alert"></p><div class="sf-count" role="status"></div><div class="sf-share"></div><section class="sf-results"></section>';
+            '<form>'+(quick?'<div class="sf-main">'+field('type',type)+
+                field('width',values.width,null,t('Width (in)','Ancho (pulg)'))+
+                field('height',values.height,null,t('Height (in)','Altura (pulg)'))+'</div>':
+                '<div class="sf-grid">'+field('type',type)+(path?field('pathModel',focusModel,pathList):advanced)+'</div>')+
+            measurements(type,names(),values,locked,quick,quick?'<details class="sf-options" '+(expanded?'open':'')+'><summary>'+optionsTitle+'</summary>'+nav+profile+'<div class="sf-grid">'+advanced+'</div>':'')+
+            '</form><p class="sf-message" role="alert"></p><div class="sf-count" role="status"></div><div class="sf-share"></div><section class="sf-results"></section>';
+        if(quick) $('height').placeholder='72';
         if(!path && !items.some(i=>category(i.type)===type&&i.salePrice>0)){
             $('sort').querySelector('[value="price"]').disabled=true;
             $('budget').disabled=true;
@@ -80,6 +94,11 @@ export function initFit(loadStock){
         out.replaceChildren();links.replaceChildren();count.textContent='';message('');
         let p;
         try{p=draft();}catch{message(t('Check your measurements. Try 35.75 or 35 3/4.','Revisa las medidas. Prueba 35.75 o 35 3/4.'));return;}
+        if(mode==='size'){
+            const measured=Object.keys(p).some(k=>k!=='budget'&&Number.isFinite(p[k]));
+            host.querySelector('.sf-actions').hidden=!measured;
+            if(!measured && !Object.keys(p).length) return;
+        }
         let models=items.filter(i=>category(i.type)===type);
         if(mode==='path'){
             const item=models.find(i=>i.model===$('pathModel').value);
@@ -105,6 +124,12 @@ export function initFit(loadStock){
             const possible=models.filter(i=>['fits','partial','tight'].includes(i.result.status)).length;
             count.textContent=possible+' '+label('possible')+' · '+models.length+' '+t('shown','visibles')+' · '+date;
             if(!Object.keys(p).length&&!old) count.textContent=t('Enter a measurement to check fit.','Ingresa una medida para comprobar el ajuste.')+' · '+date;
+            if(mode==='size'&&possible&&p.width!=null&&p.height!=null&&p.depth==null){
+                count.textContent=t('Width & height matches','Coincidencias de ancho y altura')+' · '+possible+'. '+t('Check depth before buying.','Verifica el fondo antes de comprar.');
+            }
+            if(mode==='size'&&possible&&p.depth==null&&((p.width!=null)!==(p.height!=null))){
+                count.textContent=(p.width!=null?t('Width matches','Coincidencias de ancho'):t('Height matches','Coincidencias de altura'))+' · '+possible+'. '+(p.width!=null?t('Add height to narrow the list.','Agrega la altura.'):t('Add width to narrow the list.','Agrega el ancho.'));
+            }
             if(!possible) out.innerHTML='<p>'+t('No confirmed candidates. Adjust measurements or review unverified models.','Sin candidatos confirmados. Ajusta las medidas o revisa modelos sin verificar.')+'</p><div class="sf-tools">'+button('edit')+button('pending',label('pending'))+'<a href="tel:9102246282">910-224-6282</a></div>';
             out.insertAdjacentHTML('beforeend',models.map(i=>card(i,p,old)).join(''));
             if(shared) for(const el of out.querySelectorAll('article')){
@@ -117,7 +142,7 @@ export function initFit(loadStock){
         url.hash='fit='+encodeURIComponent(JSON.stringify({type,mode,p,order,view,old:old?.normalized_model_number,models:models.map(i=>key(i.model)).slice(0,8)}));
         shareURL=url.href;
         const body=encodeURIComponent(shareURL);
-        links.innerHTML='<div class="sf-tools">'+button('copy')+'<a href="sms:+19102246282?body='+body+'">'+label('text')+'</a><a href="mailto:?body='+body+'">'+label('email')+'</a>'+(navigator.share?button('share'):'')+'</div>';
+        links.innerHTML='<details><summary>'+label('share')+'</summary><div class="sf-tools">'+button('copy')+'<a href="sms:+19102246282?body='+body+'">'+label('text')+'</a><a href="mailto:?body='+body+'">'+label('email')+'</a>'+(navigator.share?button('share'):'')+'</div></details>';
     }
     async function open(next,selection,model,prior){
         mode=next;
@@ -133,7 +158,7 @@ export function initFit(loadStock){
         const candidate=db[key(prior)];
         if(next==='replace'&&candidate?.verification_status==='verified'&&category(candidate.appliance_category)===type) old=candidate;
         if(model) focusModel=items.find(i=>key(i.model)===key(model))?.model||model;
-        draw();dialog.scrollTop=0;
+        draw(false);dialog.scrollTop=0;
     }
     function lookup(){
         const model=$('model').value,s=db[key(model)];
@@ -227,9 +252,10 @@ export function initFit(loadStock){
         persist();draw();
         if(action==='edit') $('width').focus();
     });
-    const menu=modes.map(k=>button(k)).join('');
-    document.querySelector('#sf-home').innerHTML='<strong>Smart Fit</strong><a href="#shop-by-category">'+label('browse')+'</a>'+menu;
-    document.querySelector('#sf-stock').innerHTML=menu;
+    const entry='<button type="button" data-fit="size" aria-haspopup="dialog" aria-controls="smart-fit">'+
+        '<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 3h6v12h12v6H3zM6 7h3M6 11h3M13 15v3M17 15v3"/></svg>'+
+        '<strong>'+label('size')+'</strong><span>'+t('Check width & height','Verifica ancho y altura')+'</span><b aria-hidden="true">→</b></button>';
+    for(const id of ['sf-home','sf-stock']) document.getElementById(id).innerHTML=entry;
     if(location.hash.startsWith('#fit=')){
         try{
             const params=JSON.parse(decodeURIComponent(location.hash.slice(5)));

@@ -368,7 +368,7 @@ const button = document.querySelector('.language');
 const url = new URL(location.href);
 let language = url.searchParams.get('lang');
 try { language ||= localStorage.getItem('a4l-language'); } catch {}
-let spanish = language ? language === 'es' : /^es\b/i.test(navigator.language);
+let spanish = language === 'es';
 const originals = new WeakMap();
 
 function translate(text) {
