@@ -21,10 +21,23 @@ export function listings(rows,db) {
         return {...item,spec:spec?.appliance_category===item.type ? spec : undefined};
     }));
 }
+// A shallow overhead cabinet may end behind the doors and hinge covers.
+// Never override a manufacturer-specified minimum opening.
+function refrigeratorProfile(s,p){
+    if(s.appliance_category!=='Refrigerator'||known(s.installation_opening_height)) return null;
+    const front=max(s.height,s.height_to_top_of_hinge);
+    const body=s.height_to_top_of_case;
+    if(!known(body)||body<=0||body>=front) return null;
+    const underCabinet=sum(body,s.top_clearance);
+    const covered=sum(front,s.top_clearance);
+    const conditional=known(p.height)&&known(underCabinet)&&known(covered)&&p.height<covered&&p.height>=underCabinet&&p.hinges==null;
+    return {body,front,underCabinet,covered,conditional};
+}
 export function required(s,p={}) {
     const type=category(s.appliance_category);
     const builtIn=['Range','Dishwasher'].includes(type);
     const height=p.stackable==='yes' ? s.stacked_height : max(s.height,s.height_to_top_of_hinge);
+    const profile=refrigeratorProfile(s,p);
     const depth=max(s.depth,s.depth_with_handles);
     const rear=['Dryer','WashTower','Washer/Dryer'].includes(type) && s.vent_type!=='ventless'
         ? (known(s.vent_clearance) && known(s.rear_clearance) ? max(s.vent_clearance,s.rear_clearance) : null)
@@ -32,7 +45,7 @@ export function required(s,p={}) {
     const hoseSpace=s.requires_elbows && p.elbows!=='yes' ? null : rear;
     const base={
         width:sum(s.width,s.side_clearance_left,s.side_clearance_right),
-        height:sum(height,s.top_clearance),
+        height:profile&&p.hinges!=='yes'?profile.underCabinet:sum(height,s.top_clearance),
         depth:'front_clearance' in s?sum(depth,hoseSpace,s.front_clearance):sum(depth,hoseSpace),
         cabinet:sum(s.depth_without_doors,s.rear_clearance),
         swing:sum(s.depth_with_door_open_90,s.rear_clearance),
@@ -76,6 +89,13 @@ export function match(spec,p={}){
             primary.unknown.push(field);
         }
     }
+    if(primary.profile && other.profile && known(p.height) && p.hinges==null){
+        const a=primary.profile,b=other.profile;
+        if((p.height<a.covered)!==(p.height<b.covered) || (p.height<a.front)!==(p.height<b.front)){
+            primary.unknown.push('hinges');
+        }
+        if(b.conditional && !a.conditional) primary.profile=b;
+    }
     if(primary.fail.length) primary.status='no';
     else if(primary.unknown.length) primary.status='verify';
     else if(other.status==='tight') primary.status='tight';
@@ -87,6 +107,8 @@ function evaluate(spec,p) {
     const left={}, fail=[], unknown=[], missing=[];
     if(s.verification_status!=='verified'||!axes.every(k=>known(s[k])&&s[k]>0)) return {status:'verify',fail,unknown:['model'],left,req:{}};
     const type=category(s.appliance_category);
+    const profile=refrigeratorProfile(s,p);
+    if(profile?.conditional && p.height<profile.front) unknown.push('hinges');
     for(const [field,value] of Object.entries(req)){
         if(field==='vent' && s.vent_type==='ventless') continue;
         if(!known(p[field])) {
@@ -94,7 +116,8 @@ function evaluate(spec,p) {
             continue;
         }
         // Body dimensions can disprove a fit even when installation data is missing.
-        const lower=axes.includes(field) && !['Range','Dishwasher'].includes(type) ? s[field] : null;
+        const lower=field==='height'&&profile&&p.hinges!=='yes'?profile.body:
+            axes.includes(field) && !['Range','Dishwasher'].includes(type) ? s[field] : null;
         if(known(value)) left[field]=p[field]-value;
         else unknown.push(field);
         if(left[field]<0 || (known(lower) && lower>p[field])) fail.push(field);
@@ -115,9 +138,9 @@ function evaluate(spec,p) {
     if(type==='Microwave' && known(s.depth_with_handles) && Math.abs(s.depth_with_handles-s.depth)>4) unknown.push('depth');
     if(p.stackable==='yes' && !s.compatible_stacking_kit) unknown.push('stackable');
     if(s.installation_constraints && s.installation_constraints!=='na') unknown.push('installation');
-    const tight=Object.values(left).some(n=>n<0.5);
+    const tight=profile?.conditional||Object.values(left).some(n=>n<0.5);
     const status=fail.length?'no':unknown.length?'verify':missing.length?'partial':tight?'tight':'fits';
-    return {status,fail,unknown:[...new Set(unknown)],missing,left,req};
+    return {status,profile,fail,unknown:[...new Set(unknown)],missing,left,req};
 }
 export function delivery(s,p){
     if(s?.bucket_dimensions) return 'team';
@@ -128,8 +151,12 @@ function passage(s,p){
     if(!s || s.verification_status!=='verified' || !axes.every(k=>known(s[k])&&s[k]>0) || p.turns!=='no' ||
         ![p.door,p.high,p.hall].every(n=>known(n)&&n>0)) return 'team';
     const gap=Math.min(p.door,p.hall,p.narrow??Infinity);
-    if(s.height>p.high) return 'blocked';
-    if(p.high-s.height<0.5) return 'team';
+    // Upright refrigerators roll through at their overall height. Cabinet
+    // ventilation and handling margins for other appliances are separate.
+    const fridge=s.appliance_category==='Refrigerator';
+    const transportHeight=fridge?max(s.height,s.height_to_top_of_hinge):s.height;
+    if(transportHeight>p.high) return 'blocked';
+    if(!fridge && p.high-transportHeight<0.5) return 'team';
     const full=Math.min(s.width,max(s.depth,s.depth_with_handles));
     if(gap>=full+0.5) return 'straight';
     if(gap>=full) return 'team';

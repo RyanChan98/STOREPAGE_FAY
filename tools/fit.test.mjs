@@ -25,7 +25,7 @@ test('manufacturer allowances, hinge and handle, exact boundary',()=>{
     assert.equal(match(s,p).status,'fits');
     assert.equal(match(s,{width:36}).status,'partial');
     assert.equal(match(s,{...p,width:36}).status,'tight');
-    for(const field of [{width:35.999},{depth:38},{height:71},{spread:42},{swing:50}])
+    for(const field of [{width:35.999},{depth:38},{height:69.99},{spread:42},{swing:50}])
         assert.equal(match(s,{...p,...field}).status,'no');
     assert.equal(match({...s,rear_clearance:null},p).status,'verify');
     assert.equal(match({...s,rear_clearance:0},p).status,'fits');
@@ -102,4 +102,34 @@ test('zero rear space requires an explicit elbow hose selection',()=>{
     assert.equal(match(washer,{...space,stackable:'yes',height:81,elbows:'yes'}).status,'verify');
     assert.equal(match(db.PFQ97HSPVDS,{...space,height:50,elbows:'yes',vent_type:'ventless',vent:0}).status,'fits');
     assert.equal(match(db.PFQ97HSPVRS,{...space,height:50,vent_type:'vented'}).status,'no');
+});
+
+test('a shallow cabinet only covers the refrigerator case',()=>{
+    const fridge={...s,height:69.75,height_to_top_of_hinge:69.75,height_to_top_of_case:69,top_clearance:1};
+    const opening={...p,height:70};
+    const r=match(fridge,opening);
+    assert.equal(r.req.height,70);
+    assert.equal(r.left.height,0);
+    assert.equal(r.status,'tight');
+    assert.equal(r.profile.conditional,true);
+    assert.equal(match(fridge,{height:70}).status,'partial');
+    assert.equal(match(fridge,{...opening,hinges:'yes'}).status,'no');
+    assert.equal(match(fridge,{...opening,height:69.99}).status,'no');
+    assert.equal(match(fridge,{...opening,width:35}).status,'no');
+    assert.equal(match({...fridge,installation_opening_height:71},opening).status,'no');
+    assert.equal(match(s,opening).status,'verify');
+    assert.equal(match(s,{...opening,hinges:'no'}).status,'tight');
+    assert.equal(match(s,{...opening,hinges:'yes'}).status,'no');
+    assert.equal(delivery(s,{door:40,high:70,hall:42,turns:'no'}),'blocked');
+});
+
+test('rolling refrigerators use actual upright height without an added margin',()=>{
+    const fridge=db.LHFS28XBS;
+    const path={door:38,hall:40,high:70,turns:'no'};
+    assert.equal(delivery(fridge,path),'straight');
+    assert.equal(delivery(fridge,{...path,high:69.75}),'straight');
+    assert.equal(delivery(fridge,{...path,high:69.749}),'blocked');
+    assert.equal(delivery({...fridge,height_to_top_of_hinge:70.125},path),'blocked');
+    assert.equal(delivery(fridge,{...path,turns:'yes'}),'team');
+    assert.equal(delivery(db.GFW550SSNWW,{...path,high:40}),'team');
 });

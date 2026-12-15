@@ -48,6 +48,11 @@ export function explanation(s,r){
         }
         if(r.status==='fits') lines.push(t('Required space is within your limits.','El espacio requerido está dentro de tus límites.'));
     }
+    if(r.profile){
+        const {body,front,underCabinet,covered}=r.profile;
+        lines.push(t('Rear case','Cuerpo trasero')+' '+numeric(body)+' + '+t('top clearance','espacio superior')+' '+numeric(s.top_clearance)+' = '+numeric(underCabinet));
+        lines.push(t('Front height','Altura frontal')+' '+numeric(front)+' · '+t('If the cabinet covers the hinges','Si el gabinete cubre las bisagras')+' '+numeric(covered));
+    }
     if(s?.alternates){
         const variants=Object.entries(s.alternates).map(([k,v])=>{
             const field={height:t('Height','Altura'),depth:t('Depth','Fondo'),depth_without_doors:t('Without doors','Sin puertas'),depth_without_handles:t('Without handles','Sin manijas')}[k];
@@ -94,20 +99,28 @@ export function card({model,spec:s,result:r,salePrice,brand},p,old){
     const sms=encodeURIComponent(t('Please confirm price and fit for ','Confirmen precio y medidas de ')+model);
     const measured=['width','height'].filter(k=>p[k]!=null);
     const simple=!old && measured.length && p.depth==null && r.status==='partial';
+    const checkFront=r.profile?.conditional && r.status!=='no';
     const tight=simple && measured.some(k=>r.left[k]<0.5);
     const fitText=measured.length===2?t('Width & height fit','Ancho y altura compatibles'):
         p.width!=null?t('Width fits','Ancho compatible'):t('Height fits','Altura compatible');
-    const status=simple?(tight?t('Tight fit · Check clearance','Ajuste justo · Verifica el espacio'):fitText):
+    const status=checkFront?t('Check front hinge clearance','Verifica el espacio de las bisagras'):simple?(tight?t('Tight fit · Check clearance','Ajuste justo · Verifica el espacio'):fitText):
         !Object.keys(p).length&&!old?t('Compare dimensions','Comparar medidas'):label(r.status);
+    const hingeNote=checkFront?'<br>'+t('Front','Frente')+' '+numeric(r.profile.front)+' · '+t('Rear case','Cuerpo trasero')+' '+numeric(r.profile.body)+
+        '<br>'+t('Confirm the hinges sit in front of the cabinet.','Confirma que las bisagras queden delante del gabinete.'):'';
+    const rearSpace=checkFront?t('Above rear case','Sobre el cuerpo trasero')+' '+numeric(p.height-r.profile.body)+
+        ' · '+t('Required','Requerido')+' '+numeric(s.top_clearance):'';
     const sizeLine=simple?t('Space needed','Espacio necesario')+' · '+
         measured.map(k=>numeric(r.req[k])).join(' × ')+'<br>'+
-        measured.map(k=>(k==='width'?t('Extra width','Ancho extra'):t('Extra height','Altura extra'))+' '+numeric(r.left[k])).join(' · '):facts(s);
+        measured.map(k=>k==='height'&&checkFront?rearSpace:(k==='width'?t('Extra width','Ancho extra'):t('Extra height','Altura extra'))+' '+numeric(r.left[k])).join(' · '):facts(s);
     return '<article data-status="'+r.status+'"><strong>'+escape([['GE','LG'].includes(brand)?brand:'',model].join(' '))+'</strong> <b>'+status+'</b><p>'+
-        (old?escape(old.model_number)+' · '+facts(old)+'<br>→ ':'')+sizeLine+'</p>'+(old?comparison(old,s):'')+'<details><summary>'+t('Why this result?','¿Por qué este resultado?')+'</summary>'+explanation(s,r)+'</details>'+
+        (old?escape(old.model_number)+' · '+facts(old)+'<br>→ ':'')+sizeLine+hingeNote+'</p>'+(old?comparison(old,s):'')+'<details><summary>'+t('Why this result?','¿Por qué este resultado?')+'</summary>'+explanation(s,r)+'</details>'+
         '<div class="sf-tools"><a href="sms:+19102246282?body='+sms+'">'+price+'</a><button type="button" data-path="'+escape(model)+'">'+label('path')+'</button></div></article>';
 }
 export function pathResult(s,status){
+    const rolling=s?.appliance_category==='Refrigerator'&&s.verification_status==='verified';
     return '<article><strong>'+label(status)+'</strong><p>'+facts(s)+'</p>'+
+        (rolling?'<p>'+t('Upright height','Altura vertical')+' · '+numeric(Math.max(s.height,s.height_to_top_of_hinge??s.height))+
+            t(' including the highest point. Measure the clear opening at the threshold.',' incluido el punto más alto. Mide el paso libre desde el umbral.')+'</p>':'')+
         (s?.verification_status==='verified'?'<p>'+t('Depth without handles / doors','Fondo sin manijas / puertas')+' · '+numeric(s.depth_without_handles)+' / '+numeric(s.depth_without_doors)+'</p>':'')+
         '<p>'+t('Straight, upright passage only. The delivery team must confirm turns, stairs, tilting and any removal.','Solo paso recto y vertical. El equipo debe confirmar giros, escaleras, inclinación y desmontaje.')+'</p></article>';
 }

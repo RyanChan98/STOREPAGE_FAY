@@ -130,6 +130,9 @@ export function initFit(loadStock){
             if(mode==='size'&&possible&&p.depth==null&&((p.width!=null)!==(p.height!=null))){
                 count.textContent=(p.width!=null?t('Width matches','Coincidencias de ancho'):t('Height matches','Coincidencias de altura'))+' · '+possible+'. '+(p.width!=null?t('Add height to narrow the list.','Agrega la altura.'):t('Add width to narrow the list.','Agrega el ancho.'));
             }
+            if(models.some(i=>i.result.profile?.conditional&&i.result.status!=='no')){
+                count.textContent=t('Check whether the front hinges extend past the upper cabinet.','Verifica si las bisagras sobresalen del gabinete superior.')+' · '+models.length+' '+t('shown','visibles');
+            }
             if(!possible) out.innerHTML='<p>'+t('No confirmed candidates. Adjust measurements or review unverified models.','Sin candidatos confirmados. Ajusta las medidas o revisa modelos sin verificar.')+'</p><div class="sf-tools">'+button('edit')+button('pending',label('pending'))+'<a href="tel:9102246282">910-224-6282</a></div>';
             out.insertAdjacentHTML('beforeend',models.map(i=>card(i,p,old)).join(''));
             if(shared) for(const el of out.querySelectorAll('article')){

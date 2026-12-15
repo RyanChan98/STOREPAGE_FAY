@@ -2,6 +2,7 @@ export const es=document.documentElement.lang==='es';
 export const t=(en,spanish)=>es?spanish:en;
 export const types=['Refrigerator','Washer','Dryer','Dishwasher','Range','WashTower','Washer/Dryer','Microwave','Laundry Pedestal','Ice Maker Kit'];
 export const labels={
+    hinges:'Does the cabinet cover the front hinges?|¿El gabinete cubre las bisagras delanteras?',
     elbows:'90° elbow hoses?|¿Mangueras con codo de 90°?',level:'Leveling leg height|Altura de patas niveladoras',
     pair:'Dryer and stacking kit compatibility|Compatibilidad de secadora y kit de apilado',
     Refrigerator:'Refrigerator|Refrigerador', Washer:'Washer|Lavadora', Dryer:'Dryer|Secadora',
@@ -43,11 +44,11 @@ export const labels={
 };
 export const label=k=>labels[k]?.split?.('|')[Number(es)]??k;
 const stack=['stackable'],dryer=['fuel_type','vent_type',...stack,'vent'];
-export const extra={Refrigerator:['cabinet','counter_depth','door_style','swing','spread','wall','water_connection'],
+export const extra={Refrigerator:['hinges','cabinet','counter_depth','door_style','swing','spread','wall','water_connection'],
     Washer:['load','lid','elbows',...stack],Dryer:dryer,Range:['fuel_type','style'],WashTower:dryer.filter(x=>x!=='stackable'),
     'Washer/Dryer':['vent_type','vent','elbows']};
 const binary=['yes','no'];
-export const choices={type:types,elbows:binary,brand:['GE','LG'],counter_depth:binary,water_connection:binary,stackable:binary,turns:binary,
+export const choices={type:types,hinges:binary,elbows:binary,brand:['GE','LG'],counter_depth:binary,water_connection:binary,stackable:binary,turns:binary,
     door_style:['french door','side by side','top freezer','bottom freezer'],load:['top load','front load'],
     fuel_type:['gas','electric'],vent_type:['vented','ventless'],style:['freestanding','slide-in'],
     view:['possible','pending','all'],sort:['best','price','capacity']};
