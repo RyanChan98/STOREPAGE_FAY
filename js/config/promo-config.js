@@ -26,13 +26,9 @@ export const REFRIGERATOR_PROMOTION = Object.freeze({
 });
 
 export const ACCESSORY_AND_DELIVERY_PROMOTION = Object.freeze({
-    includedAccessories: Object.freeze([
-        'Free water line',
-        'Free washer hoses',
-        'Free dryer power cord'
-    ]),
-    excludedAccessories: Object.freeze(['Dryer vent ducts']),
-    localDeliveryInstallation: 'Installation is free with the purchase of store accessories. Dishwasher installation is unavailable.'
+    includedAccessories: Object.freeze([]),
+    excludedAccessories: Object.freeze(['Refrigerator water line', 'Washer hoses', 'Dryer power cord', 'Dryer vent kit', 'Electric range power cord', 'Steam dryer kit']),
+    localDeliveryInstallation: 'Basic installation is free only with local delivery and purchase of the required accessories from our store. Dishwashers are delivery only.'
 });
 
 export const CATEGORY_PROMOTION_LABELS = Object.freeze({

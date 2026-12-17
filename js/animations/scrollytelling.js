@@ -20,8 +20,8 @@ const PILLARS = [
     {
         metric: '$100',
         eyebrow: '03 // DELIVERY INTERFACE',
-        title: 'Free hookup essentials, plus qualifying-fridge credit.',
-        detail: 'Water lines, washer hoses, or dryer power cords are included as applicable; dryer vent ducts are excluded. Qualifying refrigerators also receive a $100 Store Credit.',
+        title: 'Installation accessories and refrigerator credit.',
+        detail: 'Hookup accessories are sold separately. Qualifying refrigerators also receive a $100 Store Credit.',
         telemetry: 'STORE CREDIT // QUALIFYING UNITS',
         accent: '#10B981'
     },

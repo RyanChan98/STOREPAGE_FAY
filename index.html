@@ -16,11 +16,11 @@
 
     <link rel="stylesheet" href="./css/layout.css">
     <link rel="stylesheet" href="./css/components.css">
-    <link rel="stylesheet" href="./css/journey.css?v=delivery-1">
+    <link rel="stylesheet" href="./css/journey.css?v=accessories-1">
     <link rel="stylesheet" href="./css/stock-browser.css?v=inventory-1">
 <link rel="stylesheet" href="./css/language.css">
     <link rel="stylesheet" href="./css/smart-fit.css">
-<script defer src="./js/language.js?v=delivery-1"></script>
+<script defer src="./js/language.js?v=accessories-1"></script>
 </head>
 <body>
 
@@ -128,8 +128,8 @@
                         <circle cx="8" cy="24" r="3"/><circle cx="25" cy="24" r="3"/>
                     </svg>
                     <strong>We deliver &amp; install</strong>
-                    <span>Basic setup is free with local delivery. Dishwashers are delivery only.</span>
-                    <u>See delivery fees &amp; details</u>
+                    <span>Basic installation is free only with local delivery and purchase of the required accessories from our store. Dishwashers are delivery only.</span>
+                    <u>See delivery &amp; accessory prices</u>
                 </a>
                 <details class="store-details">
                     <summary>View details</summary>
@@ -302,7 +302,7 @@
             <div class="offer-details">
                 <article><h3>Open-box laundry</h3><p>Take $50 off each individual washer or dryer. On select single washers, you can choose a free 3-year warranty upgrade instead of the discount. This is a promotional upgrade.</p></article>
                 <article><h3>Qualifying refrigerators</h3><p>Get $100 in store credit toward another item and 50% off an extended warranty plan. Two-door compact and top-freezer models are excluded.</p></article>
-                <article><h3>Hookup accessories</h3><p>The matching refrigerator water line, washer hoses or dryer power cord is included. Dryer vent ducts are sold separately. <a class="quote-link" href="#delivery">See delivery fees and installation rules</a>.</p></article>
+                <article><h3>Hookup accessories</h3><p>Accessories are sold separately. Buy the required parts from us and get free basic installation with local delivery. <a class="quote-link" href="#accessories">See accessory prices</a>.</p></article>
             </div>
         </div>
     </section>
@@ -501,20 +501,38 @@
             <h2 id="delivery-title">Delivery &amp; installation</h2>
             <p class="section-intro">Base delivery covers addresses within 20 miles of Appliances 4 Less – Fayetteville, 3621 Sycamore Dairy Rd, Fayetteville, NC 28303.</p>
             <div class="delivery-grid">
-                <table class="delivery-rates">
-                    <caption>Delivery and old appliance removal</caption>
-                    <thead><tr><th scope="col">Appliance</th><th scope="col">Base delivery</th><th scope="col">Haul away</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Refrigerator</th><td>$100</td><td>$50</td></tr>
-                        <tr><th scope="row">Washer</th><td>$85</td><td>$30</td></tr>
-                        <tr><th scope="row">Dryer</th><td>$75</td><td>$30</td></tr>
-                        <tr><th scope="row">WashTower</th><td>$125</td><td>$50</td></tr>
-                        <tr><th scope="row">Range (electric or gas)</th><td>$100</td><td>$30</td></tr>
-                        <tr><th scope="row">Dishwasher</th><td>$50</td><td>$50</td></tr>
-                        <tr><th scope="row">Freezer</th><td>$100</td><td>$50</td></tr>
-                    </tbody>
-                </table>
+                <div>
+                    <table class="delivery-rates">
+                        <caption>Delivery and old appliance removal</caption>
+                        <thead><tr><th scope="col">Appliance</th><th scope="col">Base delivery</th><th scope="col">Haul away</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Refrigerator</th><td>$100</td><td>$50</td></tr>
+                            <tr><th scope="row">Washer</th><td>$85</td><td>$30</td></tr>
+                            <tr><th scope="row">Dryer</th><td>$75</td><td>$30</td></tr>
+                            <tr><th scope="row">WashTower</th><td>$125</td><td>$50</td></tr>
+                            <tr><th scope="row">Range (electric or gas)</th><td>$100</td><td>$30</td></tr>
+                            <tr><th scope="row">Dishwasher</th><td>$50</td><td>$50</td></tr>
+                            <tr><th scope="row">Freezer</th><td>$100</td><td>$50</td></tr>
+                        </tbody>
+                    </table>
+                    <table class="delivery-rates" id="accessories">
+                        <caption>Accessory prices</caption>
+                        <thead><tr><th scope="col">Accessory</th><th scope="col">Price</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Refrigerator water line</th><td>$10</td></tr>
+                            <tr><th scope="row">Washer hoses (pair)</th><td>$25</td></tr>
+                            <tr><th scope="row">Dryer power cord</th><td>$25</td></tr>
+                            <tr><th scope="row">Dryer vent kit</th><td>$20</td></tr>
+                            <tr><th scope="row">Electric range power cord</th><td>$30</td></tr>
+                            <tr><th scope="row">Steam dryer kit</th><td>$20</td></tr>
+                            <tr><th scope="row">Washer &amp; dryer complete kit</th><td>$60</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="kit-note"><strong>Save $10</strong> · <span>The $60 kit includes washer hoses, a dryer power cord and a dryer vent kit ($70 separately).</span></p>
+                </div>
                 <div class="delivery-terms">
+                    <h3>Installation</h3>
+                    <p>Basic installation is free only with local delivery and purchase of the required accessories from our store. Dishwashers are delivery only.</p>
                     <h3>Additional delivery fees</h3>
                     <ul>
                         <li><strong>Beyond 20 miles</strong> · $3 per additional mile</li>
@@ -522,13 +540,12 @@
                         <li><strong>Upstairs delivery</strong> · $50 per floor for all items</li>
                     </ul>
                     <h3>Delivery examples within 20 miles</h3>
-                    <p>These examples are for one ground-floor delivery. Haul-away is extra.</p>
+                    <p>Ground-floor delivery only. Accessories and haul-away cost extra.</p>
                     <ul>
                         <li><strong>Washer + dryer (2 items) · $110</strong><br>$85 for the washer + $25 for the dryer. Extra mileage, upstairs delivery and haul-away are billed separately.</li>
                         <li><strong>Refrigerator + washer + dryer (3 items) · $150</strong><br>$100 for the refrigerator + $25 each for the washer and dryer.</li>
                     </ul>
-                    <h3>Installation</h3>
-                    <p>Basic installation is free with local delivery. We deliver dishwashers but do not install them.</p>
+                    <p class="kit-note"><strong>$170 before tax</strong><br>Example: $110 local ground-floor delivery for a washer and electric dryer + $60 complete kit. Basic installation labor is free. Haul-away is extra.</p>
                     <a class="quote-link" href="tel:9102246282">Call (910) 224-6282 for a delivery quote</a>
                 </div>
             </div>
@@ -606,7 +623,7 @@
                 </button>
                 <div class="faq-answer">
                     <div class="faq-answer-inner">
-                        Large refrigerators can be delivered within one week. Check our <a href="#delivery">delivery fees, haul-away rates and installation rules</a> or call the showroom for a quote.
+                        <span>Basic installation is free only with local delivery and purchase of the required accessories from our store. Dishwashers are delivery only.</span> Large refrigerators can be delivered within one week. Check our <a href="#delivery">delivery fees, haul-away rates and installation rules</a> or call the showroom for a quote.
                     </div>
                 </div>
             </div>

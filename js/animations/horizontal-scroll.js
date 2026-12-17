@@ -21,7 +21,7 @@ const CURATOR_PICKS = [
         index: '03',
         label: 'QUALIFYING FRIDGES // BENEFITS',
         title: '$100 credit + precision extras',
-        detail: 'Eligible refrigerators include a $100 Store Credit and 50% OFF extended warranty plans, plus a free water line, washer hoses, or dryer power cord as applicable.',
+        detail: 'Eligible refrigerators include a $100 Store Credit and 50% OFF extended warranty plans. Hookup accessories are sold separately.',
         metric: '$100 CREDIT',
         accent: '#10B981'
     },
