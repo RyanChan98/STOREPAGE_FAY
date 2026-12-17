@@ -226,6 +226,30 @@ a.quote-card { background: #e5effa; }
 
 #stock-check { margin: 20px 0; max-width: 32rem; min-width: 0; }
 .store-lead > div { min-width: 0; }
+.store-lead .delivery-intro {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    align-items: center;
+    gap: 5px 12px;
+    padding: 14px clamp(14px, 2vw, 22px);
+    margin-bottom: 6px;
+    background: var(--color-brand-navy);
+    color: white;
+    border-radius: 12px;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-decoration: none;
+}
+.delivery-intro svg { color: #a5d9ff; }
+.delivery-intro strong { font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.2; }
+.delivery-intro span, .delivery-intro u { grid-column: 2; }
+.delivery-intro u { font-weight: 700; text-underline-offset: 3px; }
+.delivery-intro u::after { content: '↓'; display: inline-block; margin-left: 6px; }
+.store-lead .delivery-intro:hover { background: var(--color-brand-primary); }
+.delivery-intro:focus-visible { outline: 3px solid var(--color-brand-primary); outline-offset: 3px; }
+@media (max-width: 520px) {
+    .delivery-intro span, .delivery-intro u { grid-column: 1 / -1; }
+}
 #stock-check label { display: block; font-weight: 700; margin-bottom: 6px; }
 .stock-field { display: flex; }
 .stock-field input { flex: 1; min-width: 0; border: 1px solid #819ab3; border-radius: 5px 0 0 5px; padding: 10px; font: inherit; font-size: 16px; color: var(--text-primary); }

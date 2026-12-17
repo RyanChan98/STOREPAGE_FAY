@@ -1,5 +1,8 @@
 (() => {
 const messages = {
+  "We deliver & install": "Entregamos e instalamos",
+  "Basic setup is free with local delivery. Dishwashers are delivery only.": "La entrega local incluye instalación básica gratis. Los lavavajillas solo se entregan, sin instalación.",
+  "See delivery fees & details": "Ver tarifas y detalles de entrega",
   "Map": "Mapa",
   "Copy address": "Copiar dirección",
   "Address copied": "Dirección copiada",
