@@ -1,5 +1,17 @@
 (() => {
 const messages = {
+  "Free basic setup with local delivery when you buy the required parts from us.": "Instalación básica gratis con entrega local al comprar aquí las piezas necesarias.",
+  "Delivery fees": "Tarifas de entrega",
+  "Picking up? No delivery fee. Accessories are optional.": "Si recoges en tienda, no pagas entrega y los accesorios son opcionales.",
+  "Price guide & comparisons (PDF)": "Precios y comparaciones (PDF en inglés)",
+  "Washer & electric dryer kits": "Kits para lavadora y secadora eléctrica",
+  "Both kits include washer hoses, a dryer cord and a vent.": "Ambos incluyen mangueras de lavadora, cable de secadora y ducto.",
+  "5 ft vent": "Ducto de 5 pies",
+  "8 ft heavy-duty vent": "Ducto reforzado de 8 pies",
+  "Save $4": "Ahorra $4",
+  "Save $8": "Ahorra $8",
+  "Individual accessories": "Accesorios individuales",
+  "Example photos from Certified Appliance Accessories via Lowe’s. Actual items may vary.": "Fotos de referencia de Certified Appliance Accessories en Lowe’s. Los artículos pueden variar.",
   "Parts only. Pickup has no delivery fee.": "Solo piezas. Si recoges en tienda, no pagas entrega.",
   "Your delivery fee depends on the appliance and location. Haul-away costs extra.": "La tarifa de entrega depende del electrodoméstico y de la ubicación. El retiro se cobra aparte.",
   "Delivery fee + selected accessories": "Tarifa de entrega + accesorios elegidos",

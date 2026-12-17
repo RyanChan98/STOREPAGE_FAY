@@ -16,11 +16,11 @@
 
     <link rel="stylesheet" href="./css/layout.css">
     <link rel="stylesheet" href="./css/components.css">
-    <link rel="stylesheet" href="./css/journey.css?v=accessories-2">
+    <link rel="stylesheet" href="./css/journey.css?v=guide-1">
     <link rel="stylesheet" href="./css/stock-browser.css?v=inventory-1">
 <link rel="stylesheet" href="./css/language.css">
     <link rel="stylesheet" href="./css/smart-fit.css">
-<script defer src="./js/language.js?v=accessories-4"></script>
+<script defer src="./js/language.js?v=guide-1"></script>
 </head>
 <body>
 
@@ -122,15 +122,18 @@
                     <button type="button" popovertarget="map-picker" popovertargetaction="hide">Cancel</button>
                 </div>
                 <h1 id="store-heading">Open-box appliances.<br><span>Outlet prices.</span></h1>
-                <a class="delivery-intro" href="#delivery">
+                <div class="delivery-intro">
                     <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M5 24H2V7h17v17h-8m8-12h6l5 7v5h-2m-6 0h-3m1-5h9"/>
                         <circle cx="8" cy="24" r="3"/><circle cx="25" cy="24" r="3"/>
                     </svg>
                     <strong>We deliver &amp; install</strong>
-                    <span>Basic installation is free only with local delivery and purchase of the required accessories from our store. Dishwashers are delivery only.</span>
-                    <u>See delivery &amp; accessory prices</u>
-                </a>
+                    <p>Free basic setup with local delivery when you buy the required parts from us.</p>
+                    <div class="delivery-actions">
+                        <a href="#delivery">Delivery fees</a>
+                        <a href="#accessories">Accessory prices</a>
+                    </div>
+                </div>
                 <details class="store-details">
                     <summary>View details</summary>
                     <p>Our open-box appliances have never been used in a home. You may see a scratch or dent, but you won&rsquo;t inherit years of wear. We&rsquo;re an authorized GE Appliances AS-IS retailer.</p>
@@ -515,22 +518,33 @@
                             <tr><th scope="row">Freezer</th><td>$100</td><td>$50</td></tr>
                         </tbody>
                     </table>
-                    <table class="delivery-rates" id="accessories">
-                        <caption>Accessory prices<br><small style="font-size: 1rem; font-weight: 400;">Parts only. Pickup has no delivery fee.</small></caption>
-                        <thead><tr><th scope="col">Accessory</th><th scope="col">Price</th></tr></thead>
-                        <tbody>
-                            <tr><th scope="row">Refrigerator water line</th><td>$10</td></tr>
-                            <tr><th scope="row">Washer hoses (pair)</th><td>$25</td></tr>
-                            <tr><th scope="row">Dryer power cord</th><td>$25</td></tr>
-                            <tr><th scope="row">Dryer vent (5 ft)</th><td>$14</td></tr>
-                            <tr><th scope="row">Heavy-duty dryer vent (8 ft) <small>For higher wall vents</small></th><td>$28</td></tr>
-                            <tr><th scope="row">Electric range power cord</th><td>$30</td></tr>
-                            <tr><th scope="row">Dishwasher installation kit <small>Parts only. We do not install dishwashers.</small></th><td>$25</td></tr>
-                            <tr><th scope="row">Washer &amp; dryer kit (5 ft vent)</th><td>$60</td></tr>
-                            <tr><th scope="row">Washer &amp; dryer kit (8 ft vent)</th><td>$70</td></tr>
-                        </tbody>
-                    </table>
-                    <p class="kit-note"><strong>Save $4 or $8</strong> · <span>Both kits include washer hoses and a dryer power cord. Choose the 5 ft vent (save $4) or the 8 ft vent (save $8).</span></p>
+                    <section id="accessories" aria-labelledby="parts-title">
+                        <h3 id="parts-title">Accessory prices</h3>
+                        <p>Picking up? No delivery fee. Accessories are optional.</p>
+                        <a class="parts-pdf" href="./assets/accessories/price-guide.pdf" target="_blank" rel="noopener">
+                            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 12h8M8 16h6"/></svg>
+                            <span>Price guide &amp; comparisons (PDF)</span>
+                        </a>
+                        <h4>Washer &amp; electric dryer kits</h4>
+                        <p>Both kits include washer hoses, a dryer cord and a vent.</p>
+                        <div class="kit-prices">
+                            <div><strong>$60</strong><b>5 ft vent</b><span>Save $4</span></div>
+                            <div><strong>$70</strong><b>8 ft heavy-duty vent</b><span>Save $8</span></div>
+                        </div>
+                        <table class="delivery-rates">
+                            <caption>Individual accessories</caption>
+                            <tbody>
+                                <tr><th scope="row"><div class="part-label"><img src="./assets/accessories/water-line.jpg" width="58" height="58" alt="" loading="lazy"><span>Refrigerator water line</span></div></th><td>$10</td></tr>
+                                <tr><th scope="row"><div class="part-label"><img src="./assets/accessories/washer-hoses.jpg" width="58" height="58" alt="" loading="lazy"><span>Washer hoses (pair)</span></div></th><td>$25</td></tr>
+                                <tr><th scope="row"><div class="part-label"><img src="./assets/accessories/dryer-cord.jpg" width="58" height="58" alt="" loading="lazy"><span>Dryer power cord</span></div></th><td>$25</td></tr>
+                                <tr><th scope="row"><div class="part-label"><img src="./assets/accessories/dryer-vent.jpg" width="58" height="58" alt="" loading="lazy"><span>Dryer vent (5 ft)</span></div></th><td>$14</td></tr>
+                                <tr><th scope="row"><div class="part-label"><img src="./assets/accessories/dryer-vent.jpg" width="58" height="58" alt="" loading="lazy"><span>Heavy-duty dryer vent (8 ft) <small>For higher wall vents</small></span></div></th><td>$28</td></tr>
+                                <tr><th scope="row"><div class="part-label"><img src="./assets/accessories/range-cord.jpg" width="58" height="58" alt="" loading="lazy"><span>Electric range power cord</span></div></th><td>$30</td></tr>
+                                <tr><th scope="row"><div class="part-label"><img src="./assets/accessories/dishwasher-kit.jpg" width="58" height="58" alt="" loading="lazy"><span>Dishwasher installation kit <small>Parts only. We do not install dishwashers.</small></span></div></th><td>$25</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="parts-credit">Example photos from Certified Appliance Accessories via Lowe’s. Actual items may vary.</p>
+                    </section>
                 </div>
                 <div class="delivery-terms">
                     <h3>Installation</h3>

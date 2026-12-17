@@ -154,8 +154,22 @@ html { scroll-behavior: auto; }
 .delivery-section { scroll-margin-top: 76px; background: var(--bg-surface); border-block: var(--border-hairline); }
 .delivery-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 60px); align-items: start; margin-top: 24px; }
 .delivery-rates { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-#accessories { margin-top: 28px; scroll-margin-top: 120px; }
-#accessories tbody tr:nth-last-child(-n+2) { background: #edf4fa; color: var(--color-brand-navy); font-weight: 750; }
+#accessories { margin-top: 28px; scroll-margin-top: 96px; }
+@media (max-width: 768px) { #accessories { scroll-margin-top: 76px; } }
+#accessories h3 { font-size: 1.6rem; }
+#accessories h4 { font-size: 1.2rem; }
+#accessories p { line-height: 1.45; margin-top: 5px; }
+#accessories .parts-pdf { display: inline-flex; gap: 10px; align-items: center; min-height: 48px; color: var(--color-brand-primary); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; margin: 4px 0 14px; }
+.parts-pdf svg { flex: none; }
+.kit-prices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 14px 0 24px; }
+.kit-prices div { display: grid; grid-template-rows: auto 1fr auto; gap: 6px; padding: 14px; background: var(--color-brand-navy); color: white; border-radius: 10px; line-height: 1.25; }
+.kit-prices strong { font-size: 2rem; font-variant-numeric: tabular-nums; }
+.kit-prices span { font-weight: 700; color: #91ead6; }
+#accessories td { font-size: 1.35rem; font-weight: 750; color: #006d60; }
+#accessories .part-label { display: flex; align-items: center; gap: 12px; line-height: 1.3; }
+.part-label img { width: 58px; height: 58px; flex: none; object-fit: contain; }
+.part-label small { display: block; font-size: .94rem; font-weight: 400; margin-top: 4px; }
+#accessories .parts-credit { color: #44576e; font-size: .84rem; margin-top: 12px; }
 .delivery-grid .kit-note { margin: 12px 0 18px; font-variant-numeric: tabular-nums; line-height: 1.5; }
 .kit-note strong { color: var(--color-brand-navy); }
 .delivery-rates caption, .delivery-terms h3 { text-align: left; font: 650 1.25rem/1.3 var(--font-display); }
@@ -246,13 +260,15 @@ a.quote-card { background: #e5effa; }
 }
 .delivery-intro svg { color: #a5d9ff; }
 .delivery-intro strong { font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.2; }
-.delivery-intro span, .delivery-intro u { grid-column: 2; }
-.delivery-intro u { font-weight: 700; text-underline-offset: 3px; }
-.delivery-intro u::after { content: '↓'; display: inline-block; margin-left: 6px; }
-.store-lead .delivery-intro:hover { background: var(--color-brand-primary); }
-.delivery-intro:focus-visible { outline: 3px solid var(--color-brand-primary); outline-offset: 3px; }
-@media (max-width: 520px) {
-    .delivery-intro span, .delivery-intro u { grid-column: 1 / -1; }
+.delivery-intro p, .delivery-actions { grid-column: 1 / -1; }
+.delivery-intro p { margin: 0; font-size: 1rem; color: white; line-height: 1.4; }
+.delivery-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.delivery-actions a { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 6px; background: white; color: var(--color-brand-navy); font-weight: 700; font-size: 1rem; line-height: 1.2; text-align: center; border-radius: 8px; }
+.delivery-actions a:hover { background: #ddecfc; }
+.delivery-actions a:focus-visible { outline: 3px solid #fbc045; outline-offset: 2px; }
+@media (max-width: 540px) {
+    .store-lead .delivery-intro { padding: 10px 12px 12px; gap: 4px 8px; }
+    .delivery-actions a { font-size: .96rem; }
 }
 #stock-check label { display: block; font-weight: 700; margin-bottom: 6px; }
 .stock-field { display: flex; }
