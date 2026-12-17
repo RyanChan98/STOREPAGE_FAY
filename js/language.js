@@ -1,5 +1,9 @@
 (() => {
 const messages = {
+  "Washer & electric dryer bundles": "Paquetes para lavadora y secadora eléctrica",
+  "Washer hoses + dryer cord + 5 ft vent": "Mangueras de lavadora + cable de secadora + ducto de 5 pies",
+  "Washer hoses + dryer cord + 8 ft heavy-duty vent": "Mangueras de lavadora + cable de secadora + ducto reforzado de 8 pies",
+  "Bundle total": "Total del paquete",
   "Free basic setup with local delivery when you buy the required parts from us.": "Instalación básica gratis con entrega local al comprar aquí las piezas necesarias.",
   "Delivery fees": "Tarifas de entrega",
   "Picking up? No delivery fee. Accessories are optional.": "Si recoges en tienda, no pagas entrega y los accesorios son opcionales.",

@@ -161,9 +161,12 @@ html { scroll-behavior: auto; }
 #accessories p { line-height: 1.45; margin-top: 5px; }
 #accessories .parts-pdf { display: inline-flex; gap: 10px; align-items: center; min-height: 48px; color: var(--color-brand-primary); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; margin: 4px 0 14px; }
 .parts-pdf svg { flex: none; }
-.kit-prices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 14px 0 24px; }
-.kit-prices div { display: grid; grid-template-rows: auto 1fr auto; gap: 6px; padding: 14px; background: var(--color-brand-navy); color: white; border-radius: 10px; line-height: 1.25; }
-.kit-prices strong { font-size: 2rem; font-variant-numeric: tabular-nums; }
+.bundle-heading { margin-top: 24px; }
+.kit-prices { display: grid; gap: 10px; margin: 14px 0 24px; }
+.kit-prices div { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 6px 12px; padding: 14px; background: var(--color-brand-navy); color: white; border-radius: 10px; line-height: 1.35; }
+.kit-prices b { text-wrap: balance; }
+.kit-prices strong { grid-area: 1 / 2 / 3 / 3; font-size: 2rem; line-height: 1.2; text-align: right; font-variant-numeric: tabular-nums; }
+.kit-prices small { display: block; max-width: 9ch; margin-left: auto; font-size: .9rem; }
 .kit-prices span { font-weight: 700; color: #91ead6; }
 #accessories td { font-size: 1.35rem; font-weight: 750; color: #006d60; }
 #accessories .part-label { display: flex; align-items: center; gap: 12px; line-height: 1.3; }
