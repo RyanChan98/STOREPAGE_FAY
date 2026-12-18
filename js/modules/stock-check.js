@@ -95,6 +95,83 @@ function element(tag, content, className) {
     return node;
 }
 
+const conditionFilter = dialog.querySelector('.stock-condition-filter');
+const quality = item => item.condition === 'Brand New' ? 'new' : 'open';
+const setType = 'Washer & Dryer Set';
+// Only offer known model pairs. A pairing is a shopping option, not an extra unit.
+const matchingModels = [
+    ['GFW350SSYWW','GFD35ESSYWW'],
+    ['GFW550SSNWW','GFD55ESSNWW'],
+    ['GFW655SSVWW','GFD65ESSVWW'],
+    ['GTW485ASWWB','GTD48EASWWB'],
+    ['HTW265ASWWW','HTX26EASWWW']
+];
+
+function categoryItems(models,query) {
+    const selected = conditionFilter.value;
+    const items = findItems(models,query,currentType,laundryType)
+        .filter(item => selected === 'all' || quality(item) === selected);
+    const pairs = [];
+    if (currentType === 'Laundry' && ['all',setType].includes(laundryType)) {
+        for (const [washer,dryer] of matchingModels) {
+            for (const w of models.filter(i=>i.type==='Washer' && i.model===washer)) {
+                for (const d of models.filter(i=>i.type==='Dryer' && i.model===dryer)) {
+                    const mixed = quality(w) !== quality(d);
+                    if (!mixed && quality(w)==='new') continue;
+                    if (selected !== 'all' && selected !== (mixed?'mixed':'open')) continue;
+                    if (query && !matches(w,query) && !matches(d,query) && !normalize('Washer Dryer Set').includes(query)) continue;
+                    pairs.push({pair:[w,d],mixed});
+                }
+            }
+        }
+    }
+    return [...pairs.sort((a,b)=>Number(a.mixed)-Number(b.mixed)),
+        ...items.sort((a,b)=> Number(!!b.isSet)-Number(!!a.isSet) ||
+            Number(quality(a)==='new')-Number(quality(b)==='new'))];
+}
+
+function pairRow({pair,mixed}) {
+    const es = document.documentElement.lang === 'es';
+    const row = element('li','','stock-item');
+    const gallery = element('div','','model-preview stock-gallery');
+    const info = element('div','','stock-details');
+    const brand = pair[0].model==='HTW265ASWWW' ? 'Hotpoint' : pair[0].brand;
+    info.append(element('div',brand + (es?' Lavadora y secadora':' Washer & dryer set'),'stock-name'),
+        element('strong',mixed ? 'Open Box + Brand New' : 'Open Box','stock-condition'));
+    const labels = [];
+    for (const part of pair) {
+        const url = part.photos?.[0] || part.imageUrl;
+        if (url) {
+            const preview = element('a','','stock-view');
+            preview.href = url.split('?')[0];
+            preview.target = '_blank';
+            preview.rel = 'noopener noreferrer';
+            const photo = new Image(144,144);
+            photo.alt = part.model;
+            photo.loading = 'lazy';
+            photo.referrerPolicy = 'no-referrer';
+            photo.addEventListener('error',()=>{
+                preview.remove();
+                if (!gallery.childElementCount) gallery.remove();
+            },{once:true});
+            preview.append(photo);
+            gallery.append(preview);
+            photo.src = url;
+        }
+        const type = part.type==='Washer' ? (es?'Lavadora':'Washer') : (es?'Secadora eléctrica':'Electric dryer');
+        const state = quality(part)==='new' ? (es?'nueva':'Brand New') : (es?'caja abierta':'Open Box');
+        labels.push(part.model + ' (' + state + ')');
+        info.append(element('div',type+' · '+part.model,'stock-description'),element('small',state));
+    }
+    if (brand==='GE') info.append(element('small',es?'Ambos equipos tienen 1 año de garantía de GE.':'1-year GE factory warranty on both machines.'));
+    const link = element('a',es?'Consultar precio del conjunto':'Text for the set price & photos','stock-quote');
+    link.href = sms((es?'Hola, ¿me confirman el precio y la disponibilidad del conjunto ':'Hi! Can you confirm the set price and availability for ')+labels.join(' + ')+'?');
+    info.append(link);
+    if (gallery.childElementCount) row.append(gallery);
+    row.append(info);
+    return row;
+}
+
 function itemRow(item, inCategory) {
     const {brand, model, description, condition, type, isSet, imageUrl, productUrl, mapPrice} = item;
     const row = element('li', '', 'stock-item');
@@ -289,26 +366,33 @@ async function browseCategory() {
         return;
     }
     if (!dialog.open || request !== categoryRequest) return;
-    const items = findItems(data.models,query,currentType,laundryType);
+    const items = categoryItems(data.models,query);
+    const options = items.some(item=>item.pair);
     if (currentType === 'Brand New') {
         summary.textContent = 'Brand new · Confirm availability before visiting.';
     }
-    dialog.classList.toggle('is-unlisted', !items.length && !query && laundryType === 'all');
+    dialog.classList.toggle('is-unlisted', !items.length && !query && laundryType === 'all' && conditionFilter.value === 'all');
     const units = items.reduce((sum, item) => sum + (item.quantity || 1), 0);
     const count = items.length + (items.length === 1 ? ' listing' : ' listings') +
         (units > items.length ? ' · ' + units + ' units' : '');
     if (currentType !== 'Brand New') summary.textContent = count + (data.date ? ' · Updated ' + data.date : '');
+    if (options) summary.textContent = document.documentElement.lang==='es'
+        ? 'Algunas combinaciones comparten equipos. Confirma disponibilidad.'
+        : 'Some sets share a machine. Confirm availability before visiting.';
     if (!items.length) {
         showEmpty(query ? 'No matching models in this category.' :
             'No models in this category on the latest list. Ask us about new arrivals.', query ? 'Clear search' : '');
         return;
     }
-    results.replaceChildren(...items.map(item => itemRow(item,true)));
+    results.replaceChildren(...items.map(item => item.pair ? pairRow(item) : itemRow(item,true)));
     document.dispatchEvent(new Event('fit:stock'));
 }
 
 function selectLaundryType(type) {
     laundryType = type;
+    const allowMixed = currentType === 'Laundry' && ['all',setType].includes(type);
+    conditionFilter.querySelector('[value="mixed"]').hidden = !allowMixed;
+    if (!allowMixed && conditionFilter.value==='mixed') conditionFilter.value='all';
     for (const button of filters.querySelectorAll('button')) {
         button.setAttribute('aria-pressed',String(button.dataset.type === type));
     }
@@ -326,6 +410,8 @@ for (const card of document.querySelectorAll('[data-stock-type]')) {
             : defaultFooter;
         heading.textContent = card.querySelector('h3').textContent;
         refine.value = '';
+        conditionFilter.value = 'all';
+        conditionFilter.hidden = !['Laundry','Refrigerator','Electric Range'].includes(currentType);
         filters.hidden = currentType !== 'Laundry';
         selectLaundryType('all');
         dialog.showModal();
@@ -333,6 +419,7 @@ for (const card of document.querySelectorAll('[data-stock-type]')) {
         browseCategory();
     });
 }
+conditionFilter.addEventListener('change',browseCategory);
 filters.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;

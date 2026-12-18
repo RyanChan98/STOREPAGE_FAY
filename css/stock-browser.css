@@ -159,3 +159,17 @@ html:has(#category-stock[open]) { overflow: hidden; overflow-anchor: none; }
 .stock-gallery .stock-view { display: block; padding: 4px; background: #fff; border-radius: 8px; cursor: zoom-in; }
 .stock-gallery .stock-view:focus-visible { outline: 2px solid #F59E0B; outline-offset: 2px; }
 .stock-item .stock-discount { font-variant-numeric: tabular-nums; }
+
+.stock-condition-filter {
+    display: block;
+    margin-top: 8px;
+    padding: 6px 10px;
+    max-width: 100%;
+    border: var(--border-hairline);
+    border-radius: 8px;
+    background: var(--color-surface, #0C1018);
+    color: #F8FAFC;
+    font: inherit;
+    font-size: .875rem;
+}
+.stock-condition-filter[hidden], .is-unlisted .stock-condition-filter { display: none; }

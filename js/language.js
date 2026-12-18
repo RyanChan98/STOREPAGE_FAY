@@ -1,5 +1,12 @@
 (() => {
 const messages = {
+  "Sets & singles": "Conjuntos y equipos individuales",
+  "Open-box and mixed sets available. New Whirlpool pair $950.": "Conjuntos de caja abierta y mixtos. Par Whirlpool nuevo por $950.",
+  "Text about sets": "Consultar conjuntos",
+  "All conditions": "Todos los estados",
+  "Condition": "Estado",
+  "Open Box + Brand New": "Caja abierta + nuevo",
+  "Open Box": "Caja abierta",
   "Brand-new appliances": "Electrodomésticos nuevos",
   "View models & prices": "Ver modelos y precios",
   "Washers, dryers, refrigerators, upright freezers and electric ranges": "Lavadoras, secadoras, refrigeradores, congeladores verticales y estufas eléctricas",
