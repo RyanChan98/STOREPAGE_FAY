@@ -2521,5 +2521,59 @@
   "verification_status": "verified",
   "verified_at": "2026-12-14",
   "width": 27.125
+ },
+ "DLE6100M": {
+  "appliance_category": "Dryer",
+  "brand": "LG",
+  "model_number": "DLE6100M",
+  "normalized_model_number": "DLE6100M",
+  "verification_status": "unverified",
+  "last_updated": "2026-12-18",
+  "conflicts": []
+ },
+ "GRF400SVSS": {
+  "appliance_category": "Electric Range",
+  "brand": "GE",
+  "model_number": "GRF400SVSS",
+  "normalized_model_number": "GRF400SVSS",
+  "verification_status": "unverified",
+  "last_updated": "2026-12-18",
+  "conflicts": []
+ },
+ "WZF34X20DW": {
+  "appliance_category": "Freezer",
+  "brand": "Whirlpool",
+  "model_number": "WZF34X20DW",
+  "normalized_model_number": "WZF34X20DW",
+  "verification_status": "unverified",
+  "last_updated": "2026-12-18",
+  "conflicts": []
+ },
+ "DLE8400BE": {
+  "appliance_category": "Dryer",
+  "brand": "LG",
+  "model_number": "DLE8400BE",
+  "normalized_model_number": "DLE8400BE",
+  "verification_status": "unverified",
+  "last_updated": "2026-12-18",
+  "conflicts": []
+ },
+ "DLEX4000B": {
+  "appliance_category": "Dryer",
+  "brand": "LG",
+  "model_number": "DLEX4000B",
+  "normalized_model_number": "DLEX4000B",
+  "verification_status": "unverified",
+  "last_updated": "2026-12-18",
+  "conflicts": []
+ },
+ "MRT18D3BBB": {
+  "appliance_category": "Refrigerator",
+  "brand": "Midea",
+  "model_number": "MRT18D3BBB",
+  "normalized_model_number": "MRT18D3BBB",
+  "verification_status": "unverified",
+  "last_updated": "2026-12-18",
+  "conflicts": []
  }
 }

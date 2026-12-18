@@ -12,6 +12,8 @@ const results = dialog.querySelector('ul');
 const scrollArea = dialog.querySelector('.stock-scroll');
 const empty = dialog.querySelector('.stock-empty');
 const close = dialog.querySelector('.stock-close');
+const footer = dialog.querySelector('.stock-browser-foot');
+const defaultFooter = footer.textContent;
 const normalize = value => String(value || '').normalize('NFD').toUpperCase().replace(/[^A-Z0-9]/g, '');
 const modelQuery = value => normalize(value.trim().replace(/^model\s*#?\s*/i, ''));
 const dollars = new Intl.NumberFormat('en-US', {
@@ -63,10 +65,12 @@ function matches(item,query) {
 function findItems(models,query,type,subtype) {
     const found = [];
     for (const item of models) {
-        if (type === 'Laundry' ? !laundry.includes(item.type) : type && item.type !== type) continue;
+        if (type === 'Brand New') {
+            if (item.condition !== type) continue;
+        } else if (type === 'Laundry' ? !laundry.includes(item.type) : type && item.type !== type) continue;
         const single = subtype === 'Washer' || subtype === 'Dryer';
         const parts = (item.components || []).map(part => ({
-            ...part, brand:item.brand, condition:item.condition
+            ...part, brand:item.brand, condition:item.condition, source:item.source
         }));
         if (single && parts.length) {
             found.push(...parts.filter(part => part.type === subtype && matches(part,query)));
@@ -96,59 +100,111 @@ function itemRow(item, inCategory) {
     const row = element('li', '', 'stock-item');
     const details = element('div', '', 'stock-details');
     const models = isSet ? item.components.map(part => part.model).join(' + ') : model;
-    const title = isSet ? 'Washer & dryer set' : [brand, model].filter(Boolean).join(' ');
+    const title = isSet ? [brand, 'Washer & dryer set'].filter(Boolean).join(' ') : [brand, model].filter(Boolean).join(' ');
     const isOpenBox = appliances.has(type) && (!condition || normalize(condition) === 'OPENBOX');
     const name = element('div', title, 'stock-name');
     details.append(name);
     if (description || type) {
-        const quantity = item.quantity > 1 ? ' · ' + item.quantity + ' units' : '';
+        const quantity = !isSet && item.quantity > 1 ? ' · ' + item.quantity + ' units' : '';
         details.append(element('div', (description || type) + quantity, 'stock-description'));
     }
-    if (condition && !isOpenBox) details.append(element('strong', condition, 'stock-condition'));
-    if (Number.isFinite(mapPrice) && mapPrice > 0) {
+    if (condition && !isOpenBox) {
+        const label = item.source === 'independent' ? condition + ' · Independently sourced' : condition;
+        details.append(element('strong', label, 'stock-condition'));
+    }
+    const priced = condition === 'Brand New' && Number.isFinite(item.salePrice) && item.salePrice > 0;
+    if (priced) {
+        const price = dollars.format(item.salePrice);
+        const singles = isSet ? item.components.map(part => dollars.format(part.salePrice) + ' ' + part.type.toLowerCase()).join(' / ') : '';
+        details.append(element('div', isSet ? price + ' per pair · ' + singles : price + ' each', 'stock-discount'));
+        const accessory = {
+            'Washer & Dryer Set': 'Free washer hoses and dryer cord. Vent duct excluded.',
+            Washer: 'Free washer hoses.',
+            Dryer: 'Free dryer cord. Vent duct excluded.',
+            'Electric Range': 'Free range cord.'
+        }[type];
+        if (accessory) details.append(element('small', accessory));
+        details.append(element('small', 'Free basic installation with local delivery. Delivery fees apply.'));
+    } else if (Number.isFinite(mapPrice) && mapPrice > 0) {
         details.append(element('div', 'Reference price (MAP) ' + dollars.format(mapPrice), 'reference-price'));
     }
     if (isOpenBox) {
         details.append(element('div', 'Open-box · 40% off or more', 'stock-discount'));
     }
-    if (!inCategory) {
+    if (!inCategory || priced) {
         const warranty = brand === 'GE' ? '1-year GE factory warranty' :
-            brand === 'LG' ? '1-year limited store warranty' :
-            condition === 'Brand New' ? (isSet ? 'Factory warranty on both machines' : 'Factory warranty') : '';
+            brand === 'LG' ? (priced ? '3-year warranty' : '1-year limited store warranty') :
+            brand === 'Whirlpool' && condition === 'Brand New' ? (isSet ? 'Factory warranty on both machines' : 'Factory warranty') : '';
         if (warranty) details.append(element('div', warranty, 'stock-coverage'));
     }
 
-    const official = element('a', isSet ? 'View dryer photos' : 'View manufacturer photos', 'stock-official');
-    if (productUrl) {
-        official.href = productUrl;
-        official.target = '_blank';
-        official.rel = 'noopener noreferrer';
-        official.hidden = Boolean(imageUrl);
-        details.append(official);
-    }
-    if (imageUrl) {
-        const preview = element('a', '', 'model-preview');
-        preview.href = imageUrl;
-        preview.target = '_blank';
-        preview.rel = 'noopener noreferrer';
-        preview.setAttribute('aria-label', 'Open manufacturer image for ' + model);
-        const photo = new Image(112,112);
-        photo.alt = model + ' manufacturer photo';
-        photo.loading = 'lazy';
-        photo.referrerPolicy = 'no-referrer';
-        const note = element('small', isSet ? 'Manufacturer photo of dryer only.' :
-            isOpenBox ? 'Stock photo. Actual condition may vary.' : 'Manufacturer photo.');
-        photo.addEventListener('error', () => {
-            preview.remove();
-            note.remove();
-            official.hidden = false;
-        }, {once:true});
-        preview.append(photo);
-        row.append(preview);
+    const views = isSet
+        ? item.components.map(part => ({model:part.model, url:part.photos?.[0] || part.imageUrl, fallback:part.imageUrl}))
+        : (item.photos || []).map((url,index) => ({model,url,fallback:index === 0 ? imageUrl : null}));
+    if (priced && views.some(view => view.url)) {
+        const gallery = element('div', '', 'model-preview stock-gallery');
+        const note = element('small', 'Reference photos from Lowe’s. Tap to enlarge.');
+        for (const [index, view] of views.entries()) {
+            if (!view.url) continue;
+            const preview = element('a', '', 'stock-view');
+            preview.href = view.url.split('?')[0];
+            preview.target = '_blank';
+            preview.rel = 'noopener noreferrer';
+            const photo = new Image(144,144);
+            photo.alt = view.model + ' · ' + (isSet ? item.components[index].type : 'View ' + (index + 1));
+            photo.loading = 'lazy';
+            photo.referrerPolicy = 'no-referrer';
+            photo.addEventListener('error', () => {
+                if (view.fallback && photo.src !== view.fallback) {
+                    preview.href = view.fallback;
+                    photo.src = view.fallback;
+                    return;
+                }
+                preview.remove();
+                if (!gallery.childElementCount) {
+                    gallery.remove();
+                    note.remove();
+                }
+            });
+            preview.append(photo);
+            gallery.append(preview);
+            photo.src = view.url;
+        }
+        row.append(gallery);
         details.append(note);
-        photo.src = imageUrl;
+    } else {
+        const official = element('a', isSet ? 'View dryer photos' : 'View manufacturer photos', 'stock-official');
+        if (productUrl) {
+            official.href = productUrl;
+            official.target = '_blank';
+            official.rel = 'noopener noreferrer';
+            official.hidden = Boolean(imageUrl);
+            details.append(official);
+        }
+        if (imageUrl) {
+            const preview = element('a', '', 'model-preview');
+            preview.href = imageUrl;
+            preview.target = '_blank';
+            preview.rel = 'noopener noreferrer';
+            preview.setAttribute('aria-label', 'Open manufacturer image for ' + model);
+            const photo = new Image(112,112);
+            photo.alt = model + ' manufacturer photo';
+            photo.loading = 'lazy';
+            photo.referrerPolicy = 'no-referrer';
+            const note = element('small', isSet ? 'Manufacturer photo of dryer only.' :
+                isOpenBox ? 'Stock photo. Actual condition may vary.' : 'Manufacturer photo.');
+            photo.addEventListener('error', () => {
+                preview.remove();
+                note.remove();
+                official.hidden = false;
+            }, {once:true});
+            preview.append(photo);
+            row.append(preview);
+            details.append(note);
+            photo.src = imageUrl;
+        }
     }
-    const link = element('a', isSet ? 'Text for the set price & photos' : 'Text for price & actual photos', 'stock-quote');
+    const link = element('a', priced ? 'Text to confirm availability' : isSet ? 'Text for the set price & photos' : 'Text for price & actual photos', 'stock-quote');
     link.href = document.documentElement.lang === 'es' ? sms('¡Hola! ¿Me pueden confirmar el precio y la disponibilidad de '+models+' en Fayetteville y enviar fotos reales?') : sms('Hi! Can you confirm the price and availability of ' +
         (isSet ? 'the brand-new washer and dryer set ' : '') + models + ' in Fayetteville and send photos of the actual unit' + (isSet ? 's' : '') + '?');
     if (!isSet) {
@@ -234,11 +290,14 @@ async function browseCategory() {
     }
     if (!dialog.open || request !== categoryRequest) return;
     const items = findItems(data.models,query,currentType,laundryType);
+    if (currentType === 'Brand New') {
+        summary.textContent = 'Brand new · Confirm availability before visiting.';
+    }
     dialog.classList.toggle('is-unlisted', !items.length && !query && laundryType === 'all');
     const units = items.reduce((sum, item) => sum + (item.quantity || 1), 0);
     const count = items.length + (items.length === 1 ? ' listing' : ' listings') +
         (units > items.length ? ' · ' + units + ' units' : '');
-    summary.textContent = count + (data.date ? ' · Updated ' + data.date : '');
+    if (currentType !== 'Brand New') summary.textContent = count + (data.date ? ' · Updated ' + data.date : '');
     if (!items.length) {
         showEmpty(query ? 'No matching models in this category.' :
             'No models in this category on the latest list. Ask us about new arrivals.', query ? 'Clear search' : '');
@@ -262,6 +321,9 @@ for (const card of document.querySelectorAll('[data-stock-type]')) {
         dialog.classList.remove('is-unlisted');
         currentType = card.dataset.stockType;
         dialog.dataset.category = currentType;
+        footer.textContent = currentType === 'Brand New'
+            ? 'Prices shown are for new appliances. Open-box promotions do not apply.'
+            : defaultFooter;
         heading.textContent = card.querySelector('h3').textContent;
         refine.value = '';
         filters.hidden = currentType !== 'Laundry';

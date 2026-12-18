@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-18",
   "models": [
     {
       "model": "CCWK15C1WSS",
@@ -754,6 +754,7 @@
       "type": "Washer & Dryer Set",
       "description": "3.8 cu. ft. washer (WTW4816TW) + 7.0 cu. ft. AutoDry electric dryer (WED4815EW). Both white. Also sold separately.",
       "condition": "Brand New",
+      "source": "independent",
       "model": "WED4815EW",
       "imageUrl": "https://www.whirlpool.com/is/image/content/dam/global/whirlpool/laundry/dryer/images/hero-WED4815EW.tif?fmt=webp-alpha&wid=721",
       "productUrl": "https://www.whirlpool.com/laundry/dryers/electric-dryer-matches-top-load-washer/p.7.0-cu.ft-top-load-electric-dryer-with-autodry.wed4815ew.html",
@@ -764,15 +765,145 @@
           "type": "Washer",
           "description": "3.8 cu. ft. top-load washer with agitator (White)",
           "imageUrl": "https://www.whirlpool.com/is/image/content/dam/global/whirlpool/laundry/washer/images/hero-WTW4816TW.tif?fmt=webp-alpha&wid=721",
-          "productUrl": "https://www.whirlpool.com/laundry/washers/he-top-load-washer/p.3.8-cu.-ft.-top-load-washer-with-stainless-steel-wash-basket-and-360-wash-agitator.wtw4816tw.html"
+          "productUrl": "https://www.whirlpool.com/laundry/washers/he-top-load-washer/p.3.8-cu.-ft.-top-load-washer-with-stainless-steel-wash-basket-and-360-wash-agitator.wtw4816tw.html",
+          "salePrice": 475,
+          "quantity": 5,
+          "photos": [
+            "https://mobileimages.lowes.com/productimages/497c07da-965d-4503-a67f-ea92fbe53d15/96068897.jpeg?size=pdhism",
+            "https://mobileimages.lowes.com/productimages/ac991f55-0916-4ed1-bf26-ed7ad6bbd3b3/94994943.jpeg?size=pdhism"
+          ]
         },
         {
           "model": "WED4815EW",
           "type": "Dryer",
           "description": "7.0 cu. ft. AutoDry vented electric dryer (White)",
           "imageUrl": "https://www.whirlpool.com/is/image/content/dam/global/whirlpool/laundry/dryer/images/hero-WED4815EW.tif?fmt=webp-alpha&wid=721",
-          "productUrl": "https://www.whirlpool.com/laundry/dryers/electric-dryer-matches-top-load-washer/p.7.0-cu.ft-top-load-electric-dryer-with-autodry.wed4815ew.html"
+          "productUrl": "https://www.whirlpool.com/laundry/dryers/electric-dryer-matches-top-load-washer/p.7.0-cu.ft-top-load-electric-dryer-with-autodry.wed4815ew.html",
+          "salePrice": 475,
+          "quantity": 5,
+          "photos": [
+            "https://mobileimages.lowes.com/productimages/3624dc39-6dcd-4767-a6d8-d7162f2d3ecc/109370037.jpeg?size=pdhism",
+            "https://mobileimages.lowes.com/productimages/0a541c74-6d94-4278-b60a-ca24db4283a5/109370014.jpeg?size=pdhism"
+          ]
         }
+      ],
+      "salePrice": 950,
+      "quantity": 5
+    },
+    {
+      "model": "DLE6100M",
+      "brand": "LG",
+      "type": "Dryer",
+      "description": "7.3 cu. ft. electric dryer (Monochrome Grey)",
+      "condition": "Brand New",
+      "source": "independent",
+      "salePrice": 575,
+      "quantity": 1,
+      "photos": [
+        "https://mobileimages.lowes.com/productimages/4c4e29b4-9f73-4c6a-afb7-854e6d32ca80/84771610.jpeg?size=pdhism",
+        "https://mobileimages.lowes.com/productimages/256462aa-3084-4a42-bfe4-72e70eb4bf20/66481082.jpeg?size=pdhism"
+      ]
+    },
+    {
+      "model": "GRF400SVSS",
+      "brand": "GE",
+      "type": "Electric Range",
+      "description": "30 in. glass-top electric range, 5.3 cu. ft. oven (Stainless Steel)",
+      "condition": "Brand New",
+      "source": "independent",
+      "salePrice": 625,
+      "quantity": 5,
+      "photos": [
+        "https://mobileimages.lowes.com/productimages/f5f4a385-4d2d-4158-b56b-8d6775a97d08/65577308.jpg?size=pdhism",
+        "https://mobileimages.lowes.com/productimages/ee8ee722-7dae-415e-b086-9804e92002ca/66644841.jpeg?size=pdhism"
+      ]
+    },
+    {
+      "model": "WZF34X20DW",
+      "brand": "Whirlpool",
+      "type": "Freezer",
+      "description": "19.65 cu. ft. frost-free upright freezer (White)",
+      "condition": "Brand New",
+      "source": "independent",
+      "salePrice": 825,
+      "quantity": 2,
+      "photos": [
+        "https://mobileimages.lowes.com/productimages/01d7a4bc-20b1-4359-941d-9e4c62ce196e/75815398.png?size=pdhism",
+        "https://mobileimages.lowes.com/productimages/3352e3e7-114b-44fb-b2cd-8cf7da3b2509/105156271.png?size=pdhism"
+      ]
+    },
+    {
+      "model": "DLE8400BE",
+      "brand": "LG",
+      "type": "Dryer",
+      "description": "7.3 cu. ft. electric dryer (Matte Black)",
+      "condition": "Brand New",
+      "source": "independent",
+      "salePrice": 925,
+      "quantity": 1,
+      "photos": [
+        "https://mobileimages.lowes.com/productimages/a16f263b-9a64-4ec7-ad5e-32d6e537ddb9/66259450.jpeg?size=pdhism",
+        "https://mobileimages.lowes.com/productimages/550204a0-7ec6-4086-9ce2-f41afb224926/107495427.jpeg?size=pdhism"
+      ]
+    },
+    {
+      "model": "DLEX4000B",
+      "brand": "LG",
+      "type": "Dryer",
+      "description": "7.4 cu. ft. stackable steam electric dryer (Black Steel)",
+      "condition": "Brand New",
+      "source": "independent",
+      "salePrice": 925,
+      "quantity": 1,
+      "photos": [
+        "https://mobileimages.lowes.com/productimages/963b2574-8cc7-4536-bca7-c48283c41928/16646711.jpg?size=pdhism",
+        "https://mobileimages.lowes.com/productimages/0157d48f-1389-40ac-a1b4-950f612cccba/16646696.jpg?size=pdhism"
+      ]
+    },
+    {
+      "model": "GFD55ESSNWW",
+      "brand": "GE",
+      "type": "Dryer",
+      "description": "7.8 cu. ft. stackable vented electric dryer (White)",
+      "condition": "Brand New",
+      "source": "independent",
+      "salePrice": 805,
+      "quantity": 3,
+      "imageUrl": "https://images.salsify.com/image/upload/s--Xn1_bUyi--/5679f1fe5c4b18b59ba9fa7c79c67269dcf5d9e9.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GFD55ESSNWW/support",
+      "photos": [
+        "https://mobileimages.lowes.com/productimages/29de864c-f727-4b94-ac1e-8827e346f8ca/65401731.jpg?size=pdhism",
+        "https://mobileimages.lowes.com/productimages/bd528d67-e0c1-49f6-99e1-29d13d5f2983/65401737.jpg?size=pdhism"
+      ]
+    },
+    {
+      "model": "GFW350SSYWW",
+      "brand": "GE",
+      "type": "Washer",
+      "description": "4.6 cu. ft. stackable front-load washer with UltraFresh Vent System (White)",
+      "condition": "Brand New",
+      "source": "independent",
+      "salePrice": 710,
+      "quantity": 2,
+      "imageUrl": "https://images.salsify.com/image/upload/s--vTLODHGf--/au8g1y7btm7yi1fa7vmg.jpg",
+      "productUrl": "https://products.geappliances.com/appliance/gea-specs/GFW350SSYWW/support",
+      "photos": [
+        "https://mobileimages.lowes.com/productimages/8f38af31-6dd5-48ff-b88e-0b44541059c6/69498588.jpeg?size=pdhism",
+        "https://mobileimages.lowes.com/productimages/fd8f1351-b38e-4028-ad08-2291d0b417de/69525854.jpeg?size=pdhism"
+      ]
+    },
+    {
+      "model": "MRT18D3BBB",
+      "brand": "Midea",
+      "type": "Refrigerator",
+      "description": "18.1 cu. ft. garage-ready top-freezer refrigerator (Black)",
+      "condition": "Brand New",
+      "source": "independent",
+      "salePrice": 525,
+      "quantity": 1,
+      "photos": [
+        "https://mobileimages.lowes.com/productimages/db8d3f6c-4aa8-4882-88bc-8358e2d22c4e/65421830.jpg?size=pdhism",
+        "https://mobileimages.lowes.com/productimages/ce276740-3828-48db-9e95-bbdca6d6bf25/70966828.jpeg?size=pdhism"
       ]
     }
   ]

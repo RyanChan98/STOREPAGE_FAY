@@ -154,3 +154,8 @@ html:has(#category-stock[open]) { overflow: hidden; overflow-anchor: none; }
     .stock-scroll { flex: none; }
     .stock-title-row { position: sticky; top: 0; background: white; }
 }
+
+.stock-gallery { display: grid; align-self: flex-start; gap: 8px; min-width: 0; }
+.stock-gallery .stock-view { display: block; padding: 4px; background: #fff; border-radius: 8px; cursor: zoom-in; }
+.stock-gallery .stock-view:focus-visible { outline: 2px solid #F59E0B; outline-offset: 2px; }
+.stock-item .stock-discount { font-variant-numeric: tabular-nums; }
